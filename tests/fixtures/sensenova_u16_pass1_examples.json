@@ -1,0 +1,646 @@
+{
+  "fixture_set_id": "sensenova_u16_pass1_examples_v1",
+  "status": "implemented_pass1_mocked_examples_not_gpu_qualification",
+  "availability_note": "Installed-accelerator discovery is simulated. Each real worker resolves availability from its own exact local files.",
+  "capability": {
+    "model_id": "sensenova_u1_6_8b_mot",
+    "family": "sensenova",
+    "media_type": "image",
+    "display_name": "SenseNova U1.6 8B MoT",
+    "supported": true,
+    "detected": true,
+    "capabilities": {
+      "text_to_image": true,
+      "image_reference": true,
+      "inpaint": false,
+      "control": false,
+      "multi_output": true,
+      "image_edit": true,
+      "multi_reference_images": true,
+      "ordered_reference_images": true,
+      "native_high_res_render": true,
+      "prompt_enhancement_by_worker": false
+    },
+    "limits": {
+      "max_outputs": 6,
+      "max_steps": 50,
+      "max_prompt_chars": 8000,
+      "max_reference_images": 3,
+      "max_control_images": 0,
+      "control_modes": [],
+      "max_artifact_bytes": 52428800,
+      "resolutions": [
+        "1024x1024",
+        "1280x720",
+        "2048x2048",
+        "720x1280"
+      ],
+      "input_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "output_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "reference_modes": [
+        "first_reference_defines_dimensions",
+        "none",
+        "use_reference_images"
+      ],
+      "internal_render_resolutions": {
+        "1024x1024": "2880x2880",
+        "1280x720": "5440x3072",
+        "2048x2048": "2880x2880",
+        "720x1280": "3072x5440"
+      },
+      "native_high_res_render": true,
+      "dimension_alignment": 32,
+      "recipe_version": "sensenova_u1_6_image_v1",
+      "prompt_processing_modes": [
+        "FG"
+      ],
+      "output_color_modes": [
+        "rgb"
+      ]
+    },
+    "accelerator_profiles": [
+      {
+        "profile_id": "standard",
+        "display_name": "Standard",
+        "description": "SenseNova U1.6 native 50-step Standard recipe; no accelerator or self-correction.",
+        "quality_tier": "standard",
+        "available": true,
+        "default": true,
+        "steps": 50,
+        "guidance_scale": 4,
+        "flow_shift": 3
+      },
+      {
+        "profile_id": "sensenova_u1_6_official_8_step",
+        "display_name": "Fast - 8 steps",
+        "description": "Official SenseNova U1.6 8-step accelerator; no self-correction.",
+        "quality_tier": "fast",
+        "steps": 8,
+        "available": true,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      {
+        "profile_id": "sensenova_u1_6_official_4_step",
+        "display_name": "Very fast - 4 steps",
+        "description": "Official SenseNova U1.6 4-step accelerator; no self-correction.",
+        "quality_tier": "very_fast",
+        "steps": 4,
+        "available": true,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "profile_id": "standard",
+      "candidate": {
+        "job_id": 1601,
+        "worker_id": 7,
+        "org_id": 2,
+        "project_id": 3,
+        "requested_by_user_id": 4,
+        "media_type": "image",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "summary": {
+          "accelerator_profile_id": "standard",
+          "reference_mode": "none",
+          "native_high_res_render": true,
+          "prompt_enhancement_by_worker": false,
+          "options": {
+            "multi_prompts_gen_type": "FG"
+          },
+          "seed": 42,
+          "reference_image_count": 0,
+          "control_image_count": 0,
+          "mask_image_count": 0,
+          "output_count": 1,
+          "output_width": 1280,
+          "output_height": 720,
+          "output_format": "png",
+          "output_color_mode": "rgb"
+        }
+      },
+      "claim": {
+        "job_id": 1601,
+        "model_id": "sensenova_u1_6_8b_mot",
+        "media_type": "image",
+        "prompt": "Create one infographic, not several separate images.\nTitle: \"A DAY IN DENVER\"\nSubtitle: \"Walk, learn, create.\"\n\nLeft panel: \"MORNING\" above a mountain illustration.\nCenter panel: \"AFTERNOON\" with three clearly labeled activities.\nRight panel: \"EVENING\" above a theater illustration.\n\nFooter: \"Made for Blake\"\nKeep every title, caption and panel in the same balanced poster.",
+        "target": {
+          "org_id": 2,
+          "project_id": 3,
+          "requested_by_user_id": 4
+        },
+        "generation": {
+          "accelerator_profile_id": "standard",
+          "reference_mode": "none",
+          "native_high_res_render": true,
+          "prompt_enhancement_by_worker": false,
+          "options": {
+            "multi_prompts_gen_type": "FG"
+          },
+          "seed": 42
+        },
+        "inputs": [],
+        "output": {
+          "count": 1,
+          "width": 1280,
+          "height": 720,
+          "format": "png",
+          "color_mode": "rgb"
+        }
+      },
+      "expected_native_recipe": {
+        "model_type": "sensenova_u1_6_8b_mot",
+        "num_inference_steps": 50,
+        "guidance_scale": 4,
+        "flow_shift": 3,
+        "activated_loras": [],
+        "multi_prompts_gen_type": "FG",
+        "batch_size": 1,
+        "repeat_generation": 1,
+        "custom_settings": {
+          "sensenova_kv_cache": "Disabled",
+          "self_correction": "Disabled"
+        },
+        "resolution": "5440x3072"
+      }
+    },
+    {
+      "profile_id": "sensenova_u1_6_official_8_step",
+      "candidate": {
+        "job_id": 1601,
+        "worker_id": 7,
+        "org_id": 2,
+        "project_id": 3,
+        "requested_by_user_id": 4,
+        "media_type": "image",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "summary": {
+          "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+          "reference_mode": "none",
+          "native_high_res_render": true,
+          "prompt_enhancement_by_worker": false,
+          "options": {
+            "multi_prompts_gen_type": "FG"
+          },
+          "seed": 42,
+          "reference_image_count": 0,
+          "control_image_count": 0,
+          "mask_image_count": 0,
+          "output_count": 1,
+          "output_width": 1280,
+          "output_height": 720,
+          "output_format": "png",
+          "output_color_mode": "rgb"
+        }
+      },
+      "claim": {
+        "job_id": 1601,
+        "model_id": "sensenova_u1_6_8b_mot",
+        "media_type": "image",
+        "prompt": "Create one infographic, not several separate images.\nTitle: \"A DAY IN DENVER\"\nSubtitle: \"Walk, learn, create.\"\n\nLeft panel: \"MORNING\" above a mountain illustration.\nCenter panel: \"AFTERNOON\" with three clearly labeled activities.\nRight panel: \"EVENING\" above a theater illustration.\n\nFooter: \"Made for Blake\"\nKeep every title, caption and panel in the same balanced poster.",
+        "target": {
+          "org_id": 2,
+          "project_id": 3,
+          "requested_by_user_id": 4
+        },
+        "generation": {
+          "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+          "reference_mode": "none",
+          "native_high_res_render": true,
+          "prompt_enhancement_by_worker": false,
+          "options": {
+            "multi_prompts_gen_type": "FG"
+          },
+          "seed": 42
+        },
+        "inputs": [],
+        "output": {
+          "count": 1,
+          "width": 1280,
+          "height": 720,
+          "format": "png",
+          "color_mode": "rgb"
+        }
+      },
+      "expected_native_recipe": {
+        "model_type": "sensenova_u1_6_8b_mot",
+        "num_inference_steps": 8,
+        "guidance_scale": 1,
+        "flow_shift": 3,
+        "activated_loras": [
+          "SenseNova-U1.6-8B-MoT-LoRA-8step-v1.0.safetensors"
+        ],
+        "multi_prompts_gen_type": "FG",
+        "batch_size": 1,
+        "repeat_generation": 1,
+        "custom_settings": {
+          "sensenova_kv_cache": "Disabled",
+          "self_correction": "Disabled"
+        },
+        "resolution": "5440x3072"
+      }
+    },
+    {
+      "profile_id": "sensenova_u1_6_official_4_step",
+      "candidate": {
+        "job_id": 1601,
+        "worker_id": 7,
+        "org_id": 2,
+        "project_id": 3,
+        "requested_by_user_id": 4,
+        "media_type": "image",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "summary": {
+          "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+          "reference_mode": "none",
+          "native_high_res_render": true,
+          "prompt_enhancement_by_worker": false,
+          "options": {
+            "multi_prompts_gen_type": "FG"
+          },
+          "seed": 42,
+          "reference_image_count": 0,
+          "control_image_count": 0,
+          "mask_image_count": 0,
+          "output_count": 1,
+          "output_width": 1280,
+          "output_height": 720,
+          "output_format": "png",
+          "output_color_mode": "rgb"
+        }
+      },
+      "claim": {
+        "job_id": 1601,
+        "model_id": "sensenova_u1_6_8b_mot",
+        "media_type": "image",
+        "prompt": "Create one infographic, not several separate images.\nTitle: \"A DAY IN DENVER\"\nSubtitle: \"Walk, learn, create.\"\n\nLeft panel: \"MORNING\" above a mountain illustration.\nCenter panel: \"AFTERNOON\" with three clearly labeled activities.\nRight panel: \"EVENING\" above a theater illustration.\n\nFooter: \"Made for Blake\"\nKeep every title, caption and panel in the same balanced poster.",
+        "target": {
+          "org_id": 2,
+          "project_id": 3,
+          "requested_by_user_id": 4
+        },
+        "generation": {
+          "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+          "reference_mode": "none",
+          "native_high_res_render": true,
+          "prompt_enhancement_by_worker": false,
+          "options": {
+            "multi_prompts_gen_type": "FG"
+          },
+          "seed": 42
+        },
+        "inputs": [],
+        "output": {
+          "count": 1,
+          "width": 1280,
+          "height": 720,
+          "format": "png",
+          "color_mode": "rgb"
+        }
+      },
+      "expected_native_recipe": {
+        "model_type": "sensenova_u1_6_8b_mot",
+        "num_inference_steps": 4,
+        "guidance_scale": 1,
+        "flow_shift": 3,
+        "activated_loras": [
+          "SenseNova-U1.6-8B-MoT-LoRA-4step-v1.0.safetensors"
+        ],
+        "multi_prompts_gen_type": "FG",
+        "batch_size": 1,
+        "repeat_generation": 1,
+        "custom_settings": {
+          "sensenova_kv_cache": "Disabled",
+          "self_correction": "Disabled"
+        },
+        "resolution": "5440x3072"
+      }
+    }
+  ],
+  "ordered_reference_edit": {
+    "candidate": {
+      "job_id": 1601,
+      "worker_id": 7,
+      "org_id": 2,
+      "project_id": 3,
+      "requested_by_user_id": 4,
+      "media_type": "image",
+      "model_id": "sensenova_u1_6_8b_mot",
+      "summary": {
+        "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+        "reference_mode": "use_reference_images",
+        "native_high_res_render": true,
+        "prompt_enhancement_by_worker": false,
+        "options": {
+          "multi_prompts_gen_type": "FG"
+        },
+        "seed": 42,
+        "reference_image_count": 3,
+        "control_image_count": 0,
+        "mask_image_count": 0,
+        "output_count": 1,
+        "output_width": 1280,
+        "output_height": 720,
+        "output_format": "png",
+        "output_color_mode": "rgb"
+      }
+    },
+    "claim": {
+      "job_id": 1601,
+      "model_id": "sensenova_u1_6_8b_mot",
+      "media_type": "image",
+      "prompt": "Use image 1 for the layout, image 2 for the product and image 3 for the palette.\nReplace the heading with \"DENVER CREATES\" and preserve the three-panel hierarchy.",
+      "target": {
+        "org_id": 2,
+        "project_id": 3,
+        "requested_by_user_id": 4
+      },
+      "generation": {
+        "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+        "reference_mode": "use_reference_images",
+        "native_high_res_render": true,
+        "prompt_enhancement_by_worker": false,
+        "options": {
+          "multi_prompts_gen_type": "FG"
+        },
+        "seed": 42
+      },
+      "inputs": [
+        {
+          "input_id": 100,
+          "kind": "reference_image",
+          "sequence": 0,
+          "role": "source_image",
+          "mime_type": "image/png"
+        },
+        {
+          "input_id": 101,
+          "kind": "reference_image",
+          "sequence": 1,
+          "role": "supporting_reference",
+          "mime_type": "image/png"
+        },
+        {
+          "input_id": 102,
+          "kind": "reference_image",
+          "sequence": 2,
+          "role": "supporting_reference",
+          "mime_type": "image/png"
+        }
+      ],
+      "output": {
+        "count": 1,
+        "width": 1280,
+        "height": 720,
+        "format": "png",
+        "color_mode": "rgb"
+      }
+    }
+  },
+  "unavailable_accelerator": {
+    "candidate": {
+      "job_id": 1601,
+      "worker_id": 7,
+      "org_id": 2,
+      "project_id": 3,
+      "requested_by_user_id": 4,
+      "media_type": "image",
+      "model_id": "sensenova_u1_6_8b_mot",
+      "summary": {
+        "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+        "reference_mode": "none",
+        "native_high_res_render": true,
+        "prompt_enhancement_by_worker": false,
+        "options": {
+          "multi_prompts_gen_type": "FG"
+        },
+        "seed": 42,
+        "reference_image_count": 0,
+        "control_image_count": 0,
+        "mask_image_count": 0,
+        "output_count": 1,
+        "output_width": 1280,
+        "output_height": 720,
+        "output_format": "png",
+        "output_color_mode": "rgb"
+      }
+    },
+    "claim": {
+      "job_id": 1601,
+      "model_id": "sensenova_u1_6_8b_mot",
+      "media_type": "image",
+      "prompt": "Create one infographic, not several separate images.\nTitle: \"A DAY IN DENVER\"\nSubtitle: \"Walk, learn, create.\"\n\nLeft panel: \"MORNING\" above a mountain illustration.\nCenter panel: \"AFTERNOON\" with three clearly labeled activities.\nRight panel: \"EVENING\" above a theater illustration.\n\nFooter: \"Made for Blake\"\nKeep every title, caption and panel in the same balanced poster.",
+      "target": {
+        "org_id": 2,
+        "project_id": 3,
+        "requested_by_user_id": 4
+      },
+      "generation": {
+        "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+        "reference_mode": "none",
+        "native_high_res_render": true,
+        "prompt_enhancement_by_worker": false,
+        "options": {
+          "multi_prompts_gen_type": "FG"
+        },
+        "seed": 42
+      },
+      "inputs": [],
+      "output": {
+        "count": 1,
+        "width": 1280,
+        "height": 720,
+        "format": "png",
+        "color_mode": "rgb"
+      }
+    },
+    "capability": {
+      "model_id": "sensenova_u1_6_8b_mot",
+      "family": "sensenova",
+      "media_type": "image",
+      "display_name": "SenseNova U1.6 8B MoT",
+      "supported": true,
+      "detected": true,
+      "capabilities": {
+        "text_to_image": true,
+        "image_reference": true,
+        "inpaint": false,
+        "control": false,
+        "multi_output": true,
+        "image_edit": true,
+        "multi_reference_images": true,
+        "ordered_reference_images": true,
+        "native_high_res_render": true,
+        "prompt_enhancement_by_worker": false
+      },
+      "limits": {
+        "max_outputs": 6,
+        "max_steps": 50,
+        "max_prompt_chars": 8000,
+        "max_reference_images": 3,
+        "max_control_images": 0,
+        "control_modes": [],
+        "max_artifact_bytes": 52428800,
+        "resolutions": [
+          "1024x1024",
+          "1280x720",
+          "2048x2048",
+          "720x1280"
+        ],
+        "input_mime_types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ],
+        "output_mime_types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ],
+        "reference_modes": [
+          "first_reference_defines_dimensions",
+          "none",
+          "use_reference_images"
+        ],
+        "internal_render_resolutions": {
+          "1024x1024": "2880x2880",
+          "1280x720": "5440x3072",
+          "2048x2048": "2880x2880",
+          "720x1280": "3072x5440"
+        },
+        "native_high_res_render": true,
+        "dimension_alignment": 32,
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "prompt_processing_modes": [
+          "FG"
+        ],
+        "output_color_modes": [
+          "rgb"
+        ]
+      },
+      "accelerator_profiles": [
+        {
+          "profile_id": "standard",
+          "display_name": "Standard",
+          "description": "SenseNova U1.6 native 50-step Standard recipe; no accelerator or self-correction.",
+          "quality_tier": "standard",
+          "available": true,
+          "default": true,
+          "steps": 50,
+          "guidance_scale": 4,
+          "flow_shift": 3
+        },
+        {
+          "profile_id": "sensenova_u1_6_official_8_step",
+          "display_name": "Fast - 8 steps",
+          "description": "Official SenseNova U1.6 8-step accelerator; no self-correction.",
+          "quality_tier": "fast",
+          "steps": 8,
+          "available": false,
+          "guidance_scale": 1,
+          "flow_shift": 3,
+          "unavailable_reason": "required_accelerator_files_not_installed"
+        },
+        {
+          "profile_id": "sensenova_u1_6_official_4_step",
+          "display_name": "Very fast - 4 steps",
+          "description": "Official SenseNova U1.6 4-step accelerator; no self-correction.",
+          "quality_tier": "very_fast",
+          "steps": 4,
+          "available": false,
+          "guidance_scale": 1,
+          "flow_shift": 3,
+          "unavailable_reason": "required_accelerator_files_not_installed"
+        }
+      ]
+    },
+    "candidate_error": "Accelerator profile sensenova_u1_6_official_8_step is not available on this WanGP worker. Install the required WanGP accelerator files, update capabilities, and try again.",
+    "claim_error": "Accelerator profile sensenova_u1_6_official_8_step is not available on this WanGP worker. Install the required WanGP accelerator files, update capabilities, and try again."
+  },
+  "legacy_u15_capability": {
+    "model_id": "sensenova_u1_5_8b_mot",
+    "family": "sensenova",
+    "media_type": "image",
+    "display_name": "SenseNova U1.5 8B MoT",
+    "supported": true,
+    "detected": true,
+    "capabilities": {
+      "text_to_image": true,
+      "image_reference": true,
+      "inpaint": false,
+      "control": false,
+      "multi_output": true,
+      "image_edit": true,
+      "multi_reference_images": true,
+      "native_high_res_render": true,
+      "prompt_enhancement_by_worker": false
+    },
+    "limits": {
+      "max_outputs": 6,
+      "max_steps": 50,
+      "max_prompt_chars": 8000,
+      "max_reference_images": 3,
+      "max_control_images": 0,
+      "control_modes": [],
+      "max_artifact_bytes": 52428800,
+      "resolutions": [
+        "1024x1024",
+        "1280x720",
+        "2048x2048",
+        "720x1280"
+      ],
+      "input_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "output_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "reference_modes": [
+        "first_reference_defines_dimensions",
+        "none",
+        "use_reference_images"
+      ],
+      "internal_render_resolutions": {
+        "1024x1024": "2880x2880",
+        "1280x720": "5440x3072",
+        "2048x2048": "2880x2880",
+        "720x1280": "3072x5440"
+      },
+      "native_high_res_render": true,
+      "dimension_alignment": 32
+    },
+    "accelerator_profiles": [
+      {
+        "profile_id": "standard",
+        "display_name": "Standard",
+        "description": "Use normal WanGP generation settings.",
+        "quality_tier": "standard",
+        "available": true,
+        "default": true
+      },
+      {
+        "profile_id": "sensenova_u1_5_official_8_step",
+        "display_name": "Fast - 12 steps",
+        "description": "Use WanGP's installed official SenseNova U1.5 8-step accelerator LoRA with the tested 12-step Midom quality setting.",
+        "quality_tier": "fast",
+        "steps": 12,
+        "available": true
+      }
+    ]
+  }
+}

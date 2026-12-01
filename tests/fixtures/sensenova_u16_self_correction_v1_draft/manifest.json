@@ -1,0 +1,18 @@
+{
+  "fixture_set_id": "sensenova_u16_self_correction_v1_draft_fixtures_v1",
+  "draft_revision": 2,
+  "status": "draft_not_frozen_not_implemented_not_advertised",
+  "runtime_implementation": false,
+  "runtime_advertisement": false,
+  "frozen": false,
+  "baseline_fixture_sha256": "ffec2ed261da7df43635a57d68f693e13e13b19d872426d68eda39c8e6ef3715",
+  "files": {
+    "discovery.json": "b2b245d31482fe4286bcafbaae8b43158b079e538db1980bdcbf2d030366bff9",
+    "jobs.json": "6489c7bf2563fba216375cb8826bde3c7a30f8eb9318bf5e84a71ac854eb1fbd",
+    "progress.json": "85a61cacef74ecf312aef3d58efa00a183d0600a8b1c0fc8de2286a527aad92c",
+    "completion.json": "677e4ee81ab63a488d9adeb596ab9d2b04b4fccfc36858a3b33476f5bc677f46",
+    "reviews.json": "5e9ac646d6684742336f11cdcd05e5656749c6c2fccd01c95329586261b6c1f9",
+    "rejections.json": "40a973e4bb7ec7a994d8413be29719a8533a5039420bd8052a1d8dd7cf6dd0cf",
+    "boundaries.json": "1058a05faf8a8601b0a9c40b96d6b49a88fab30cf3ebcd2329f469e89aa0df05"
+  }
+}

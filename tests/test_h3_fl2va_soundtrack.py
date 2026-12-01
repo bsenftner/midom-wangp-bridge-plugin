@@ -316,9 +316,11 @@ def test_actual_native_handler_accepts_prepared_recipe(bridge, monkeypatch, tmp_
     handler_path = root / "models/minimax_h3/minimax_h3_handler.py"
     tree = ast.parse(handler_path.read_text())
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "family_handler")
-    validator = copy.deepcopy(next(node for node in cls.body if isinstance(node, ast.FunctionDef)
-                                   and node.name == "validate_generative_settings"))
-    validator.decorator_list = []
+    methods = [copy.deepcopy(node) for node in cls.body if isinstance(node, ast.FunctionDef)
+               and node.name in {"validate_generative_settings", "_validate_generative_settings"}]
+    validator = ast.ClassDef(name="family_handler", bases=[], keywords=[], body=methods, decorator_list=[])
+    helpers = [copy.deepcopy(node) for node in tree.body if isinstance(node, ast.FunctionDef)
+               and node.name == "_validate_self_refiner"]
     namespace = {}
     exec((root / "models/minimax_h3/constants.py").read_text(), namespace)
     # Read literal native constants without importing transformer/CUDA dependencies.
@@ -342,11 +344,16 @@ def test_actual_native_handler_accepts_prepared_recipe(bridge, monkeypatch, tmp_
     utils = types.ModuleType("shared.utils.utils")
     utils.get_outpainting_dims = lambda *args: None
     monkeypatch.setitem(sys.modules, utils.__name__, utils)
-    exec(compile(ast.Module(body=[validator], type_ignores=[]), str(handler_path), "exec"), namespace)
-    native_settings = {key: value for key, value in settings.items() if not key.startswith("_midom_")}
+    # Preserve the real wrapper/helper structure without importing model/GPU dependencies.
+    native_tree = ast.fix_missing_locations(ast.Module(body=[*helpers, validator], type_ignores=[]))
+    exec(compile(native_tree, str(handler_path), "exec"), namespace)
+    native_settings = json.loads((root / "models/_settings.json").read_text())
+    native_settings.update({key: value for key, value in settings.items() if not key.startswith("_midom_")})
     native_settings["overrides"] = ""
     model_def = json.loads((root / "defaults/minimax_h3_fl2va_hyperflow.json").read_text())["model"]
-    assert namespace["validate_generative_settings"](model_def["architecture"], model_def, native_settings) is None
+    assert native_settings["self_refiner_setting"] == 0
+    assert namespace["family_handler"].validate_generative_settings(model_def["architecture"], model_def, native_settings) is None
+    assert native_settings["self_refiner_setting"] == 0
     if ending:
         images_tree = ast.parse((root / "shared/prompt_enhancer/images.py").read_text())
         resolver = next(node for node in images_tree.body if isinstance(node, ast.FunctionDef)

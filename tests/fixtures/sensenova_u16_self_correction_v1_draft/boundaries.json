@@ -1,0 +1,84 @@
+{
+  "fixture_set_id": "sensenova_u16_self_correction_v1_draft_fixtures_v1",
+  "draft_revision": 2,
+  "status": "draft_not_frozen_not_implemented_not_advertised",
+  "completion_envelopes": [
+    {
+      "case_id": "combined_exact",
+      "generation_bytes": 16000,
+      "processing_bytes": 16768,
+      "expected": null
+    },
+    {
+      "case_id": "combined_over",
+      "generation_bytes": 16000,
+      "processing_bytes": 16769,
+      "expected": "too_large"
+    },
+    {
+      "case_id": "generation_exact",
+      "generation_bytes": 32768,
+      "processing_bytes": 0,
+      "expected": null
+    },
+    {
+      "case_id": "generation_over",
+      "generation_bytes": 32769,
+      "processing_bytes": 0,
+      "expected": "too_large"
+    }
+  ],
+  "completion_depths": [
+    {
+      "depth": 8,
+      "expected": null
+    },
+    {
+      "depth": 9,
+      "expected": "too_deep"
+    }
+  ],
+  "completion_strings": [
+    {
+      "characters": 8192,
+      "expected": null
+    },
+    {
+      "characters": 8193,
+      "expected": "overlong_string"
+    }
+  ],
+  "capability_sizes": [
+    {
+      "bytes": 262144,
+      "expected": null
+    },
+    {
+      "bytes": 262145,
+      "expected": "too_large"
+    }
+  ],
+  "capability_depths": [
+    {
+      "depth": 10,
+      "expected": null
+    },
+    {
+      "depth": 11,
+      "expected": "too_deep"
+    }
+  ],
+  "preview_envelope_shrink": [
+    {
+      "review_case_id": "ascii_4097",
+      "serialized_preview_room_bytes": 2048,
+      "expected_preview_bytes": 2048
+    },
+    {
+      "review_case_id": "escaped_json",
+      "serialized_preview_room_bytes": 2048,
+      "expected_preview_bytes": 1024
+    }
+  ],
+  "scope": "Envelope-only recipes materialize exact payloads. They do not claim fixture_padding is a persisted application field."
+}

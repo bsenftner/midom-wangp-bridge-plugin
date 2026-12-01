@@ -2,11 +2,11 @@
 
 A practical model-selection and download guide for Midom users.
 
-**Last checked: November 18, 2026**, against the local Midom Bridge and WanGP
-20.00. Model names below are WanGP names, followed by their Bridge identifiers.
+**Last checked: November 30, 2026**, against the local Midom Bridge 0.8.17 and
+WanGP 20.30. Model names below are WanGP names, followed by their Bridge identifiers.
 Your Midom installation may use shorter display names or hide older options.
 
-This guide covers the 16 image models currently listed by the Bridge. It does
+This guide covers the 17 image models currently listed by the Bridge. It does
 not list every model in WanGP, hosted image-provider models, or proposed future
 integrations. A feature available directly in WanGP is not necessarily exposed
 through Midom.
@@ -21,7 +21,8 @@ and compositing workflows that make Midom more than a prompt-to-picture tool.
 |---|---|---|
 | General images, reference edits, reusable Project assets | Qwen Image 2.1 | Broad coverage and the deepest Midom workflow integration. |
 | Characters or props on transparent backgrounds | Qwen Image 2.1 through the appropriate transparent-output or Visual Variations mode | Native RGBA generation, rather than painting a checkerboard into an RGB image. |
-| Posters, diagrams, infographics, text-heavy layouts | SenseNova U1.5 | A useful first choice when wording, layout and spatial relationships matter. Proofread every result. |
+| Fresh posters, diagrams, infographics, text-heavy layouts | SenseNova U1.6 | Strong results in Blake's workstation tests; favor 8-step for final text-rich work. Proofread every result. |
+| Reference edits to existing SenseNova graphics | SenseNova U1.5 | Blake's current preference; U1.6 precision edits damaged unrelated text/layout in the tested infographic. Neither guarantees preservation. |
 | Quick fresh concepts without reference images | Z-Image Turbo | A fast exploration-oriented option. |
 | Quick concepts or edits that need reference images | Flux 2 Klein 4B | A compact, distilled generation-and-editing option. |
 | A larger alternative to Klein 4B | Flux 2 Klein 9B | Worth comparing when the smaller model struggles, at a higher resource cost. |
@@ -64,6 +65,7 @@ resolve naming differences, not because you normally need to enter them.
 |---|---|---|
 | **Qwen Image 2.1 TextImage2Image 7B** | `qwen_image_21_7B` | Main all-rounder and Midom visual-workflow model; small details and text still need review. |
 | **SenseNova U1.5 8B MoT** | `sensenova_u1_5_8b_mot` | Text-rich compositions and high-detail layouts; Midom's large internal renders can be expensive. |
+| **SenseNova U1.6 8B MoT** | `sensenova_u1_6_8b_mot` | Separate newer SenseNova selection with Standard, official 8-step and 4-step profiles; optional native text self-correction on capable workers with matching Midom support. |
 | **Flux 2 Dev 32B** | `flux2_dev` | Large general generation/editing model; substantial memory and loading requirements. |
 | **pi-FLUX.2 Dev 32B** | `pi_flux2` | Four-step distilled Flux Dev route; faster sampling does not remove its large-model footprint. |
 | **Flux 2 Klein 4B** | `flux2_klein_4b` | Compact, fast generation/editing; compare difficult fine details against larger options. |
@@ -131,7 +133,7 @@ Also, the separate upstream **Qwen Image 2.1 Turbo checkpoint** is not listed
 as a separate supported Bridge model here. Do not confuse it with the installed
 Viggle/Pruna accelerator profiles for the existing Qwen 2.1 model.
 
-### SenseNova U1.5: Text, Layout And Infographics
+### SenseNova U1.5 And U1.6: Text, Layout And Infographics
 
 Start here for designed graphics involving headings, labeled sections,
 diagrams, product explanations or multiple spatial requirements. The upstream
@@ -147,8 +149,52 @@ sections, labels and footer.
 selected canvas. Even a 720p deliverable can therefore take substantial time
 and memory. The 8B label is not a promise that it is lighter in practice than
 every larger-parameter model. Standard and an optional **Fast - 12 steps**
-profile are exposed; the latter uses an accelerator whose filename says
+profile are exposed for U1.5; the latter uses an accelerator whose filename says
 eight-step, but Midom's curated setting is twelve steps.
+
+U1.6 is a separate model choice and does not replace U1.5. Its native Standard
+starts at 50 steps, guidance 4.0 and flow shift 3.0. Its official **8-step**
+and **4-step** accelerator profiles use guidance 1.0 and their own U1.6 LoRAs.
+Those are starting recipes, not a claim that four steps matches Standard quality.
+Compare lettering, layout and small details on your own briefs. Available speed
+profiles depend on the worker's installed files; a missing accelerator is not
+silently replaced with another one.
+
+One multiline brief remains one infographic. Put titles, captions and layout
+instructions on separate lines as needed. Self-correction is off by default.
+Automatic or Always Review can be selected with matching Midom support and
+an updated worker capability report. Automatic may keep the first image;
+Always Review requires an initial review but may also keep that image.
+Review can add up to three revision renders, so time and memory costs may
+increase substantially. Only the final image is delivered. Model review text
+is diagnostic, not verified proofreading, and the fourth image at the render
+ceiling is not reviewed again.
+
+An ordinary reference edit asking to change or fix lettering remains supported
+without enabling correction. Neither path guarantees correct spelling or facts.
+Unavailable critique text can be reported without discarding a valid,
+evidenced final image.
+
+Blake's November 30 workstation tests produced strong fresh U1.6 infographics
+with Standard + Automatic, and 8-step and 4-step with both review modes. He
+found the tested 8-step result flawless. One 4-step Automatic result had a
+slightly blurred character edge; the later 4-step Always Review result looked
+excellent, including Chinese characters. These are observations on the tested
+prompts and workstation, not guarantees or a controlled quality benchmark.
+Critique writing can dominate runtime even with an accelerated drawing profile.
+
+For editing existing graphics, Blake currently prefers U1.5. A U1.6 accelerated
+one-character repair duplicated text and damaged unrelated layout; Standard +
+Always Review was less damaged but still inferior to fresh generation. The
+reference was the downscaled deliverable, not the native high-resolution image.
+Detail loss may contribute, but the cause has not been isolated and no native-
+resolution reference comparison has been completed. Do not assume either a
+preservation guarantee or general accelerator incompatibility. Both versions
+remain explicit choices; the Bridge does not substitute one for the other.
+
+These generation tests do not establish multiple-reference ordering with
+correction, workstation fault handling, or GPU qualification of other plugin
+features. Automated regression results remain a separate source of evidence.
 
 The Bridge accepts up to three ordinary image references. It does not expose
 the same specialized RGBA, Visual Variations or compositor contracts as Qwen

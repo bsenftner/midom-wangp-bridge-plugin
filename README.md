@@ -14,6 +14,131 @@ Although it may be technically possible to inspect its behavior or construct req
 
 Midom, this Bridge plugin, its job and capability contracts, and WanGP itself evolve quickly. The Bridge is developed against current Midom workflows and the current WanGP release; implementation details, schemas, curated recipes, local settings mappings, and supported operations may change without preserving compatibility for external callers. Do not build production software that depends on direct Bridge invocation. Use Midom as the supported product interface and keep Midom, WanGP, and the plugin current as a coordinated installation.
 
+## Release 0.8.17
+
+- Fixes the SenseNova U1.6 self-correction preflight rejection reported for
+  job 1892. WanGP normalizes custom controls to the model's declared settings,
+  removing the legacy `sensenova_kv_cache` key. The Bridge now permits that
+  specific omission instead of rejecting an otherwise unchanged recipe.
+- Still rejects changed correction modes, retained non-Disabled cache values,
+  extra custom controls, batch/step changes and geometry/guidance/shift changes.
+  Mismatch diagnostics identify fields and bounded expected/actual values
+  without logging prompts or unrelated custom-control values.
+- Regression execution now includes WanGP's actual custom-control normalizer
+  before the native factory, upload and completion. Frozen contracts, profiles,
+  discovery shapes, Off behavior and U1.5 recipes are unchanged.
+- Public-checkout verification against WanGP 20.30: **2,101 passed, six skipped**
+  in 307.18 seconds, plus four native ACE tokenizer CPU vectors. Earlier focused
+  suites: 319 passed. These automated checks use mocked
+  inference and HTTP, with real native normalization, native factory Python
+  code and Pillow artifact encoding. Separate workstation results follow.
+
+### SenseNova Workstation Results And Guidance
+
+On 2026-11-30, Blake reported successful paired Midom/GPU-workstation tests of
+U1.6 fresh infographic generation with Standard + Automatic, and both official
+8-step and 4-step profiles with Automatic and Always Review. These are
+operator-reported results for the tested prompts and workstation, not a
+universal quality or hardware benchmark.
+
+- Fresh text-rich generation was strong. Blake found the tested 8-step result
+  flawless. A 4-step Automatic result had one slightly blurred character edge;
+  the subsequent 4-step Always Review result looked excellent throughout,
+  including Chinese characters. Favor 8-step for final text-rich graphics;
+  4-step remains useful when speed matters. Neither guarantees perfect text.
+- Job 1895 provides logged evidence of 8-step + Always Review execution:
+  two renders, one revision, about 119 seconds of native execution, and accepted
+  artifact upload and completion. Critique writing dominated that run, so fewer
+  drawing steps do not imply a proportional reduction in total time.
+- For reference editing, Blake currently prefers **U1.5**. A U1.6 accelerated
+  edit intended to repair one character instead duplicated text and damaged
+  the layout; a Standard + Always Review edit was less damaged but still worse
+  than fresh generation. This is a practical preference based on his results,
+  not a controlled U1.5/U1.6 benchmark or proof that accelerators cannot edit.
+- The edit used the downscaled delivery image, not the original high-resolution
+  WanGP render. Lost detail may contribute, but does not establish the cause of
+  the duplicated content. No native-resolution reference comparison has been
+  completed. Reference edits can regenerate unrelated areas; neither the prompt
+  nor self-correction guarantees preservation or verified proofreading.
+
+Remaining verification gaps include multiple-reference ordering with correction,
+deliberate workstation cancellation/diagnostic fault tests, and broader audio/
+video smoke tests after the upstream WanGP update. Earlier records also lack
+confirmed joint workstation tests for the additive PNG-on-image/positioned-video
+overlays and FlashVSR Crop & Upscale Restore Detail. These are gaps in recorded
+end-to-end coverage, not known failures or claims that every plugin feature
+has been GPU-tested. Existing automated coverage remains separate.
+
+Both SenseNova versions and the user's exact selections remain available; this
+guidance introduces no automatic substitution, profile restriction or contract
+change. Midom subsequently adjusted its correction upload validation, and the
+new jobs completed successfully; failed historical jobs were not recovered.
+
+Copy `plugin.py` and `plugin_info.json` together, retain `overlay_processing.py`
+and pairing configuration, restart WanGP and confirm **0.8.17**. Refresh
+capabilities and retry the failed request as a new job. Midom needs no contract
+change. The [correction runtime regressions](tests/test_sensenova_self_correction_runtime.py)
+cover the native-settings fix and execution/delivery guards.
+
+## Release 0.8.16
+
+- Adds opt-in SenseNova U1.6 text self-correction using the frozen
+  `sensenova_u16_text_self_correction_v1` contract. Self-correction is off by
+  default. Automatic or Always Review can be selected with matching Midom
+  support. U1.5 and existing Off jobs retain their behavior.
+- Supports Standard and the exact official U1.6 8-step/4-step profiles, one
+  multiline FG brief, one batch item and one final RGB image. Native review
+  can add at most three revision renders; it may also retain the first image.
+  No model/profile substitution, automatic retry or saved-draft fallback.
+- Observes the job-scoped native correction call and final API artifact rather
+  than inferring execution or revision counts from filenames or review prose.
+  Cancellation and native failures cannot complete by delivering a draft.
+- Returns a shallow, hash-linked correction record and at most 4,096 UTF-8
+  bytes of Model review text. Critiques over 65,536 bytes are not read/hashed;
+  missing or unusable critique text is nonfatal with valid execution evidence.
+  Preview text is reduced as necessary for the combined 32-KiB metadata budget.
+- Reports drawing/review/critique stages as indeterminate progress while
+  preserving throttling, progress-only 429 handling, cancellation and leases.
+  Review is not proof of correct text; the fourth final image is not reviewed
+  again. Regression checks do not establish GPU quality or joint deployment.
+- Final local verification against WanGP 20.20: **2,085 passed, six skipped**,
+  plus four native ACE tokenizer CPU vectors. Focused correction/Pass 1 suites:
+  303 passed. Model inference and HTTP are mocked; artifact encoding is real.
+
+Copy `plugin.py` and `plugin_info.json` together, retain `overlay_processing.py`
+and pairing configuration, restart WanGP and refresh worker capabilities.
+For that historical release, the panel shows **0.8.16**. The
+[reviewed revision-2 manifest](tests/fixtures/sensenova_u16_self_correction_v1_draft/manifest.json)
+identifies the frozen contract fixtures. Historical draft filenames and flags
+are retained byte-for-byte; they do not describe current implementation status.
+
+## Release 0.8.15
+
+- Adds **SenseNova U1.6 8B MoT** (`sensenova_u1_6_8b_mot`) alongside U1.5.
+  Standard starts at the native 50 steps, guidance 4.0, flow shift 3.0.
+  Separate official U1.6 8-step and 4-step profiles use guidance 1.0 and
+  flow shift 3.0, with the exact versioned LoRAs from WanGP's shared
+  SenseNova directory. Missing accelerators are unavailable, never substituted.
+- Preserves U1.5 jobs and its existing 12-step Fast recipe, all three
+  reference modes, the three-reference limit and four delivery sizes.
+- Explicitly uses FG so one multiline brief remains one infographic. Forces
+  self-correction Disabled for this job without changing workstation preferences;
+  requests enabling correction are rejected. Reference edits asking to fix
+  lettering remain supported ordinary generative edits, not verified proofreading.
+- Preserves actual PNG/JPEG/WebP encoding and honest upload naming/MIME, with
+  exact delivery dimensions. Canonical output-path aliases are deduplicated;
+  genuinely extra U1.6 outputs fail rather than being silently discarded.
+- Requires matching Midom selection/serialization support. Self-correction
+  is not advertised in this release. Regression checks are not GPU qualification.
+- Local verification against WanGP 20.20: **1,866 passed, six skipped**, plus
+  four native ACE tokenizer CPU vectors. This includes 84 new U1.6 regressions;
+  inference and HTTP are mocked, while image delivery uses real Pillow encoding.
+
+Copy `plugin.py` and `plugin_info.json` together, retain `overlay_processing.py`
+and pairing configuration, restart WanGP and refresh worker capabilities.
+For that historical release, the panel shows **0.8.15**. First test a single multiline infographic,
+then an ordered-reference edit. No historical jobs need to be rewritten.
+
 ## Release 0.8.14
 
 - Fixes ACE XL's native-text integrity check for WanGP's template preprocessing
@@ -330,6 +455,7 @@ Z-Image family:
 SenseNova family:
 
 - `sensenova_u1_5_8b_mot`
+- `sensenova_u1_6_8b_mot`
 
 Important image behavior:
 
@@ -366,11 +492,12 @@ Important image behavior:
 - The optional Qwen Image 2.1 Pruna v0.1 profiles run at 8 steps for balanced speed and quality or 5 steps for the shortest Pruna runtime. Both support at most 3 ordered references, use WanGP's Pruna scheduler, and do not support negative prompts.
 - Qwen Image 2.1 accelerator profiles remain limited to RGB generation and ordinary RGB reference-edit workflows. Accelerated reframing, RGBA, structural control, and accelerated masked editing are not advertised without separate validation.
 - Z-Image control variants are better suited for structure/layout control from pose, depth, edge, or raw control inputs.
-- SenseNova U1.5 is optimized for high-resolution text-heavy layouts and infographics; the bridge renders Midom delivery sizes through a larger internal render and center-crop/downscale adapter for text quality.
+- SenseNova U1.5 and U1.6 support high-resolution text-heavy layouts and infographics; the bridge renders Midom delivery sizes through a larger internal render and center-crop/downscale adapter for text quality. U1.6 is a separate selection, not a silent replacement for U1.5.
 - SenseNova landscape and portrait delivery currently render internally at `5440x3072` and `3072x5440` respectively, then return the requested Midom-visible size.
 - WanGP v18 API resolution validation uses a generic 1080p ceiling when a model omits its resolution budget. For SenseNova only, the Bridge temporarily declares the existing internal-render budget for the whole job, then restores the original model definition. Explicit WanGP model budgets are respected; no global configuration or output dimensions are changed.
 - SenseNova Midom jobs force WanGP KV Cache to `Disabled` for the current high-resolution quality/stability baseline.
-- The curated SenseNova accelerator profile uses the official 8-step accelerator LoRA with a tested 12-step Midom fast setting.
+- The U1.5 accelerator profile retains its official 8-step LoRA with the tested 12-step Midom fast setting. U1.6 has distinct official 8-step and 4-step profiles with its own matching LoRAs. Both versions use WanGP's shared `sensenova_u1_5_8b_mot` LoRA directory.
+- U1.6 submits a multiline brief as one FG prompt. Self-correction defaults to Disabled; 0.8.16 adds the separately negotiated Automatic/Always Review contract with one final image. Text Fix Edit and Keep Draft are not exposed.
 
 Supported image output types:
 
@@ -933,6 +1060,10 @@ For the complete public-checkout run:
 ```bash
 WAN2GP_ROOT=/path/to/Wan2GP python -m pytest -q tests
 ```
+
+An optional SenseNova metadata-envelope cross-check also reads the Midom
+source. Set `MIDOM_SOURCE_ROOT=/path/to/Midom` to enable it; otherwise that
+one check is skipped and the independent fixture/runtime checks still run.
 
 The separate offline ACE tokenizer check uses the synthetic pinned vectors in
 `tests/fixtures/music_song_v1_tokenizer_evidence_draft.json`. With Transformers

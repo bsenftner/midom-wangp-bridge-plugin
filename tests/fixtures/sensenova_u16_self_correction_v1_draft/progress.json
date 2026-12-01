@@ -1,0 +1,65 @@
+{
+  "fixture_set_id": "sensenova_u16_self_correction_v1_draft_fixtures_v1",
+  "draft_revision": 2,
+  "status": "draft_not_frozen_not_implemented_not_advertised",
+  "job_case_id": "always_revision",
+  "job_id": 2603,
+  "percentage_semantics": "0 is an existing-wire placeholder, not an overall estimate; enabled-job UI is indeterminate until completion",
+  "events": [
+    {
+      "phase": "drawing_draft",
+      "status": "Drawing Draft",
+      "progress": 0,
+      "current_step": 0,
+      "total_steps": 8
+    },
+    {
+      "phase": "drawing_draft",
+      "status": "Drawing Draft",
+      "progress": 0,
+      "current_step": 7,
+      "total_steps": 8
+    },
+    {
+      "phase": "reviewing_draft",
+      "status": "Reviewing Draft",
+      "progress": 0,
+      "current_step": null,
+      "total_steps": null
+    },
+    {
+      "phase": "writing_critique",
+      "status": "Writing Critique",
+      "progress": 0,
+      "current_step": null,
+      "total_steps": null
+    },
+    {
+      "phase": "drawing_revision",
+      "status": "Drawing Revision",
+      "progress": 0,
+      "current_step": 0,
+      "total_steps": 8
+    },
+    {
+      "phase": "drawing_revision",
+      "status": "Drawing Revision",
+      "progress": 0,
+      "current_step": 7,
+      "total_steps": 8
+    },
+    {
+      "phase": "reviewing_revision",
+      "status": "Reviewing Revision",
+      "progress": 0,
+      "current_step": null,
+      "total_steps": null
+    }
+  ],
+  "progress_429": {
+    "retry_after_seconds": 4,
+    "action": "coalesce_and_resume_progress_after_deadline",
+    "inference_action": "continue_without_restart"
+  },
+  "lease_and_cancellation": "Remain enforced independently of deferred progress posts"
+}

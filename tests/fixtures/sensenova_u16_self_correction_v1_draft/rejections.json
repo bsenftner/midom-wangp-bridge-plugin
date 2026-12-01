@@ -1,0 +1,380 @@
+{
+  "fixture_set_id": "sensenova_u16_self_correction_v1_draft_fixtures_v1",
+  "draft_revision": 2,
+  "status": "draft_not_frozen_not_implemented_not_advertised",
+  "cases": [
+    {
+      "case_id": "unknown_mode",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.self_correction.mode",
+      "value": "keep_draft",
+      "expected_reason": "selection_invalid"
+    },
+    {
+      "case_id": "unknown_version",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.self_correction.contract_version",
+      "value": "future",
+      "expected_reason": "selection_invalid"
+    },
+    {
+      "case_id": "explicit_disabled_on_wire",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.self_correction.mode",
+      "value": "disabled",
+      "expected_reason": "selection_invalid"
+    },
+    {
+      "case_id": "unknown_selection_key",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.self_correction.extra",
+      "value": true,
+      "expected_reason": "selection_invalid"
+    },
+    {
+      "case_id": "explicit_null_both",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.self_correction",
+      "value": null,
+      "expected_reason": "selection_invalid"
+    },
+    {
+      "case_id": "native_settings",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.custom_settings",
+      "value": {
+        "self_correction": "Always"
+      },
+      "expected_reason": "native_settings_forbidden"
+    },
+    {
+      "case_id": "paragraph_mode",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.options.multi_prompts_gen_type",
+      "value": "PG",
+      "expected_reason": "prompt_mode_invalid"
+    },
+    {
+      "case_id": "extra_outputs",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "output.count",
+      "value": 2,
+      "expected_reason": "output_count_invalid"
+    },
+    {
+      "case_id": "native_batch",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.batch_size",
+      "value": 2,
+      "expected_reason": "native_batch_invalid"
+    },
+    {
+      "case_id": "native_batch_boolean",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.batch_size",
+      "value": true,
+      "expected_reason": "native_batch_invalid"
+    },
+    {
+      "case_id": "native_repeat_boolean",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.repeat_generation",
+      "value": true,
+      "expected_reason": "native_batch_invalid"
+    },
+    {
+      "case_id": "native_batch_float",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.batch_size",
+      "value": 1.0,
+      "expected_reason": "native_batch_invalid"
+    },
+    {
+      "case_id": "native_repeat_float",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "generation.repeat_generation",
+      "value": 1.0,
+      "expected_reason": "native_batch_invalid"
+    },
+    {
+      "case_id": "u15_enabled",
+      "scope": "candidate_and_claim",
+      "base_case_id": "always_revision",
+      "set_path": "model_id",
+      "value": "sensenova_u1_5_8b_mot",
+      "expected_reason": "model_unsupported"
+    },
+    {
+      "case_id": "summary_claim_disagree",
+      "scope": "claim_only",
+      "base_case_id": "always_revision",
+      "set_path": "generation.self_correction.mode",
+      "value": "automatic",
+      "expected_reason": "selection_mismatch"
+    },
+    {
+      "case_id": "null_candidate_with_omitted_claim",
+      "scope": "candidate_only",
+      "base_case_id": "off",
+      "set_path": "summary.self_correction",
+      "value": null,
+      "expected_reason": "selection_mismatch"
+    },
+    {
+      "case_id": "null_claim_with_omitted_candidate",
+      "scope": "claim_only",
+      "base_case_id": "off",
+      "set_path": "generation.self_correction",
+      "value": null,
+      "expected_reason": "selection_mismatch"
+    },
+    {
+      "case_id": "candidate_batch_boolean",
+      "scope": "candidate_only",
+      "base_case_id": "always_revision",
+      "set_path": "summary.batch_size",
+      "value": true,
+      "expected_reason": "native_batch_invalid"
+    },
+    {
+      "case_id": "legacy_worker",
+      "scope": "discovery",
+      "base_case_id": "always_revision",
+      "set_path": "limits.self_correction_contracts",
+      "value": {},
+      "expected_reason": "contract_unavailable"
+    },
+    {
+      "case_id": "accelerator_disappeared_before_claim",
+      "scope": "discovery",
+      "base_case_id": "always_revision",
+      "set_path": "accelerator_profiles.1.available",
+      "value": false,
+      "expected_reason": "accelerator_unavailable"
+    },
+    {
+      "case_id": "cancel_after_draft",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "execution_evidence.cancel_requested",
+      "value": true,
+      "expected_reason": "cancel_requested"
+    },
+    {
+      "case_id": "native_failure_after_draft",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "execution_evidence.session_success",
+      "value": false,
+      "expected_reason": "native_failure"
+    },
+    {
+      "case_id": "no_return_observation",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.native_call_completed",
+      "value": false,
+      "expected_reason": "execution_evidence_missing"
+    },
+    {
+      "case_id": "saved_draft_not_final",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "execution_evidence.native_correction_returned_final",
+      "value": false,
+      "expected_reason": "execution_evidence_missing"
+    },
+    {
+      "case_id": "stale_or_wrong_job_output",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "execution_evidence.fresh_job_association",
+      "value": false,
+      "expected_reason": "artifact_association_invalid"
+    },
+    {
+      "case_id": "native_bound_changed",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "execution_evidence.native_max_images",
+      "value": 5,
+      "expected_reason": "native_bound_invalid"
+    },
+    {
+      "case_id": "extra_final_image",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "execution_evidence.distinct_final_image_count",
+      "value": 2,
+      "expected_reason": "output_count_invalid"
+    },
+    {
+      "case_id": "hash_mismatch",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.artifact_sha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_reason": "artifact_hash_mismatch"
+    },
+    {
+      "case_id": "completion_file_id_changed",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.artifacts.0.file_id",
+      "value": 999999,
+      "expected_reason": "artifact_reference_mismatch"
+    },
+    {
+      "case_id": "completion_artifact_id_changed",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.artifacts.0.artifact_id",
+      "value": 999999,
+      "expected_reason": "artifact_reference_mismatch"
+    },
+    {
+      "case_id": "outer_recipe_changed",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.recipe_version",
+      "value": "unrequested_recipe",
+      "expected_reason": "completion_selection_mismatch"
+    },
+    {
+      "case_id": "outer_steps_changed",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.num_inference_steps",
+      "value": 40,
+      "expected_reason": "completion_selection_mismatch"
+    },
+    {
+      "case_id": "outer_guidance_changed",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.guidance_scale",
+      "value": 4.0,
+      "expected_reason": "completion_selection_mismatch"
+    },
+    {
+      "case_id": "outer_shift_changed",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.flow_shift",
+      "value": 4.0,
+      "expected_reason": "completion_selection_mismatch"
+    },
+    {
+      "case_id": "fabricated_revision_count",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.observed_revision_count",
+      "value": 3,
+      "expected_reason": "counts_invalid"
+    },
+    {
+      "case_id": "count_over_bound",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.observed_render_count",
+      "value": 5,
+      "expected_reason": "counts_invalid"
+    },
+    {
+      "case_id": "bool_is_not_count",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.observed_render_count",
+      "value": true,
+      "expected_reason": "counts_invalid"
+    },
+    {
+      "case_id": "accuracy_verified",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.text_accuracy",
+      "value": "verified",
+      "expected_reason": "accuracy_claim_invalid"
+    },
+    {
+      "case_id": "completion_mode_changed",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.requested_mode",
+      "value": "automatic",
+      "expected_reason": "completion_selection_mismatch"
+    },
+    {
+      "case_id": "empty_critique_cannot_be_invalid_utf8",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction",
+      "value": {
+        "contract_version": "sensenova_u16_text_self_correction_v1",
+        "requested_mode": "always_review",
+        "effective_native_mode": "Always",
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+        "native_call_completed": true,
+        "observed_render_count": 2,
+        "observed_revision_count": 1,
+        "elapsed_ms": 180000,
+        "artifact_index": 0,
+        "artifact_sha256": "8aaa6bd82a361e87fb16d7766ca0bed26953616aea17488ecea892afab32c095",
+        "text_accuracy": "not_verified",
+        "review_original_bytes": 0,
+        "review_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "review_status": "invalid_utf8",
+        "review_preview": null,
+        "review_truncated": null
+      },
+      "expected_reason": "review_metadata_invalid"
+    },
+    {
+      "case_id": "unknown_completion_field",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.extra",
+      "value": 1,
+      "expected_reason": "completion_schema_invalid"
+    },
+    {
+      "case_id": "review_hash_mismatch",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.review_sha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_reason": "review_hash_mismatch"
+    },
+    {
+      "case_id": "preview_too_large",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.review_preview",
+      "value": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "expected_reason": "review_metadata_invalid"
+    },
+    {
+      "case_id": "unknown_review_status",
+      "scope": "completion",
+      "base_case_id": "always_revision",
+      "set_path": "payload.generation_metadata.self_correction.review_status",
+      "value": "verified",
+      "expected_reason": "review_metadata_invalid"
+    }
+  ],
+  "failure_rule": "No native-error/cancelled draft delivery, fallback, rerender, lease bypass or replacement parent. Metadata validation errors do not authorize new inference."
+}

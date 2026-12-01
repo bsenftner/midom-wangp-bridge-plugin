@@ -1,0 +1,884 @@
+{
+  "fixture_set_id": "sensenova_u16_self_correction_v1_draft_fixtures_v1",
+  "draft_revision": 2,
+  "status": "draft_not_frozen_not_implemented_not_advertised",
+  "artifacts": {
+    "PNG": {
+      "bytes_base64": "iVBORw0KGgoAAAANSUhEUgAABQAAAALQCAIAAABAH0oBAAAQqUlEQVR4nO3XQRHAIADAsDENyEEJ/oXgYrujiYJ+O+baDwAAANzu/TsAAAAAvmCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQIIBBgAAIMEAAwAAkGCAAQAASDDAAAAAJBhgAAAAEgwwAAAACQYYAACABAMMAABAggEGAAAgwQADAACQYIABAABIMMAAAAAkGGAAAAASDDAAAAAJBhgAAIAEAwwAAECCAQYAACDBAAMAAJBggAEAAEgwwAAAACQYYAAAABIMMAAAAAkGGAAAgAQDDAAAQMIBc98GSkadhTgAAAAASUVORK5CYII=",
+      "sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+      "bytes": 4322,
+      "width": 1280,
+      "height": 720,
+      "color_mode": "rgb",
+      "mime_type": "image/png"
+    },
+    "JPEG": {
+      "bytes_base64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCALQBQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzKiiivUPLCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//9k=",
+      "sha256": "236030d5ac05c962c7d92d5a0c2ab7468da68850627c6a641c2451b078688a82",
+      "bytes": 15029,
+      "width": 1280,
+      "height": 720,
+      "color_mode": "rgb",
+      "mime_type": "image/jpeg"
+    },
+    "WEBP": {
+      "bytes_base64": "UklGRqwGAABXRUJQVlA4IKAGAAAwxQCdASoABdACPm02mUmkIyKhIAgAgA2JaW7hd2Ee3AAAE9gHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99YAAD+/9CXn/6hxSHof/90GWcM5gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "sha256": "8aaa6bd82a361e87fb16d7766ca0bed26953616aea17488ecea892afab32c095",
+      "bytes": 1716,
+      "width": 1280,
+      "height": 720,
+      "color_mode": "rgb",
+      "mime_type": "image/webp"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "automatic_zero",
+      "job_id": 2601,
+      "requested_mode": "automatic",
+      "requested_profile_id": "standard",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9001,
+            "file_id": 9101,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "standard",
+          "num_inference_steps": 50,
+          "guidance_scale": 4,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "automatic",
+            "effective_native_mode": "Enabled",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "standard",
+            "native_call_completed": true,
+            "observed_render_count": 1,
+            "observed_revision_count": 0,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 60,
+            "review_sha256": "15085ee448f049311746f8a6e247991902c180d89b52c2cb88cf5d93220341a8",
+            "review_status": "available",
+            "review_preview": "No correction: the review of the draft found nothing to fix.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+        "bytes": 4322,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/png",
+        "artifact_id": 9001,
+        "file_id": 9101,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "standard",
+        "num_inference_steps": 50,
+        "guidance_scale": 4,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": null
+    },
+    {
+      "case_id": "always_zero",
+      "job_id": 2602,
+      "requested_mode": "always_review",
+      "requested_profile_id": "standard",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9002,
+            "file_id": 9102,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "standard",
+          "num_inference_steps": 50,
+          "guidance_scale": 4,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "always_review",
+            "effective_native_mode": "Always",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "standard",
+            "native_call_completed": true,
+            "observed_render_count": 1,
+            "observed_revision_count": 0,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "236030d5ac05c962c7d92d5a0c2ab7468da68850627c6a641c2451b078688a82",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 59,
+            "review_sha256": "f5191b3786a8df99258d51e65901091f72852bf0179a519d69371b60a0ae95d2",
+            "review_status": "available",
+            "review_preview": "The visible title and captions match the requested wording.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "236030d5ac05c962c7d92d5a0c2ab7468da68850627c6a641c2451b078688a82",
+        "bytes": 15029,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/jpeg",
+        "artifact_id": 9002,
+        "file_id": 9102,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "standard",
+        "num_inference_steps": 50,
+        "guidance_scale": 4,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": null
+    },
+    {
+      "case_id": "always_revision",
+      "job_id": 2603,
+      "requested_mode": "always_review",
+      "requested_profile_id": "sensenova_u1_6_official_8_step",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9003,
+            "file_id": 9103,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+          "num_inference_steps": 8,
+          "guidance_scale": 1,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "always_review",
+            "effective_native_mode": "Always",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+            "native_call_completed": true,
+            "observed_render_count": 2,
+            "observed_revision_count": 1,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "8aaa6bd82a361e87fb16d7766ca0bed26953616aea17488ecea892afab32c095",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 60,
+            "review_sha256": "15085ee448f049311746f8a6e247991902c180d89b52c2cb88cf5d93220341a8",
+            "review_status": "available",
+            "review_preview": "No correction: the review of the draft found nothing to fix.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "8aaa6bd82a361e87fb16d7766ca0bed26953616aea17488ecea892afab32c095",
+        "bytes": 1716,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/webp",
+        "artifact_id": 9003,
+        "file_id": 9103,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+        "num_inference_steps": 8,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": null
+    },
+    {
+      "case_id": "revision_ceiling",
+      "job_id": 2604,
+      "requested_mode": "always_review",
+      "requested_profile_id": "standard",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9004,
+            "file_id": 9104,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "standard",
+          "num_inference_steps": 50,
+          "guidance_scale": 4,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "always_review",
+            "effective_native_mode": "Always",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "standard",
+            "native_call_completed": true,
+            "observed_render_count": 4,
+            "observed_revision_count": 3,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 107,
+            "review_sha256": "eeee34fda48704c1b015f2d06cf8fba666bc6c406af18592984e7350a9264149",
+            "review_status": "available",
+            "review_preview": "Review of the draft:\nFix the title.\n\nReview of fix 1:\nFix the subtitle.\n\nReview of fix 2:\nAlign the footer.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+        "bytes": 4322,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/png",
+        "artifact_id": 9004,
+        "file_id": 9104,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "standard",
+        "num_inference_steps": 50,
+        "guidance_scale": 4,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": false
+    },
+    {
+      "case_id": "unknown_counts",
+      "job_id": 2605,
+      "requested_mode": "automatic",
+      "requested_profile_id": "sensenova_u1_6_official_4_step",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9005,
+            "file_id": 9105,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+          "num_inference_steps": 4,
+          "guidance_scale": 1,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "automatic",
+            "effective_native_mode": "Enabled",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+            "native_call_completed": true,
+            "observed_render_count": null,
+            "observed_revision_count": null,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "236030d5ac05c962c7d92d5a0c2ab7468da68850627c6a641c2451b078688a82",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 60,
+            "review_sha256": "15085ee448f049311746f8a6e247991902c180d89b52c2cb88cf5d93220341a8",
+            "review_status": "available",
+            "review_preview": "No correction: the review of the draft found nothing to fix.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "236030d5ac05c962c7d92d5a0c2ab7468da68850627c6a641c2451b078688a82",
+        "bytes": 15029,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/jpeg",
+        "artifact_id": 9005,
+        "file_id": 9105,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+        "num_inference_steps": 4,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": null
+    },
+    {
+      "case_id": "ordered_references",
+      "job_id": 2606,
+      "requested_mode": "always_review",
+      "requested_profile_id": "sensenova_u1_6_official_8_step",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9006,
+            "file_id": 9106,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+          "num_inference_steps": 8,
+          "guidance_scale": 1,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "use_reference_images",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [
+            {
+              "input_id": 100,
+              "sequence": 0,
+              "role": "source_image",
+              "sha256": "cbe09c60249ae73960c4b72269fb9f8b2af0b38bf20746b1c7f1b98087843e54"
+            },
+            {
+              "input_id": 101,
+              "sequence": 1,
+              "role": "supporting_reference",
+              "sha256": "addc75e8106470c19d90481b78ea19daabda258c8f1ff217ac4c0d5d0813ba60"
+            },
+            {
+              "input_id": 102,
+              "sequence": 2,
+              "role": "supporting_reference",
+              "sha256": "ddcbe15f577b4d07afb9502e83a15d04c5e36a89a747d401fb1b5a24501d4c43"
+            }
+          ],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "always_review",
+            "effective_native_mode": "Always",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+            "native_call_completed": true,
+            "observed_render_count": 3,
+            "observed_revision_count": 2,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "8aaa6bd82a361e87fb16d7766ca0bed26953616aea17488ecea892afab32c095",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 60,
+            "review_sha256": "15085ee448f049311746f8a6e247991902c180d89b52c2cb88cf5d93220341a8",
+            "review_status": "available",
+            "review_preview": "No correction: the review of the draft found nothing to fix.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "8aaa6bd82a361e87fb16d7766ca0bed26953616aea17488ecea892afab32c095",
+        "bytes": 1716,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/webp",
+        "artifact_id": 9006,
+        "file_id": 9106,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+        "num_inference_steps": 8,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": null
+    },
+    {
+      "case_id": "primary_reference",
+      "job_id": 2607,
+      "requested_mode": "automatic",
+      "requested_profile_id": "sensenova_u1_6_official_4_step",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9007,
+            "file_id": 9107,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+          "num_inference_steps": 4,
+          "guidance_scale": 1,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "first_reference_defines_dimensions",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [
+            {
+              "input_id": 100,
+              "sequence": 0,
+              "role": "source_image",
+              "sha256": "cbe09c60249ae73960c4b72269fb9f8b2af0b38bf20746b1c7f1b98087843e54"
+            }
+          ],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "automatic",
+            "effective_native_mode": "Enabled",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+            "native_call_completed": true,
+            "observed_render_count": 2,
+            "observed_revision_count": 1,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 60,
+            "review_sha256": "15085ee448f049311746f8a6e247991902c180d89b52c2cb88cf5d93220341a8",
+            "review_status": "available",
+            "review_preview": "No correction: the review of the draft found nothing to fix.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+        "bytes": 4322,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/png",
+        "artifact_id": 9007,
+        "file_id": 9107,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+        "num_inference_steps": 4,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": null
+    },
+    {
+      "case_id": "automatic_eight",
+      "job_id": 2608,
+      "requested_mode": "automatic",
+      "requested_profile_id": "sensenova_u1_6_official_8_step",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9008,
+            "file_id": 9108,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+          "num_inference_steps": 8,
+          "guidance_scale": 1,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "automatic",
+            "effective_native_mode": "Enabled",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+            "native_call_completed": true,
+            "observed_render_count": 1,
+            "observed_revision_count": 0,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "236030d5ac05c962c7d92d5a0c2ab7468da68850627c6a641c2451b078688a82",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 60,
+            "review_sha256": "15085ee448f049311746f8a6e247991902c180d89b52c2cb88cf5d93220341a8",
+            "review_status": "available",
+            "review_preview": "No correction: the review of the draft found nothing to fix.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "236030d5ac05c962c7d92d5a0c2ab7468da68850627c6a641c2451b078688a82",
+        "bytes": 15029,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/jpeg",
+        "artifact_id": 9008,
+        "file_id": 9108,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "sensenova_u1_6_official_8_step",
+        "num_inference_steps": 8,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": null
+    },
+    {
+      "case_id": "always_four",
+      "job_id": 2609,
+      "requested_mode": "always_review",
+      "requested_profile_id": "sensenova_u1_6_official_4_step",
+      "payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9009,
+            "file_id": 9109,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+          "num_inference_steps": 4,
+          "guidance_scale": 1,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "always_review",
+            "effective_native_mode": "Always",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+            "native_call_completed": true,
+            "observed_render_count": 2,
+            "observed_revision_count": 1,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "8aaa6bd82a361e87fb16d7766ca0bed26953616aea17488ecea892afab32c095",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 60,
+            "review_sha256": "15085ee448f049311746f8a6e247991902c180d89b52c2cb88cf5d93220341a8",
+            "review_status": "available",
+            "review_preview": "No correction: the review of the draft found nothing to fix.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "received_artifact": {
+        "sha256": "8aaa6bd82a361e87fb16d7766ca0bed26953616aea17488ecea892afab32c095",
+        "bytes": 1716,
+        "width": 1280,
+        "height": 720,
+        "color_mode": "rgb",
+        "mime_type": "image/webp",
+        "artifact_id": 9009,
+        "file_id": 9109,
+        "artifact_index": 0
+      },
+      "stored_recipe": {
+        "recipe_version": "sensenova_u1_6_image_v1",
+        "accelerator_profile_id": "sensenova_u1_6_official_4_step",
+        "num_inference_steps": 4,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      "execution_evidence": {
+        "session_success": true,
+        "cancel_requested": false,
+        "cancelled": false,
+        "native_correction_returned_final": true,
+        "fresh_job_association": true,
+        "native_max_images": 4,
+        "distinct_final_image_count": 1
+      },
+      "native_observation_note": "Counts come from a scoped native return observer, never from this stock review text or the one uploaded image.",
+      "final_image_reviewed_again": null
+    }
+  ],
+  "replays": [
+    {
+      "case_id": "identical_completion",
+      "original_case_id": "automatic_zero",
+      "submitted_payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9001,
+            "file_id": 9101,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "standard",
+          "num_inference_steps": 50,
+          "guidance_scale": 4,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "automatic",
+            "effective_native_mode": "Enabled",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "standard",
+            "native_call_completed": true,
+            "observed_render_count": 1,
+            "observed_revision_count": 0,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 60,
+            "review_sha256": "15085ee448f049311746f8a6e247991902c180d89b52c2cb88cf5d93220341a8",
+            "review_status": "available",
+            "review_preview": "No correction: the review of the draft found nothing to fix.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "expected": "idempotent_existing_completion_no_overwrite"
+    },
+    {
+      "case_id": "changed_review_completion",
+      "original_case_id": "automatic_zero",
+      "submitted_payload": {
+        "backend": "wangp",
+        "model_id": "sensenova_u1_6_8b_mot",
+        "artifacts": [
+          {
+            "artifact_id": 9001,
+            "file_id": 9101,
+            "artifact_index": 0
+          }
+        ],
+        "generation_metadata": {
+          "model_id": "sensenova_u1_6_8b_mot",
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "accelerator_profile_id": "standard",
+          "num_inference_steps": 50,
+          "guidance_scale": 4,
+          "flow_shift": 3.0,
+          "prompt_processing_mode": "FG",
+          "reference_mode": "none",
+          "requested_resolution": "1280x720",
+          "internal_render_resolution": "5440x3072",
+          "final_output_resolution": "1280x720",
+          "ordered_reference_inputs": [],
+          "self_correction": {
+            "contract_version": "sensenova_u16_text_self_correction_v1",
+            "requested_mode": "automatic",
+            "effective_native_mode": "Enabled",
+            "recipe_version": "sensenova_u1_6_image_v1",
+            "accelerator_profile_id": "standard",
+            "native_call_completed": true,
+            "observed_render_count": 1,
+            "observed_revision_count": 0,
+            "elapsed_ms": 180000,
+            "artifact_index": 0,
+            "artifact_sha256": "291c997fffb9de73be0c481f9ac041d68e1a0d09633b2ae63015b749d80c2d27",
+            "text_accuracy": "not_verified",
+            "review_original_bytes": 25,
+            "review_sha256": "ff09b5d69d8d66ad55f213f9e23621dc36c5becaab6e13e862cf5a28e0aa54df",
+            "review_status": "available",
+            "review_preview": "A different later review.",
+            "review_truncated": false
+          }
+        },
+        "processing_metadata": {}
+      },
+      "expected": "completion_conflict_no_overwrite"
+    }
+  ]
+}

@@ -1,0 +1,2868 @@
+{
+  "fixture_set_id": "sensenova_u16_self_correction_v1_draft_fixtures_v1",
+  "draft_revision": 2,
+  "status": "draft_not_frozen_not_implemented_not_advertised",
+  "contract_version": "sensenova_u16_text_self_correction_v1",
+  "model_capability": {
+    "model_id": "sensenova_u1_6_8b_mot",
+    "family": "sensenova",
+    "media_type": "image",
+    "display_name": "SenseNova U1.6 8B MoT",
+    "supported": true,
+    "detected": true,
+    "capabilities": {
+      "text_to_image": true,
+      "image_reference": true,
+      "inpaint": false,
+      "control": false,
+      "multi_output": true,
+      "image_edit": true,
+      "multi_reference_images": true,
+      "ordered_reference_images": true,
+      "native_high_res_render": true,
+      "prompt_enhancement_by_worker": false
+    },
+    "limits": {
+      "max_outputs": 6,
+      "max_steps": 50,
+      "max_prompt_chars": 8000,
+      "max_reference_images": 3,
+      "max_control_images": 0,
+      "control_modes": [],
+      "max_artifact_bytes": 52428800,
+      "resolutions": [
+        "1024x1024",
+        "1280x720",
+        "2048x2048",
+        "720x1280"
+      ],
+      "input_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "output_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "reference_modes": [
+        "first_reference_defines_dimensions",
+        "none",
+        "use_reference_images"
+      ],
+      "internal_render_resolutions": {
+        "1024x1024": "2880x2880",
+        "1280x720": "5440x3072",
+        "2048x2048": "2880x2880",
+        "720x1280": "3072x5440"
+      },
+      "native_high_res_render": true,
+      "dimension_alignment": 32,
+      "recipe_version": "sensenova_u1_6_image_v1",
+      "prompt_processing_modes": [
+        "FG"
+      ],
+      "output_color_modes": [
+        "rgb"
+      ],
+      "self_correction_contracts": {
+        "sensenova_u16_text_self_correction_v1": {
+          "modes": [
+            "automatic",
+            "always_review"
+          ],
+          "accelerator_profile_ids": [
+            "standard",
+            "sensenova_u1_6_official_8_step",
+            "sensenova_u1_6_official_4_step"
+          ],
+          "reference_modes": [
+            "first_reference_defines_dimensions",
+            "none",
+            "use_reference_images"
+          ],
+          "delivery_resolutions": [
+            "1024x1024",
+            "1280x720",
+            "2048x2048",
+            "720x1280"
+          ],
+          "prompt_processing_mode": "FG",
+          "max_outputs": 1,
+          "native_batch_size": 1,
+          "max_revision_renders": 3,
+          "final_image_only": true,
+          "review_preview_max_bytes": 4096,
+          "review_read_max_bytes": 65536,
+          "review_stream_probe_extra_bytes": 1
+        }
+      }
+    },
+    "accelerator_profiles": [
+      {
+        "profile_id": "standard",
+        "display_name": "Standard",
+        "description": "SenseNova U1.6 native 50-step Standard recipe; no accelerator. Self-correction is off by default. Automatic or Always Review can be selected.",
+        "quality_tier": "standard",
+        "available": true,
+        "default": true,
+        "steps": 50,
+        "guidance_scale": 4,
+        "flow_shift": 3
+      },
+      {
+        "profile_id": "sensenova_u1_6_official_8_step",
+        "display_name": "Fast - 8 steps",
+        "description": "Official SenseNova U1.6 8-step accelerator. Self-correction is off by default. Automatic or Always Review can be selected.",
+        "quality_tier": "fast",
+        "steps": 8,
+        "available": true,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      {
+        "profile_id": "sensenova_u1_6_official_4_step",
+        "display_name": "Very fast - 4 steps",
+        "description": "Official SenseNova U1.6 4-step accelerator. Self-correction is off by default. Automatic or Always Review can be selected.",
+        "quality_tier": "very_fast",
+        "steps": 4,
+        "available": true,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      }
+    ]
+  },
+  "pairing_report": {
+    "schema_version": 1,
+    "media_types": [
+      "audio",
+      "image",
+      "video"
+    ],
+    "models": [
+      {
+        "model_id": "flux2_dev",
+        "family": "flux2",
+        "media_type": "image",
+        "display_name": "Flux 2 Dev",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": true,
+          "control": false,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 3,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "flux2_klein_4b",
+        "family": "flux2",
+        "media_type": "image",
+        "display_name": "Flux 2 Klein 4B",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": true,
+          "control": false,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 3,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "flux2_klein_9b",
+        "family": "flux2",
+        "media_type": "image",
+        "display_name": "Flux 2 Klein 9B",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": true,
+          "control": false,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 3,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "pi_flux2",
+        "family": "flux2",
+        "media_type": "image",
+        "display_name": "pi-FLUX.2",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": true,
+          "control": false,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 3,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "qwen_image_20B",
+        "family": "qwen",
+        "media_type": "image",
+        "display_name": "Qwen Image 20B",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": false,
+          "inpaint": false,
+          "control": false,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 0,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          },
+          {
+            "profile_id": "qwen_2512_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Lightning accelerator for faster text-to-image generation.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_2512_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Lightning accelerator for fastest text-to-image generation.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_lightning_v1_1_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Lightning accelerator for faster text-to-image generation.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_lightning_v1_0_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Lightning accelerator for fastest text-to-image generation.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          }
+        ]
+      },
+      {
+        "model_id": "qwen_image_21_7B",
+        "family": "qwen",
+        "media_type": "image",
+        "display_name": "Qwen Image 2.1 7B",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": true,
+          "control": false,
+          "multi_output": true,
+          "image_edit": true,
+          "multi_reference_images": true,
+          "ordered_reference_images": true,
+          "masked_edit": true,
+          "prompt_enhancement_by_worker": false,
+          "rgba": true,
+          "outpaint": true,
+          "curated_variation": true,
+          "scene_integration": true,
+          "atmosphere_overlay": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 10,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/png"
+          ],
+          "reference_modes": [
+            "none",
+            "ordered_reference_images",
+            "primary_image_edit"
+          ],
+          "internal_render_resolutions": {
+            "1024x1024": "1024x1024",
+            "1280x720": "1280x736",
+            "720x1280": "736x1280",
+            "768x768": "768x768"
+          },
+          "dimension_alignment": 32,
+          "image_tasks": [
+            "generate",
+            "edit",
+            "masked_edit",
+            "outpaint",
+            "curated_variation",
+            "scene_integration",
+            "atmosphere_overlay"
+          ],
+          "masked_edit": {
+            "contract_version": "qwen21_masked_edit_v1",
+            "reference_mode": "primary_image_edit",
+            "max_supporting_reference_images": 1,
+            "methods": [
+              "lanpaint_5",
+              "masked_denoising"
+            ],
+            "edit_strengths": [
+              "balanced"
+            ],
+            "mask_semantics": [
+              "luminance_white_edit_v1"
+            ],
+            "mask_mime_types": [
+              "image/png"
+            ],
+            "mask_pixel_values": [
+              0,
+              255
+            ],
+            "mask_alpha_semantics": false,
+            "allow_full_image_edit": true,
+            "accelerator_profile_ids": [
+              "standard"
+            ],
+            "output_color_mode": "RGB",
+            "delivery_resolutions": [
+              "1024x1024",
+              "1280x720",
+              "720x1280",
+              "768x768"
+            ],
+            "dimension_alignment": 32,
+            "canvas_adapter": {
+              "source_padding": "edge_replication",
+              "mask_padding": "black_protected",
+              "output": "center_crop_to_delivery_size"
+            }
+          },
+          "outpaint": {
+            "contract_version": "qwen21_outpaint_v1",
+            "reference_mode": "primary_image_edit",
+            "max_source_images": 1,
+            "placement_modes": [
+              "explicit_rectangle"
+            ],
+            "source_scale_modes": [
+              "fit_without_crop_no_upscale"
+            ],
+            "accelerator_profile_ids": [
+              "standard"
+            ],
+            "output_modes": [
+              "rgb"
+            ],
+            "output_mime_types": [
+              "image/png"
+            ],
+            "delivery_resolutions": [
+              "768x768",
+              "1024x1024",
+              "1280x720",
+              "720x1280"
+            ]
+          },
+          "scene_integration": {
+            "contract_version": "qwen21_scene_integration_v1",
+            "output_mime_types": [
+              "image/png"
+            ],
+            "output_color_modes": [
+              "rgb"
+            ],
+            "delivery_resolutions": [
+              "1024x1024",
+              "1280x720",
+              "720x1280",
+              "768x768"
+            ],
+            "accelerator_profile_ids": [
+              "standard"
+            ],
+            "profiles": [
+              {
+                "profile_id": "draft_v1",
+                "integration_mode": "full_scene",
+                "input_roles": [
+                  "scene_composite"
+                ],
+                "mask_required": false,
+                "max_outputs": 6,
+                "internal_render_resolutions": {
+                  "1024x1024": "1024x1024",
+                  "1280x720": "1280x736",
+                  "720x1280": "736x1280",
+                  "768x768": "768x768"
+                },
+                "protected_pixel_guarantee": false
+              },
+              {
+                "profile_id": "production_v1",
+                "integration_mode": "edge_matte",
+                "input_roles": [
+                  "location_plate",
+                  "placed_asset",
+                  "integration_matte"
+                ],
+                "mask_required": true,
+                "mask_semantics": "luminance_white_edit_v1",
+                "max_outputs": 1,
+                "internal_render_resolutions": {
+                  "1024x1024": "1536x1536",
+                  "1280x720": "1920x1088",
+                  "720x1280": "1088x1920",
+                  "768x768": "1152x1152"
+                },
+                "protected_pixel_guarantee": "exact_post_generation_restore_v1",
+                "placed_asset_limit": 1
+              }
+            ]
+          },
+          "scene_integration_contracts": [
+            {
+              "contract_version": "qwen21_scene_integration_v1",
+              "output_mime_types": [
+                "image/png"
+              ],
+              "output_color_modes": [
+                "rgb"
+              ],
+              "delivery_resolutions": [
+                "1024x1024",
+                "1280x720",
+                "720x1280",
+                "768x768"
+              ],
+              "accelerator_profile_ids": [
+                "standard"
+              ],
+              "profiles": [
+                {
+                  "profile_id": "draft_v1",
+                  "integration_mode": "full_scene",
+                  "input_roles": [
+                    "scene_composite"
+                  ],
+                  "mask_required": false,
+                  "max_outputs": 6,
+                  "internal_render_resolutions": {
+                    "1024x1024": "1024x1024",
+                    "1280x720": "1280x736",
+                    "720x1280": "736x1280",
+                    "768x768": "768x768"
+                  },
+                  "protected_pixel_guarantee": false
+                },
+                {
+                  "profile_id": "production_v1",
+                  "integration_mode": "edge_matte",
+                  "input_roles": [
+                    "location_plate",
+                    "placed_asset",
+                    "integration_matte"
+                  ],
+                  "mask_required": true,
+                  "mask_semantics": "luminance_white_edit_v1",
+                  "max_outputs": 1,
+                  "internal_render_resolutions": {
+                    "1024x1024": "1536x1536",
+                    "1280x720": "1920x1088",
+                    "720x1280": "1088x1920",
+                    "768x768": "1152x1152"
+                  },
+                  "protected_pixel_guarantee": "exact_post_generation_restore_v1",
+                  "placed_asset_limit": 1
+                }
+              ]
+            },
+            {
+              "contract_version": "qwen21_scene_integration_v2",
+              "reference_mode": "scene_integration",
+              "max_scene_composites": 1,
+              "max_integration_mattes": 1,
+              "max_outputs": 1,
+              "output_mime_types": [
+                "image/png"
+              ],
+              "output_color_modes": [
+                "rgb"
+              ],
+              "delivery_resolutions": [
+                "1024x1024",
+                "1280x720",
+                "720x1280",
+                "768x768"
+              ],
+              "accelerator_profile_ids": [
+                "standard"
+              ],
+              "profiles": [
+                {
+                  "profile_id": "production_flattened_matte_v1",
+                  "integration_mode": "visible_edge_matte",
+                  "input_roles": [
+                    "scene_composite",
+                    "integration_matte"
+                  ],
+                  "scene_composite_mime_types": [
+                    "image/png"
+                  ],
+                  "scene_composite_color_mode": "rgb",
+                  "mask_required": true,
+                  "mask_semantics": "luminance_white_edit_v1",
+                  "mask_mime_types": [
+                    "image/png"
+                  ],
+                  "mask_color_modes": [
+                    "1",
+                    "l",
+                    "rgb"
+                  ],
+                  "mask_alpha_semantics": false,
+                  "max_editable_area_fraction": 0.6,
+                  "max_outputs": 1,
+                  "internal_render_resolutions": {
+                    "1024x1024": "1536x1536",
+                    "1280x720": "1920x1088",
+                    "720x1280": "1088x1920",
+                    "768x768": "1152x1152"
+                  },
+                  "protected_pixel_guarantee": "exact_post_generation_restore_v1"
+                }
+              ]
+            }
+          ],
+          "atmosphere_overlay": {
+            "contract_version": "qwen21_atmosphere_overlay_v1",
+            "recipe_version": "qwen21_atmosphere_overlay_candidate_v1",
+            "modes": [
+              "atmosphere_tint"
+            ],
+            "reference_mode": "primary_image_edit",
+            "input_roles": [
+              "scene_image"
+            ],
+            "max_scene_images": 1,
+            "max_outputs": 1,
+            "accelerator_profile_ids": [
+              "standard"
+            ],
+            "output_mime_types": [
+              "image/png"
+            ],
+            "output_color_modes": [
+              "rgba"
+            ],
+            "delivery_resolutions": [
+              "1024x1024",
+              "1280x720",
+              "720x1280",
+              "768x768"
+            ],
+            "alpha_validation": {
+              "policy": "mostly_semitransparent_v1",
+              "min_partial_alpha_fraction": 0.01,
+              "max_opaque_alpha_fraction": 0.25
+            },
+            "experimental": true
+          },
+          "curated_variation": {
+            "contract_version": "qwen21_visual_variation_v1",
+            "recipe_version": "qwen21_visual_variation_candidate_v1",
+            "reference_mode": "primary_image_edit",
+            "max_source_images": 1,
+            "max_supporting_reference_images": 2,
+            "max_reference_images": 3,
+            "reference_roles": [
+              "source_image",
+              "supporting_reference_image"
+            ],
+            "supporting_reference_purposes": [
+              "accessory",
+              "atmosphere",
+              "composition",
+              "identity",
+              "lighting",
+              "location",
+              "object",
+              "prop",
+              "style",
+              "wardrobe"
+            ],
+            "reference_background_policies": [
+              "keep_all",
+              "remove_supporting_backgrounds"
+            ],
+            "primary_source_background_removal": false,
+            "accelerator_profile_ids": [
+              "standard"
+            ],
+            "output_mime_types": [
+              "image/png"
+            ],
+            "delivery_resolutions": [
+              "768x768",
+              "1024x1024",
+              "1280x720",
+              "720x1280"
+            ],
+            "max_outputs": 10,
+            "modes": [
+              {
+                "mode_id": "character_asset",
+                "output_color_mode": "rgba",
+                "alpha_validation": "native_alpha_cleanup_review_v1",
+                "default_reference_background_policy": "remove_supporting_backgrounds"
+              },
+              {
+                "mode_id": "location_plate",
+                "output_color_mode": "rgb",
+                "default_reference_background_policy": "keep_all"
+              }
+            ]
+          },
+          "curated_variation_contracts": [
+            {
+              "contract_version": "qwen21_visual_variation_v1",
+              "recipe_version": "qwen21_visual_variation_candidate_v1",
+              "reference_mode": "primary_image_edit",
+              "max_source_images": 1,
+              "max_supporting_reference_images": 2,
+              "max_reference_images": 3,
+              "reference_roles": [
+                "source_image",
+                "supporting_reference_image"
+              ],
+              "supporting_reference_purposes": [
+                "accessory",
+                "atmosphere",
+                "composition",
+                "identity",
+                "lighting",
+                "location",
+                "object",
+                "prop",
+                "style",
+                "wardrobe"
+              ],
+              "reference_background_policies": [
+                "keep_all",
+                "remove_supporting_backgrounds"
+              ],
+              "primary_source_background_removal": false,
+              "accelerator_profile_ids": [
+                "standard"
+              ],
+              "output_mime_types": [
+                "image/png"
+              ],
+              "delivery_resolutions": [
+                "768x768",
+                "1024x1024",
+                "1280x720",
+                "720x1280"
+              ],
+              "max_outputs": 10,
+              "modes": [
+                {
+                  "mode_id": "character_asset",
+                  "output_color_mode": "rgba",
+                  "alpha_validation": "native_alpha_cleanup_review_v1",
+                  "default_reference_background_policy": "remove_supporting_backgrounds"
+                },
+                {
+                  "mode_id": "location_plate",
+                  "output_color_mode": "rgb",
+                  "default_reference_background_policy": "keep_all"
+                }
+              ]
+            },
+            {
+              "contract_version": "qwen21_visual_variation_v2",
+              "recipe_version": "qwen21_prop_asset_candidate_v1",
+              "reference_mode": "primary_image_edit",
+              "max_source_images": 1,
+              "max_supporting_reference_images": 2,
+              "max_reference_images": 3,
+              "reference_roles": [
+                "source_image",
+                "supporting_reference_image"
+              ],
+              "supporting_reference_purposes": [
+                "accessory",
+                "atmosphere",
+                "composition",
+                "identity",
+                "lighting",
+                "location",
+                "object",
+                "prop",
+                "style",
+                "wardrobe"
+              ],
+              "reference_background_policies": [
+                "keep_all"
+              ],
+              "accelerator_profile_ids": [
+                "standard"
+              ],
+              "output_mime_types": [
+                "image/png"
+              ],
+              "delivery_resolutions": [
+                "768x768",
+                "1024x1024",
+                "1280x720",
+                "720x1280"
+              ],
+              "max_outputs": 1,
+              "modes": [
+                {
+                  "mode_id": "prop_asset",
+                  "output_color_mode": "rgba",
+                  "reference_background_policy": "keep_all",
+                  "alpha_validation": "native_alpha_cleanup_review_v1"
+                }
+              ]
+            },
+            {
+              "contract_version": "qwen21_visual_variation_v3",
+              "recipe_version": "qwen21_dressed_set_candidate_v1",
+              "reference_mode": "primary_image_edit",
+              "max_source_images": 1,
+              "max_supporting_reference_images": 2,
+              "max_reference_images": 3,
+              "reference_roles": [
+                "source_image",
+                "supporting_reference_image"
+              ],
+              "supporting_reference_purposes": [
+                "accessory",
+                "atmosphere",
+                "composition",
+                "identity",
+                "lighting",
+                "location",
+                "object",
+                "prop",
+                "style",
+                "wardrobe"
+              ],
+              "reference_background_policies": [
+                "keep_all"
+              ],
+              "accelerator_profile_ids": [
+                "standard"
+              ],
+              "output_mime_types": [
+                "image/png"
+              ],
+              "delivery_resolutions": [
+                "768x768",
+                "1024x1024",
+                "1280x720",
+                "720x1280"
+              ],
+              "max_outputs": 1,
+              "modes": [
+                {
+                  "mode_id": "dressed_set",
+                  "output_color_mode": "rgb",
+                  "reference_background_policy": "keep_all"
+                }
+              ]
+            }
+          ],
+          "rgba_output": {
+            "contract_version": "qwen21_native_rgba_v1",
+            "modes": [
+              "isolated_asset"
+            ],
+            "prompt_policy": "bridge_wrapped_native_rgba_v1",
+            "accelerator_profile_ids": [
+              "standard"
+            ],
+            "output_mime_types": [
+              "image/png"
+            ],
+            "output_color_modes": [
+              "rgba"
+            ],
+            "delivery_resolutions": [
+              "768x768",
+              "1024x1024",
+              "1280x720",
+              "720x1280"
+            ],
+            "max_outputs": 6,
+            "routes": [
+              {
+                "image_task": "generate",
+                "reference_mode": "none",
+                "min_reference_images": 0,
+                "max_reference_images": 0
+              },
+              {
+                "image_task": "edit",
+                "reference_mode": "primary_image_edit",
+                "min_reference_images": 1,
+                "max_reference_images": 1
+              },
+              {
+                "image_task": "edit",
+                "reference_mode": "ordered_reference_images",
+                "min_reference_images": 1,
+                "max_reference_images": 3
+              }
+            ],
+            "excluded_image_tasks": [
+              "masked_edit",
+              "outpaint"
+            ],
+            "alpha_validation": "transparent_and_opaque_pixels_v1"
+          }
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true,
+            "steps": 40,
+            "max_reference_images": 10,
+            "negative_prompt": true
+          },
+          {
+            "profile_id": "qwen21_viggle_turbo_v021_6",
+            "display_name": "Fast - 6 steps",
+            "description": "Use WanGP's recommended Qwen Image 2.1 Viggle Turbo v0.2.1 accelerator.",
+            "quality_tier": "fast",
+            "steps": 6,
+            "available": true,
+            "max_reference_images": 3,
+            "negative_prompt": false
+          },
+          {
+            "profile_id": "qwen21_pruna_v01_8",
+            "display_name": "Balanced fast - 8 steps",
+            "description": "Use WanGP's recommended Qwen Image 2.1 Pruna v0.1 accelerator for a balance of speed and quality.",
+            "quality_tier": "balanced_fast",
+            "steps": 8,
+            "available": true,
+            "max_reference_images": 3,
+            "negative_prompt": false
+          },
+          {
+            "profile_id": "qwen21_pruna_v01_5",
+            "display_name": "Very fast - 5 steps",
+            "description": "Use WanGP's Qwen Image 2.1 Pruna v0.1 accelerator for the shortest Pruna generation time with lower expected quality.",
+            "quality_tier": "very_fast",
+            "steps": 5,
+            "available": true,
+            "max_reference_images": 3,
+            "negative_prompt": false
+          }
+        ]
+      },
+      {
+        "model_id": "qwen_image_edit_20B",
+        "family": "qwen",
+        "media_type": "image",
+        "display_name": "Qwen Image Edit 20B",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": true,
+          "control": false,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 3,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          },
+          {
+            "profile_id": "qwen_edit_2511_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for faster image editing.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_2511_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for fastest image editing.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_v1_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for faster image editing.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_v1_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for fastest image editing.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          }
+        ]
+      },
+      {
+        "model_id": "qwen_image_edit_plus2_20B",
+        "family": "qwen",
+        "media_type": "image",
+        "display_name": "Qwen Image Edit Plus2 20B",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": true,
+          "control": true,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 3,
+          "max_control_images": 1,
+          "control_modes": [
+            {
+              "mode_id": "pose",
+              "display_name": "Human pose",
+              "description": "Use the control image to guide human pose."
+            },
+            {
+              "mode_id": "depth",
+              "display_name": "Depth",
+              "description": "Use the control image to guide scene depth."
+            },
+            {
+              "mode_id": "shapes",
+              "display_name": "Shapes / sketch",
+              "description": "Use the control image shapes as structure."
+            },
+            {
+              "mode_id": "recolorize",
+              "display_name": "Recolorize",
+              "description": "Use the control image for recolorization."
+            },
+            {
+              "mode_id": "raw",
+              "display_name": "Raw control image",
+              "description": "Use an already prepared control image directly."
+            }
+          ],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          },
+          {
+            "profile_id": "qwen_edit_2511_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for faster image editing.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_2511_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for fastest image editing.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_v1_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for faster image editing.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_v1_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for fastest image editing.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          }
+        ]
+      },
+      {
+        "model_id": "qwen_image_edit_plus_20B",
+        "family": "qwen",
+        "media_type": "image",
+        "display_name": "Qwen Image Edit Plus 20B",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": true,
+          "control": true,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 3,
+          "max_control_images": 1,
+          "control_modes": [
+            {
+              "mode_id": "pose",
+              "display_name": "Human pose",
+              "description": "Use the control image to guide human pose."
+            },
+            {
+              "mode_id": "depth",
+              "display_name": "Depth",
+              "description": "Use the control image to guide scene depth."
+            },
+            {
+              "mode_id": "shapes",
+              "display_name": "Shapes / sketch",
+              "description": "Use the control image shapes as structure."
+            },
+            {
+              "mode_id": "recolorize",
+              "display_name": "Recolorize",
+              "description": "Use the control image for recolorization."
+            },
+            {
+              "mode_id": "raw",
+              "display_name": "Raw control image",
+              "description": "Use an already prepared control image directly."
+            }
+          ],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          },
+          {
+            "profile_id": "qwen_edit_2511_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for faster image editing.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_2511_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for fastest image editing.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_v1_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for faster image editing.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_v1_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for fastest image editing.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          }
+        ]
+      },
+      {
+        "model_id": "qwen_image_layered_20B",
+        "family": "qwen",
+        "media_type": "image",
+        "display_name": "Qwen Image Layered 20B",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": false,
+          "inpaint": false,
+          "control": true,
+          "multi_output": true,
+          "layer_decomposition": true,
+          "source_echo_output": true,
+          "ordered_layer_outputs": true
+        },
+        "limits": {
+          "max_outputs": 9,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 0,
+          "max_control_images": 1,
+          "control_modes": [
+            {
+              "mode_id": "raw",
+              "display_name": "Raw control image",
+              "description": "Use an already prepared control image directly."
+            }
+          ],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_roles": [
+            "source_echo",
+            "decomposition_layer"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          },
+          {
+            "profile_id": "qwen_edit_2511_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for faster image editing.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_2511_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for fastest image editing.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_v1_lightning_8",
+            "display_name": "Fast - 8 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for faster image editing.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true
+          },
+          {
+            "profile_id": "qwen_edit_v1_lightning_4",
+            "display_name": "Very fast - 4 steps",
+            "description": "Use WanGP's installed Qwen Edit Lightning accelerator for fastest image editing.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true
+          }
+        ]
+      },
+      {
+        "model_id": "sensenova_u1_5_8b_mot",
+        "family": "sensenova",
+        "media_type": "image",
+        "display_name": "SenseNova U1.5 8B MoT",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": false,
+          "control": false,
+          "multi_output": true,
+          "image_edit": true,
+          "multi_reference_images": true,
+          "native_high_res_render": true,
+          "prompt_enhancement_by_worker": false
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 50,
+          "max_prompt_chars": 8000,
+          "max_reference_images": 3,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "2048x2048",
+            "720x1280"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "reference_modes": [
+            "first_reference_defines_dimensions",
+            "none",
+            "use_reference_images"
+          ],
+          "internal_render_resolutions": {
+            "1024x1024": "2880x2880",
+            "1280x720": "5440x3072",
+            "2048x2048": "2880x2880",
+            "720x1280": "3072x5440"
+          },
+          "native_high_res_render": true,
+          "dimension_alignment": 32
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          },
+          {
+            "profile_id": "sensenova_u1_5_official_8_step",
+            "display_name": "Fast - 12 steps",
+            "description": "Use WanGP's installed official SenseNova U1.5 8-step accelerator LoRA with the tested 12-step Midom quality setting.",
+            "quality_tier": "fast",
+            "steps": 12,
+            "available": true
+          }
+        ]
+      },
+      {
+        "model_id": "sensenova_u1_6_8b_mot",
+        "family": "sensenova",
+        "media_type": "image",
+        "display_name": "SenseNova U1.6 8B MoT",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": true,
+          "inpaint": false,
+          "control": false,
+          "multi_output": true,
+          "image_edit": true,
+          "multi_reference_images": true,
+          "ordered_reference_images": true,
+          "native_high_res_render": true,
+          "prompt_enhancement_by_worker": false
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 50,
+          "max_prompt_chars": 8000,
+          "max_reference_images": 3,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "2048x2048",
+            "720x1280"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "reference_modes": [
+            "first_reference_defines_dimensions",
+            "none",
+            "use_reference_images"
+          ],
+          "internal_render_resolutions": {
+            "1024x1024": "2880x2880",
+            "1280x720": "5440x3072",
+            "2048x2048": "2880x2880",
+            "720x1280": "3072x5440"
+          },
+          "native_high_res_render": true,
+          "dimension_alignment": 32,
+          "recipe_version": "sensenova_u1_6_image_v1",
+          "prompt_processing_modes": [
+            "FG"
+          ],
+          "output_color_modes": [
+            "rgb"
+          ],
+          "self_correction_contracts": {
+            "sensenova_u16_text_self_correction_v1": {
+              "modes": [
+                "automatic",
+                "always_review"
+              ],
+              "accelerator_profile_ids": [
+                "standard",
+                "sensenova_u1_6_official_8_step",
+                "sensenova_u1_6_official_4_step"
+              ],
+              "reference_modes": [
+                "first_reference_defines_dimensions",
+                "none",
+                "use_reference_images"
+              ],
+              "delivery_resolutions": [
+                "1024x1024",
+                "1280x720",
+                "2048x2048",
+                "720x1280"
+              ],
+              "prompt_processing_mode": "FG",
+              "max_outputs": 1,
+              "native_batch_size": 1,
+              "max_revision_renders": 3,
+              "final_image_only": true,
+              "review_preview_max_bytes": 4096,
+              "review_read_max_bytes": 65536,
+              "review_stream_probe_extra_bytes": 1
+            }
+          }
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "SenseNova U1.6 native 50-step Standard recipe; no accelerator. Self-correction is off by default. Automatic or Always Review can be selected.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true,
+            "steps": 50,
+            "guidance_scale": 4,
+            "flow_shift": 3
+          },
+          {
+            "profile_id": "sensenova_u1_6_official_8_step",
+            "display_name": "Fast - 8 steps",
+            "description": "Official SenseNova U1.6 8-step accelerator. Self-correction is off by default. Automatic or Always Review can be selected.",
+            "quality_tier": "fast",
+            "steps": 8,
+            "available": true,
+            "guidance_scale": 1,
+            "flow_shift": 3
+          },
+          {
+            "profile_id": "sensenova_u1_6_official_4_step",
+            "display_name": "Very fast - 4 steps",
+            "description": "Official SenseNova U1.6 4-step accelerator. Self-correction is off by default. Automatic or Always Review can be selected.",
+            "quality_tier": "very_fast",
+            "steps": 4,
+            "available": true,
+            "guidance_scale": 1,
+            "flow_shift": 3
+          }
+        ]
+      },
+      {
+        "model_id": "z_image",
+        "family": "z_image",
+        "media_type": "image",
+        "display_name": "Z-Image Turbo",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": false,
+          "inpaint": false,
+          "control": false,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 0,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "z_image_base",
+        "family": "z_image",
+        "media_type": "image",
+        "display_name": "Z-Image Base",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": false,
+          "inpaint": false,
+          "control": false,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 0,
+          "max_control_images": 0,
+          "control_modes": [],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "z_image_control",
+        "family": "z_image",
+        "media_type": "image",
+        "display_name": "Z-Image Control",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": false,
+          "inpaint": false,
+          "control": true,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 0,
+          "max_control_images": 1,
+          "control_modes": [
+            {
+              "mode_id": "pose",
+              "display_name": "Human pose",
+              "description": "Use the control image to guide human pose."
+            },
+            {
+              "mode_id": "depth",
+              "display_name": "Depth",
+              "description": "Use the control image to guide scene depth."
+            },
+            {
+              "mode_id": "edges",
+              "display_name": "Canny edges",
+              "description": "Use the control image edges as structure."
+            },
+            {
+              "mode_id": "raw",
+              "display_name": "Raw control image",
+              "description": "Use an already prepared control image directly."
+            }
+          ],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "z_image_control2",
+        "family": "z_image",
+        "media_type": "image",
+        "display_name": "Z-Image Control2",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": false,
+          "inpaint": false,
+          "control": true,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 0,
+          "max_control_images": 1,
+          "control_modes": [
+            {
+              "mode_id": "pose",
+              "display_name": "Human pose",
+              "description": "Use the control image to guide human pose."
+            },
+            {
+              "mode_id": "depth",
+              "display_name": "Depth",
+              "description": "Use the control image to guide scene depth."
+            },
+            {
+              "mode_id": "edges",
+              "display_name": "Canny edges",
+              "description": "Use the control image edges as structure."
+            },
+            {
+              "mode_id": "raw",
+              "display_name": "Raw control image",
+              "description": "Use an already prepared control image directly."
+            }
+          ],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "z_image_control2_1",
+        "family": "z_image",
+        "media_type": "image",
+        "display_name": "Z-Image Control2.1",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_image": true,
+          "image_reference": false,
+          "inpaint": false,
+          "control": true,
+          "multi_output": true
+        },
+        "limits": {
+          "max_outputs": 6,
+          "max_steps": 40,
+          "max_prompt_chars": 4000,
+          "max_reference_images": 0,
+          "max_control_images": 1,
+          "control_modes": [
+            {
+              "mode_id": "pose",
+              "display_name": "Human pose",
+              "description": "Use the control image to guide human pose."
+            },
+            {
+              "mode_id": "depth",
+              "display_name": "Depth",
+              "description": "Use the control image to guide scene depth."
+            },
+            {
+              "mode_id": "edges",
+              "display_name": "Canny edges",
+              "description": "Use the control image edges as structure."
+            },
+            {
+              "mode_id": "raw",
+              "display_name": "Raw control image",
+              "description": "Use an already prepared control image directly."
+            }
+          ],
+          "max_artifact_bytes": 52428800,
+          "resolutions": [
+            "1024x1024",
+            "1280x720",
+            "720x1280",
+            "768x768"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "accelerator_profiles": [
+          {
+            "profile_id": "standard",
+            "display_name": "Standard",
+            "description": "Use normal WanGP generation settings.",
+            "quality_tier": "standard",
+            "available": true,
+            "default": true
+          }
+        ]
+      },
+      {
+        "model_id": "index_tts2",
+        "family": "tts",
+        "media_type": "audio",
+        "display_name": "Index TTS 2",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_speech": true,
+          "voice_clone": true,
+          "voice_design": false,
+          "multi_speaker": true,
+          "multi_output": false,
+          "emotion_reference": true,
+          "inline_emotion_tags": true,
+          "two_speaker_dialogue": true,
+          "speaker_tag_dialogue": true,
+          "prompt_processing_modes": [
+            "G",
+            "PG",
+            "FG"
+          ]
+        },
+        "limits": {
+          "max_outputs": 1,
+          "max_reference_audio_files": 2,
+          "required_reference_audio_files": 1,
+          "max_emotion_reference_audio_files": 1,
+          "max_dialogue_speakers": 2,
+          "required_dialogue_speaker_reference_audio_files": 2,
+          "min_reference_audio_seconds": 10,
+          "max_reference_audio_seconds": 30,
+          "min_reference_audio_sample_rate_hz": 16000,
+          "max_prompt_chars": 4000,
+          "max_duration_seconds": 120,
+          "default_prompt_processing_mode": "FG",
+          "max_artifact_bytes": 52428800,
+          "input_mime_types": [
+            "audio/mp4",
+            "audio/mpeg",
+            "audio/ogg",
+            "audio/wav",
+            "audio/webm",
+            "audio/x-wav"
+          ],
+          "output_mime_types": [
+            "audio/wav"
+          ]
+        }
+      },
+      {
+        "model_id": "chatterbox",
+        "family": "tts",
+        "media_type": "audio",
+        "display_name": "Chatterbox Multilingual",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_speech": true,
+          "voice_clone": true,
+          "voice_design": false,
+          "multi_speaker": false,
+          "multi_output": false,
+          "emotion_reference": false,
+          "inline_emotion_tags": false,
+          "two_speaker_dialogue": false,
+          "speaker_tag_dialogue": false,
+          "language_selection": true,
+          "prompt_processing_modes": [
+            "G",
+            "PG",
+            "FG"
+          ]
+        },
+        "limits": {
+          "max_outputs": 1,
+          "max_reference_audio_files": 1,
+          "required_reference_audio_files": 1,
+          "max_emotion_reference_audio_files": 0,
+          "min_reference_audio_seconds": 10,
+          "max_reference_audio_seconds": 30,
+          "min_reference_audio_sample_rate_hz": 16000,
+          "max_prompt_chars": 2000,
+          "max_prompt_chars_fg": 350,
+          "recommended_max_prompt_chars_per_line": 300,
+          "recommended_max_prompt_chars_per_paragraph": 300,
+          "default_prompt_processing_mode": "FG",
+          "languages": [
+            "ar",
+            "da",
+            "de",
+            "el",
+            "en",
+            "es",
+            "fi",
+            "fr",
+            "he",
+            "hi",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "nl",
+            "no",
+            "pl",
+            "pt",
+            "ru",
+            "sv",
+            "sw",
+            "tr",
+            "zh"
+          ],
+          "controls": {
+            "exaggeration": {
+              "type": "float",
+              "default": 0.5,
+              "min": 0.25,
+              "max": 2.0
+            },
+            "pace": {
+              "type": "float",
+              "default": 0.5,
+              "min": 0.2,
+              "max": 1.0
+            }
+          },
+          "max_artifact_bytes": 52428800,
+          "input_mime_types": [
+            "audio/mp4",
+            "audio/mpeg",
+            "audio/ogg",
+            "audio/wav",
+            "audio/webm",
+            "audio/x-wav"
+          ],
+          "output_mime_types": [
+            "audio/wav"
+          ]
+        }
+      },
+      {
+        "model_id": "dramabox_audio",
+        "family": "tts",
+        "media_type": "audio",
+        "display_name": "DramaBox Audio",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "text_to_speech": true,
+          "voice_clone": true,
+          "voice_design": false,
+          "multi_speaker": true,
+          "dialogue_generation": true,
+          "n_voice_dialogue": true,
+          "two_voice_clone_dialogue": true,
+          "two_speaker_dialogue": false,
+          "speaker_tag_dialogue": true,
+          "multi_output": false,
+          "emotion_reference": false,
+          "inline_emotion_tags": false,
+          "language_selection": false,
+          "prompt_processing_modes": [
+            "FG"
+          ]
+        },
+        "limits": {
+          "max_outputs": 1,
+          "max_reference_audio_files": 2,
+          "required_reference_audio_files": 2,
+          "max_emotion_reference_audio_files": 0,
+          "max_reference_voice_anchors": 2,
+          "max_dialogue_speakers": 8,
+          "scripted_speaker_limit_kind": "practical_ui_cap",
+          "min_reference_audio_seconds": 10,
+          "max_reference_audio_seconds": 30,
+          "internal_reference_budget_seconds": 10,
+          "min_reference_audio_sample_rate_hz": 16000,
+          "max_prompt_chars": 4000,
+          "max_duration_seconds": 120,
+          "default_duration_seconds": 0,
+          "default_prompt_processing_mode": "FG",
+          "controls": {
+            "remove_unexpected_words": {
+              "type": "boolean",
+              "default": false
+            },
+            "duration_multiplier": {
+              "type": "float",
+              "default": 1.1,
+              "min": 0.5,
+              "max": 3.0
+            }
+          },
+          "max_artifact_bytes": 52428800,
+          "input_mime_types": [
+            "audio/mp4",
+            "audio/mpeg",
+            "audio/ogg",
+            "audio/wav",
+            "audio/webm",
+            "audio/x-wav"
+          ],
+          "output_mime_types": [
+            "audio/wav"
+          ]
+        }
+      },
+      {
+        "model_id": "stable_audio3_small_music",
+        "family": "music_and_sounds",
+        "media_type": "audio",
+        "display_name": "Stable Audio 3 Small Music",
+        "audio_task": "generative_audio",
+        "audio_category": "music_and_sounds",
+        "audio_subtype": "music",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "music_generation": true,
+          "sound_effect_generation": false,
+          "source_audio_edit": false,
+          "negative_prompt": true,
+          "voice_clone": false,
+          "text_to_speech": false,
+          "dialogue_generation": false,
+          "multi_output": false,
+          "prompt_processing_modes": [
+            "FG"
+          ]
+        },
+        "limits": {
+          "max_outputs": 1,
+          "default_duration_seconds": 30,
+          "max_duration_seconds": 120,
+          "max_prompt_chars": 4000,
+          "max_negative_prompt_chars": 2000,
+          "prompt_processing_modes": [
+            "FG"
+          ],
+          "default_prompt_processing_mode": "FG",
+          "max_artifact_bytes": 52428800,
+          "input_mime_types": [],
+          "output_mime_types": [
+            "audio/wav"
+          ],
+          "controls": {
+            "negative_prompt": {
+              "type": "text",
+              "default": ""
+            },
+            "sample_solver": {
+              "type": "select",
+              "default": "pingpong",
+              "values": [
+                "pingpong",
+                "euler",
+                "dpmpp",
+                "rk4"
+              ]
+            },
+            "num_inference_steps": {
+              "type": "int",
+              "default": 8,
+              "min": 1,
+              "max": 50
+            },
+            "guidance_scale": {
+              "type": "float",
+              "default": 1.0,
+              "min": 0.0,
+              "max": 20.0
+            }
+          }
+        }
+      },
+      {
+        "model_id": "stable_audio3_small_sfx",
+        "family": "music_and_sounds",
+        "media_type": "audio",
+        "display_name": "Stable Audio 3 Small SFX",
+        "audio_task": "generative_audio",
+        "audio_category": "music_and_sounds",
+        "audio_subtype": "sound_effect",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "music_generation": false,
+          "sound_effect_generation": true,
+          "source_audio_edit": false,
+          "negative_prompt": true,
+          "voice_clone": false,
+          "text_to_speech": false,
+          "dialogue_generation": false,
+          "multi_output": false,
+          "prompt_processing_modes": [
+            "FG"
+          ]
+        },
+        "limits": {
+          "max_outputs": 1,
+          "default_duration_seconds": 8,
+          "max_duration_seconds": 120,
+          "max_prompt_chars": 4000,
+          "max_negative_prompt_chars": 2000,
+          "prompt_processing_modes": [
+            "FG"
+          ],
+          "default_prompt_processing_mode": "FG",
+          "max_artifact_bytes": 52428800,
+          "input_mime_types": [],
+          "output_mime_types": [
+            "audio/wav"
+          ],
+          "controls": {
+            "negative_prompt": {
+              "type": "text",
+              "default": ""
+            },
+            "sample_solver": {
+              "type": "select",
+              "default": "pingpong",
+              "values": [
+                "pingpong",
+                "euler",
+                "dpmpp",
+                "rk4"
+              ]
+            },
+            "num_inference_steps": {
+              "type": "int",
+              "default": 8,
+              "min": 1,
+              "max": 50
+            },
+            "guidance_scale": {
+              "type": "float",
+              "default": 1.0,
+              "min": 0.0,
+              "max": 20.0
+            }
+          }
+        }
+      },
+      {
+        "model_id": "ace_step_v1_5_music",
+        "family": "music_and_sounds",
+        "media_type": "audio",
+        "display_name": "ACE-Step 1.5 Music",
+        "audio_task": "generative_audio",
+        "audio_category": "music_and_sounds",
+        "audio_subtype": "music",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "music_generation": true,
+          "sound_effect_generation": false,
+          "source_audio_edit": false,
+          "negative_prompt": false,
+          "voice_clone": false,
+          "text_to_speech": false,
+          "dialogue_generation": false,
+          "multi_output": false,
+          "prompt_processing_modes": [
+            "FG"
+          ]
+        },
+        "limits": {
+          "max_outputs": 1,
+          "default_duration_seconds": 30,
+          "min_duration_seconds": 5,
+          "max_duration_seconds": 120,
+          "max_music_caption_chars": 2000,
+          "max_lyrics_chars": 32,
+          "prompt_processing_modes": [
+            "FG"
+          ],
+          "default_prompt_processing_mode": "FG",
+          "max_artifact_bytes": 52428800,
+          "input_mime_types": [],
+          "output_mime_types": [
+            "audio/wav"
+          ],
+          "controls": {
+            "bpm": {
+              "type": "int",
+              "nullable": true,
+              "default": null,
+              "min": 30,
+              "max": 300
+            },
+            "keyscale": {
+              "type": "text",
+              "nullable": true,
+              "default": ""
+            },
+            "timesignature": {
+              "type": "select",
+              "nullable": true,
+              "default": null,
+              "values": [
+                2,
+                3,
+                4,
+                6
+              ]
+            },
+            "language": {
+              "type": "select",
+              "nullable": true,
+              "default": "",
+              "values": [
+                "ar",
+                "az",
+                "bg",
+                "bn",
+                "ca",
+                "cs",
+                "da",
+                "de",
+                "el",
+                "en",
+                "es",
+                "fa",
+                "fi",
+                "fr",
+                "he",
+                "hi",
+                "hr",
+                "ht",
+                "hu",
+                "id",
+                "is",
+                "it",
+                "ja",
+                "ko",
+                "la",
+                "lt",
+                "ms",
+                "ne",
+                "nl",
+                "no",
+                "pa",
+                "pl",
+                "pt",
+                "ro",
+                "ru",
+                "sa",
+                "sk",
+                "sr",
+                "sv",
+                "sw",
+                "ta",
+                "te",
+                "th",
+                "tl",
+                "tr",
+                "uk",
+                "ur",
+                "vi",
+                "yue",
+                "zh",
+                "unknown"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "model_id": "longcat_avatar_v1_5",
+        "family": "longcat",
+        "media_type": "video",
+        "display_name": "LongCat Avatar 1.5 Distilled",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "talking_avatar": true,
+          "audio_driven_video": true,
+          "lip_sync": true,
+          "image_to_video": false,
+          "multi_output": false
+        },
+        "limits": {
+          "max_outputs": 1,
+          "max_prompt_chars": 4000,
+          "max_duration_seconds": 20,
+          "max_artifact_bytes": 209715200,
+          "resolutions": [
+            "1280x720",
+            "720x1280",
+            "832x480"
+          ],
+          "input_mime_types": [
+            "audio/mp4",
+            "audio/mpeg",
+            "audio/ogg",
+            "audio/wav",
+            "audio/webm",
+            "audio/x-wav",
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "video/mp4"
+          ],
+          "output_mime_types": [
+            "video/mp4"
+          ],
+          "prompt_modes": [
+            "plain"
+          ],
+          "duration_modes": [
+            "fit_to_driving_audio_max_20"
+          ],
+          "default_duration_mode": "fit_to_driving_audio_max_20",
+          "speed_profiles": [
+            {
+              "profile_id": "distilled_8_step",
+              "display_name": "Fast",
+              "description": "Use LongCat Avatar 1.5 distilled 8-step generation.",
+              "quality_tier": "fast",
+              "steps": 8,
+              "available": true,
+              "default": true
+            }
+          ]
+        }
+      },
+      {},
+      {},
+      {},
+      {
+        "model_id": "i2v_2_2_Enhanced_Lightning_v2_svi2pro",
+        "family": "wan2_2",
+        "media_type": "video",
+        "display_name": "Wan2.2 SVI 2 Pro Enhanced Lightning v2",
+        "supported": true,
+        "detected": true,
+        "capabilities": {
+          "image_to_video": true,
+          "cinematic_i2v": true,
+          "start_image": true,
+          "timed_cinematic_prompt": true,
+          "camera_direction_prompting": true,
+          "video_continuation": false,
+          "anchor_image": false,
+          "end_image": true,
+          "ending_image_target": true,
+          "driving_audio": false,
+          "multi_output": false
+        },
+        "limits": {
+          "max_outputs": 1,
+          "max_prompt_chars": 4000,
+          "default_duration_seconds": 5,
+          "min_duration_seconds": 1,
+          "max_duration_seconds": 30,
+          "max_artifact_bytes": 209715200,
+          "resolutions": [
+            "1280x720",
+            "720x1280"
+          ],
+          "input_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "output_mime_types": [
+            "video/mp4"
+          ],
+          "prompt_modes": [
+            "plain",
+            "timed_cinematic_seconds"
+          ],
+          "duration_modes": [
+            "fixed_seconds"
+          ],
+          "default_duration_mode": "fixed_seconds",
+          "required_input_kinds": [
+            "start_image"
+          ],
+          "optional_input_kinds": [
+            "end_image"
+          ],
+          "max_end_images": 1,
+          "speed_profiles": [
+            {
+              "profile_id": "enhanced_lightning_v2_8_step",
+              "display_name": "Enhanced Lightning",
+              "description": "Use plugin-curated Wan2.2 SVI Enhanced Lightning v2 defaults.",
+              "quality_tier": "fast",
+              "steps": 8,
+              "available": true,
+              "default": true
+            }
+          ]
+        }
+      }
+    ],
+    "curated_tools": [],
+    "media_processing": [
+      {
+        "family": "media_processing",
+        "media_type": "image",
+        "processing_task": "deterministic_image_processing",
+        "processor_id": "image_overlay_processor",
+        "supported": true,
+        "detected": true,
+        "dependencies": {
+          "pillow": true
+        },
+        "supported_operations": [
+          "overlay_png_on_image"
+        ],
+        "operation_types": [
+          "overlay_png_on_image"
+        ],
+        "input_mime_types": {
+          "source_image": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ],
+          "overlay_png": [
+            "image/png"
+          ]
+        },
+        "contracts": {
+          "overlay_png_on_image": {
+            "contract_version": "png_image_overlay_v1",
+            "input_roles": [
+              "base_image",
+              "overlay_image"
+            ],
+            "output_roles": [
+              "image"
+            ],
+            "required_output_roles": [
+              "image"
+            ],
+            "optional_output_roles": [],
+            "output_mime_types_by_role": {
+              "image": [
+                "image/png"
+              ]
+            },
+            "geometry_policy_id": "midom_overlay_geometry_v1",
+            "recipe": {
+              "visual.anchor": [
+                "center",
+                "top_left",
+                "top_right",
+                "bottom_left",
+                "bottom_right"
+              ],
+              "visual.scale_reference": [
+                "oriented_overlay_source"
+              ],
+              "visual.alpha_mode": [
+                "png_alpha"
+              ],
+              "orientation_mode": [
+                "exif_transpose"
+              ],
+              "output_dimensions": [
+                "oriented_base_exact"
+              ],
+              "output_color_modes": [
+                "rgba"
+              ]
+            }
+          }
+        },
+        "operation_features": {
+          "overlay_png_on_image": [
+            "png_image_overlay_v1",
+            "midom_overlay_geometry_v1",
+            "source_relative_scale",
+            "signed_pixel_offsets",
+            "canvas_clipping",
+            "typed_artifact_roles"
+          ]
+        },
+        "limits": {
+          "overlay_png_on_image": {
+            "max_outputs": 1,
+            "max_image_input_bytes": 16777216,
+            "max_oriented_image_pixels": 16777216,
+            "max_scaled_overlay_pixels": 16777216,
+            "max_output_pixels": 16777216,
+            "scale_percent": {
+              "min": 1,
+              "max": 500
+            },
+            "opacity": {
+              "min": 0,
+              "max": 1
+            },
+            "offset_x": {
+              "min": -16384,
+              "max": 16384
+            },
+            "offset_y": {
+              "min": -16384,
+              "max": 16384
+            },
+            "max_artifact_bytes": 52428800
+          }
+        },
+        "resource_safeguards": {
+          "memory_bytes": 1610612736,
+          "max_scratch_bytes": 536870912,
+          "memory_limit_scope": "per_process_address_space",
+          "max_execution_seconds": 120,
+          "max_active_jobs": 1
+        }
+      }
+    ],
+    "unsupported_detected_models": []
+  },
+  "simulation": "Optional processors and Fish discovery are omitted by test stubs; accelerator files are simulated as installed. This is not a captured GPU pairing report.",
+  "pairing_report_bytes": 44479,
+  "pairing_report_depth": 10,
+  "legacy_worker_model_capability": {
+    "model_id": "sensenova_u1_6_8b_mot",
+    "family": "sensenova",
+    "media_type": "image",
+    "display_name": "SenseNova U1.6 8B MoT",
+    "supported": true,
+    "detected": true,
+    "capabilities": {
+      "text_to_image": true,
+      "image_reference": true,
+      "inpaint": false,
+      "control": false,
+      "multi_output": true,
+      "image_edit": true,
+      "multi_reference_images": true,
+      "ordered_reference_images": true,
+      "native_high_res_render": true,
+      "prompt_enhancement_by_worker": false
+    },
+    "limits": {
+      "max_outputs": 6,
+      "max_steps": 50,
+      "max_prompt_chars": 8000,
+      "max_reference_images": 3,
+      "max_control_images": 0,
+      "control_modes": [],
+      "max_artifact_bytes": 52428800,
+      "resolutions": [
+        "1024x1024",
+        "1280x720",
+        "2048x2048",
+        "720x1280"
+      ],
+      "input_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "output_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "reference_modes": [
+        "first_reference_defines_dimensions",
+        "none",
+        "use_reference_images"
+      ],
+      "internal_render_resolutions": {
+        "1024x1024": "2880x2880",
+        "1280x720": "5440x3072",
+        "2048x2048": "2880x2880",
+        "720x1280": "3072x5440"
+      },
+      "native_high_res_render": true,
+      "dimension_alignment": 32,
+      "recipe_version": "sensenova_u1_6_image_v1",
+      "prompt_processing_modes": [
+        "FG"
+      ],
+      "output_color_modes": [
+        "rgb"
+      ]
+    },
+    "accelerator_profiles": [
+      {
+        "profile_id": "standard",
+        "display_name": "Standard",
+        "description": "SenseNova U1.6 native 50-step Standard recipe; no accelerator or self-correction.",
+        "quality_tier": "standard",
+        "available": true,
+        "default": true,
+        "steps": 50,
+        "guidance_scale": 4,
+        "flow_shift": 3
+      },
+      {
+        "profile_id": "sensenova_u1_6_official_8_step",
+        "display_name": "Fast - 8 steps",
+        "description": "Official SenseNova U1.6 8-step accelerator; no self-correction.",
+        "quality_tier": "fast",
+        "steps": 8,
+        "available": true,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      },
+      {
+        "profile_id": "sensenova_u1_6_official_4_step",
+        "display_name": "Very fast - 4 steps",
+        "description": "Official SenseNova U1.6 4-step accelerator; no self-correction.",
+        "quality_tier": "very_fast",
+        "steps": 4,
+        "available": true,
+        "guidance_scale": 1,
+        "flow_shift": 3
+      }
+    ]
+  },
+  "unchanged_u15_capability": {
+    "model_id": "sensenova_u1_5_8b_mot",
+    "family": "sensenova",
+    "media_type": "image",
+    "display_name": "SenseNova U1.5 8B MoT",
+    "supported": true,
+    "detected": true,
+    "capabilities": {
+      "text_to_image": true,
+      "image_reference": true,
+      "inpaint": false,
+      "control": false,
+      "multi_output": true,
+      "image_edit": true,
+      "multi_reference_images": true,
+      "native_high_res_render": true,
+      "prompt_enhancement_by_worker": false
+    },
+    "limits": {
+      "max_outputs": 6,
+      "max_steps": 50,
+      "max_prompt_chars": 8000,
+      "max_reference_images": 3,
+      "max_control_images": 0,
+      "control_modes": [],
+      "max_artifact_bytes": 52428800,
+      "resolutions": [
+        "1024x1024",
+        "1280x720",
+        "2048x2048",
+        "720x1280"
+      ],
+      "input_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "output_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "reference_modes": [
+        "first_reference_defines_dimensions",
+        "none",
+        "use_reference_images"
+      ],
+      "internal_render_resolutions": {
+        "1024x1024": "2880x2880",
+        "1280x720": "5440x3072",
+        "2048x2048": "2880x2880",
+        "720x1280": "3072x5440"
+      },
+      "native_high_res_render": true,
+      "dimension_alignment": 32
+    },
+    "accelerator_profiles": [
+      {
+        "profile_id": "standard",
+        "display_name": "Standard",
+        "description": "Use normal WanGP generation settings.",
+        "quality_tier": "standard",
+        "available": true,
+        "default": true
+      },
+      {
+        "profile_id": "sensenova_u1_5_official_8_step",
+        "display_name": "Fast - 12 steps",
+        "description": "Use WanGP's installed official SenseNova U1.5 8-step accelerator LoRA with the tested 12-step Midom quality setting.",
+        "quality_tier": "fast",
+        "steps": 12,
+        "available": true
+      }
+    ]
+  }
+}

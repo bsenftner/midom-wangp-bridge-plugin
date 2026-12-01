@@ -238,6 +238,16 @@ MP3_ENCODER_CACHE_SECONDS = 60
 MAX_OUTPUTS = 6
 QWEN_LAYERED_MAX_OUTPUTS = 9
 SENSENOVA_MODEL_ID = "sensenova_u1_5_8b_mot"
+SENSENOVA_U16_MODEL_ID = "sensenova_u1_6_8b_mot"
+SENSENOVA_MODEL_IDS = {SENSENOVA_MODEL_ID, SENSENOVA_U16_MODEL_ID}
+SENSENOVA_U16_RECIPE_VERSION = "sensenova_u1_6_image_v1"
+SENSENOVA_U16_8_STEP_PROFILE_ID = "sensenova_u1_6_official_8_step"
+SENSENOVA_U16_4_STEP_PROFILE_ID = "sensenova_u1_6_official_4_step"
+SENSENOVA_SELF_CORRECTION_CONTRACT = "sensenova_u16_text_self_correction_v1"
+SENSENOVA_SELF_CORRECTION_MODES = {"automatic": "Enabled", "always_review": "Always"}
+SENSENOVA_SELF_CORRECTION_READ_BYTES = 65_536
+SENSENOVA_SELF_CORRECTION_PREVIEW_BYTES = 4096
+SENSENOVA_SELF_CORRECTION_COPY = "Self-correction is off by default. Automatic or Always Review can be selected."
 SENSENOVA_MAX_PROMPT_CHARS = 8000
 SENSENOVA_MAX_STEPS = 50
 SENSENOVA_DELIVERY_RESOLUTIONS = {
@@ -443,19 +453,19 @@ def _image_max_outputs_for_model(model_id: str) -> int:
 
 
 def _image_max_steps_for_model(model_id: str) -> int:
-    if str(model_id or "") == SENSENOVA_MODEL_ID:
+    if str(model_id or "") in SENSENOVA_MODEL_IDS:
         return SENSENOVA_MAX_STEPS
     return MAX_STEPS
 
 
 def _image_max_prompt_chars_for_model(model_id: str) -> int:
-    if str(model_id or "") == SENSENOVA_MODEL_ID:
+    if str(model_id or "") in SENSENOVA_MODEL_IDS:
         return SENSENOVA_MAX_PROMPT_CHARS
     return MAX_PROMPT_CHARS
 
 
 def _image_resolutions_for_model(model_id: str) -> set[str]:
-    if str(model_id or "") == SENSENOVA_MODEL_ID:
+    if str(model_id or "") in SENSENOVA_MODEL_IDS:
         return set(SENSENOVA_DELIVERY_RESOLUTIONS)
     if str(model_id or "") == QWEN21_MODEL_ID:
         return set(QWEN21_DELIVERY_RESOLUTIONS)
@@ -862,6 +872,19 @@ MODEL_CAPABILITY_OVERRIDES = {
         "native_high_res_render": True,
         "max_reference_images": 3,
     },
+    SENSENOVA_U16_MODEL_ID: {
+        "family": "sensenova",
+        "display_name": "SenseNova U1.6 8B MoT",
+        "image_reference": True,
+        "control": False,
+        "inpaint": False,
+        "image_edit": True,
+        "multi_reference_images": True,
+        "ordered_reference_images": True,
+        "prompt_enhancement_by_worker": False,
+        "native_high_res_render": True,
+        "max_reference_images": 3,
+    },
 }
 ALLOWED_MODEL_TYPES = set(MODEL_CAPABILITY_OVERRIDES.keys())
 ALLOWED_AUDIO_MODEL_TYPES = {
@@ -988,6 +1011,32 @@ ACCELERATOR_PROFILE_DEFINITIONS = [
         "model_ids": [SENSENOVA_MODEL_ID],
         "lora_dir": SENSENOVA_ACCELERATOR_LORA_DIR,
         "lora_filenames": [SENSENOVA_ACCELERATOR_LORA_FILENAME],
+        "loras_multipliers": "1",
+        "guidance_scale": 1.0,
+        "flow_shift": 3.0,
+    },
+    {
+        "profile_id": SENSENOVA_U16_8_STEP_PROFILE_ID,
+        "display_name": "Fast - 8 steps",
+        "description": "Official SenseNova U1.6 8-step accelerator; no self-correction.",
+        "quality_tier": "fast",
+        "steps": 8,
+        "model_ids": [SENSENOVA_U16_MODEL_ID],
+        "lora_dir": SENSENOVA_ACCELERATOR_LORA_DIR,
+        "lora_filenames": ["SenseNova-U1.6-8B-MoT-LoRA-8step-v1.0.safetensors"],
+        "loras_multipliers": "1",
+        "guidance_scale": 1.0,
+        "flow_shift": 3.0,
+    },
+    {
+        "profile_id": SENSENOVA_U16_4_STEP_PROFILE_ID,
+        "display_name": "Very fast - 4 steps",
+        "description": "Official SenseNova U1.6 4-step accelerator; no self-correction.",
+        "quality_tier": "very_fast",
+        "steps": 4,
+        "model_ids": [SENSENOVA_U16_MODEL_ID],
+        "lora_dir": SENSENOVA_ACCELERATOR_LORA_DIR,
+        "lora_filenames": ["SenseNova-U1.6-8B-MoT-LoRA-4step-v1.0.safetensors"],
         "loras_multipliers": "1",
         "guidance_scale": 1.0,
         "flow_shift": 3.0,
@@ -1940,7 +1989,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             ):
                 if metadata.get(capability_key):
                     model_capabilities[capability_key] = True
-            if model_id == SENSENOVA_MODEL_ID:
+            if model_id in SENSENOVA_MODEL_IDS:
                 model_capabilities["prompt_enhancement_by_worker"] = False
             if model_id == QWEN21_MODEL_ID:
                 model_capabilities["prompt_enhancement_by_worker"] = False
@@ -1961,7 +2010,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 "input_mime_types": sorted(ALLOWED_IMAGE_MIME_TYPES),
                 "output_mime_types": sorted(ALLOWED_IMAGE_MIME_TYPES),
             }
-            if model_id == SENSENOVA_MODEL_ID:
+            if model_id in SENSENOVA_MODEL_IDS:
                 model_limits["reference_modes"] = sorted(SENSENOVA_REFERENCE_MODES)
                 model_limits["internal_render_resolutions"] = {
                     key: SENSENOVA_INTERNAL_RENDER_RESOLUTIONS[key]
@@ -1969,6 +2018,13 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 }
                 model_limits["native_high_res_render"] = True
                 model_limits["dimension_alignment"] = 32
+                if model_id == SENSENOVA_U16_MODEL_ID:
+                    model_limits["recipe_version"] = SENSENOVA_U16_RECIPE_VERSION
+                    model_limits["prompt_processing_modes"] = ["FG"]
+                    model_limits["output_color_modes"] = ["rgb"]
+                    model_limits["self_correction_contracts"] = {
+                        SENSENOVA_SELF_CORRECTION_CONTRACT: self._sensenova_self_correction_capability()
+                    }
             if model_id == QWEN21_MODEL_ID:
                 model_limits["reference_modes"] = sorted(QWEN21_REFERENCE_MODES)
                 model_limits["internal_render_resolutions"] = {
@@ -3360,6 +3416,13 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 "max_reference_images": QWEN21_MAX_REFERENCE_IMAGES,
                 "negative_prompt": True,
             })
+        if model_id == SENSENOVA_U16_MODEL_ID:
+            standard_profile.update({
+                "steps": 50,
+                "guidance_scale": 4.0,
+                "flow_shift": 3.0,
+                "description": "SenseNova U1.6 native 50-step Standard recipe; no accelerator. " + SENSENOVA_SELF_CORRECTION_COPY,
+            })
         profiles = [standard_profile]
         for profile in ACCELERATOR_PROFILE_DEFINITIONS:
             if model_id not in set(profile.get("model_ids") or []):
@@ -3378,6 +3441,10 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 item["max_reference_images"] = int(profile["max_reference_images"])
             if profile.get("supports_negative_prompt") is not None:
                 item["negative_prompt"] = bool(profile["supports_negative_prompt"])
+            if model_id == SENSENOVA_U16_MODEL_ID:
+                item["guidance_scale"] = float(profile["guidance_scale"])
+                item["flow_shift"] = float(profile["flow_shift"])
+                item["description"] = f"Official SenseNova U1.6 {profile['steps']}-step accelerator. " + SENSENOVA_SELF_CORRECTION_COPY
             if not available:
                 item["unavailable_reason"] = "required_accelerator_files_not_installed"
             profiles.append(item)
@@ -3648,6 +3715,10 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             else:
                 settings.pop("num_inference_steps", None)
                 steps_label = "WanGP default"
+            if model_id == SENSENOVA_U16_MODEL_ID:
+                settings.setdefault("num_inference_steps", 50)
+                settings.update(guidance_scale=4.0, flow_shift=3.0, activated_loras=[], loras_multipliers="")
+                steps_label = str(settings["num_inference_steps"])
             self._log(
                 f"Using standard WanGP speed profile; model_id={model_id} "
                 f"steps={steps_label}."
@@ -3848,6 +3919,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             raise ValueError("Job payload must be a JSON object.")
         job_id = self._coerce_job_id(job)
         self._validate_job_scope(job, config)
+        if job.get("_midom_sensenova_candidate"):
+            self._validate_sensenova_candidate_claim(job["_midom_sensenova_candidate"], job)
         if _bounded_overlay_operation(job):
             return self._validate_bounded_overlay_job(job, config)
         if self._is_sam_click_seed_mask_processing_job(job):
@@ -3879,6 +3952,9 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         generation = job.get("generation") or {}
         if not isinstance(generation, dict):
             raise ValueError("Job generation must be a JSON object when provided.")
+        if model_type != SENSENOVA_U16_MODEL_ID and "self_correction" in generation:
+            if generation["self_correction"] not in ("Disabled", "disabled"):
+                raise ValueError(f"Model {model_type} does not support the SenseNova self-correction contract.")
         output = job.get("output") or {}
         if not isinstance(output, dict):
             raise ValueError("Job output must be a JSON object.")
@@ -3938,8 +4014,9 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         if not settings["prompt"] and not is_qwen21_curated_variation:
             raise ValueError("Job prompt is required.")
         negative_prompt = str(job.get("negative_prompt") or "").strip()
-        if model_type == SENSENOVA_MODEL_ID and negative_prompt:
-            raise ValueError("SenseNova U1.5 does not support a separate negative_prompt; put exclusions in the main prompt.")
+        if model_type in SENSENOVA_MODEL_IDS and negative_prompt:
+            name = "SenseNova U1.6" if model_type == SENSENOVA_U16_MODEL_ID else "SenseNova U1.5"
+            raise ValueError(f"{name} does not support a separate negative_prompt; put exclusions in the main prompt.")
         if negative_prompt:
             settings["negative_prompt"] = negative_prompt[:MAX_PROMPT_CHARS]
         resolution = self._resolve_job_resolution(job, model_type)
@@ -3947,7 +4024,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             settings["resolution"] = resolution
         settings["image_mode"] = 1
         settings["video_length"] = 1
-        if model_type == SENSENOVA_MODEL_ID:
+        if model_type in SENSENOVA_MODEL_IDS:
             self._apply_sensenova_job_settings(settings, job, generation, resolution)
         else:
             self._apply_generic_image_prompt_processing_mode(settings, generation)
@@ -5608,6 +5685,85 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             f"guidance_scale={settings['guidance_scale']} sample_solver='default'."
         )
 
+    @staticmethod
+    def _sensenova_self_correction_capability() -> dict[str, Any]:
+        return {
+            "modes": ["automatic", "always_review"],
+            "accelerator_profile_ids": ["standard", SENSENOVA_U16_8_STEP_PROFILE_ID, SENSENOVA_U16_4_STEP_PROFILE_ID],
+            "reference_modes": sorted(SENSENOVA_REFERENCE_MODES),
+            "delivery_resolutions": sorted(SENSENOVA_DELIVERY_RESOLUTIONS),
+            "prompt_processing_mode": "FG", "max_outputs": 1, "native_batch_size": 1,
+            "max_revision_renders": 3, "final_image_only": True,
+            "review_preview_max_bytes": SENSENOVA_SELF_CORRECTION_PREVIEW_BYTES,
+            "review_read_max_bytes": SENSENOVA_SELF_CORRECTION_READ_BYTES,
+            "review_stream_probe_extra_bytes": 1,
+        }
+
+    @staticmethod
+    def _sensenova_self_correction_selection(generation: dict[str, Any]) -> Optional[dict[str, str]]:
+        if "self_correction" not in generation:
+            return None
+        selected = generation["self_correction"]
+        if selected in ("Disabled", "disabled"):
+            return None  # Preserve the legacy explicit-Off spelling; versioned Off is omitted by Midom.
+        if not isinstance(selected, dict) or set(selected) != {"contract_version", "mode"}:
+            raise ValueError("SenseNova self_correction requires the exact contract_version/mode object; null is not Off.")
+        if selected["contract_version"] != SENSENOVA_SELF_CORRECTION_CONTRACT or selected["mode"] not in ("automatic", "always_review"):
+            raise ValueError("Unsupported SenseNova self_correction contract or mode.")
+        return dict(selected)
+
+    def _validate_sensenova_u16_generation(self, generation: dict[str, Any]) -> None:
+        selected = self._sensenova_self_correction_selection(generation)
+        if "options" in generation and not isinstance(generation["options"], dict):
+            raise ValueError("SenseNova U1.6 generation.options must be a JSON object.")
+        options = generation.get("options", {})
+        if "multi_prompts_gen_type" in options and options["multi_prompts_gen_type"] != "FG":
+            raise ValueError("SenseNova U1.6 requires multi_prompts_gen_type=FG.")
+        self._apply_generic_image_prompt_processing_mode({}, generation)
+        for fields in (generation, generation.get("options") or {}):
+            if fields is not generation and "self_correction" in fields:
+                raise ValueError("SenseNova self_correction must be selected in generation, not native options.")
+            if (fields.get("custom_settings") not in (None, {}) or "native_settings" in fields
+                    or (selected and "custom_settings" in fields)):
+                raise ValueError("SenseNova U1.6 does not accept caller native settings; use the typed self_correction selection.")
+            if selected and any(type(fields.get(key, 1)) is not int or fields.get(key, 1) != 1
+                                for key in ("batch_size", "repeat_generation")):
+                raise ValueError("SenseNova self-correction batch/repeat must be integer 1.")
+        task = generation.get("image_task", "generate")
+        if task not in ("", "generate", "edit", "image_edit"):
+            raise ValueError(f"Unsupported SenseNova U1.6 image_task: {task}")
+        mode = generation.get("reference_mode", "none")
+        if not isinstance(mode, str) or mode not in SENSENOVA_REFERENCE_MODES:
+            raise ValueError("Unsupported SenseNova U1.6 reference_mode.")
+        if generation.get("prompt_enhancement_by_worker") not in (None, False):
+            raise ValueError("SenseNova U1.6 requires prompt_enhancement_by_worker=false.")
+        if generation.get("native_high_res_render") not in (None, True):
+            raise ValueError("SenseNova U1.6 requires native_high_res_render=true.")
+        steps = generation.get("steps")
+        if steps is not None:
+            if type(steps) is not int or not 1 <= steps <= SENSENOVA_MAX_STEPS:
+                raise ValueError("SenseNova U1.6 steps must be an integer from 1 through 50.")
+            profile_id = generation.get("accelerator_profile_id") or "standard"
+            profile = ACCELERATOR_PROFILE_BY_ID.get(profile_id) if isinstance(profile_id, str) else None
+            if profile_id != "standard" and profile and steps != profile["steps"]:
+                raise ValueError("SenseNova U1.6 steps must match the selected accelerator recipe.")
+        profile_id = generation.get("accelerator_profile_id", "standard")
+        if not isinstance(profile_id, str) or not profile_id.strip():
+            raise ValueError("SenseNova U1.6 accelerator_profile_id must be a nonempty string.")
+
+    def _validate_sensenova_candidate_claim(self, candidate, claim) -> None:
+        summary, generation = candidate.get("summary") or {}, claim.get("generation") or {}
+        if (candidate.get("job_id") != claim.get("job_id") or claim.get("model_id") != SENSENOVA_U16_MODEL_ID
+                or claim.get("media_type") != "image"
+                or self._sensenova_self_correction_selection(summary) != self._sensenova_self_correction_selection(generation)
+                or any(summary.get(key, default) != generation.get(key, default)
+                       for key, default in (("accelerator_profile_id", "standard"), ("reference_mode", "none")))):
+            raise ValueError("SenseNova candidate/claim model, profile or correction selection mismatch; no downgrade permitted.")
+        output = claim.get("output") or {}
+        for summary_key, output_key in (("output_count", "count"), ("output_width", "width"), ("output_height", "height")):
+            if summary_key in summary and summary[summary_key] != output.get(output_key):
+                raise ValueError("SenseNova candidate/claim output declaration mismatch.")
+
     def _apply_sensenova_job_settings(
         self,
         settings: dict[str, Any],
@@ -5615,15 +5771,54 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         generation: dict[str, Any],
         requested_resolution: str,
     ) -> None:
+        model_id = str(settings.get("model_type") or SENSENOVA_MODEL_ID)
+        name = "SenseNova U1.6" if model_id == SENSENOVA_U16_MODEL_ID else "SenseNova U1.5"
+        if model_id == SENSENOVA_U16_MODEL_ID:
+            self._validate_sensenova_u16_generation(generation)
+            self._apply_generic_image_prompt_processing_mode(settings, generation)
+            output = job.get("output") or {}
+            selection = self._sensenova_self_correction_selection(generation)
+            if selection:
+                if output.get("count", 1) != 1:
+                    raise ValueError("SenseNova self-correction requires output.count=1.")
+                settings["client_id"] = f"midom-sensenova-{self._coerce_job_id(job)}-{uuid.uuid4().hex}"
+                settings["_api"] = {"return_side_files": True}
+                settings["_midom_sensenova_self_correction"] = {
+                    **selection, "requested_mode": selection["mode"],
+                    "effective_native_mode": SENSENOVA_SELF_CORRECTION_MODES[selection["mode"]],
+                    "native_call_completed": False, "observed_render_count": None,
+                    "observed_revision_count": None, "elapsed_ms": 0,
+                }
+                settings["_midom_sensenova_self_execution"] = {"native_calls": 0, "correction_returns": 0}
+            if type(output.get("count", 1)) is not int or not 1 <= output.get("count", 1) <= MAX_OUTPUTS:
+                raise ValueError("SenseNova U1.6 output.count must be an integer within the advertised limits.")
+            if type(output.get("width")) is not int or type(output.get("height")) is not int:
+                raise ValueError("SenseNova U1.6 requires integer output.width and output.height.")
+            if str((job.get("output") or {}).get("color_mode") or "rgb").lower() != "rgb":
+                raise ValueError("SenseNova U1.6 supports only RGB image output.")
+            if (job.get("output") or {}).get("format", "png") not in ("png", "jpg", "jpeg", "webp"):
+                raise ValueError("Unsupported SenseNova U1.6 output format.")
+            inputs = job.get("inputs", [])
+            if not isinstance(inputs, list) or any(
+                not isinstance(item, dict) or item.get("kind", "reference_image") != "reference_image"
+                for item in inputs
+            ):
+                raise ValueError("SenseNova U1.6 inputs must be reference_image descriptors only.")
+            sequences = [item.get("sequence", index) for index, item in enumerate(inputs)]
+            if any(type(value) is not int or value < 0 for value in sequences) or len(set(sequences)) != len(sequences):
+                raise ValueError("SenseNova U1.6 reference sequences must be distinct nonnegative integers.")
+            settings.update(batch_size=1, repeat_generation=1, prompt_enhancer="", negative_prompt="",
+                            image_refs=[], video_prompt_type="")
+            settings["_midom_output_color_mode"] = "RGB"
         if not requested_resolution:
-            raise ValueError("SenseNova U1.5 jobs require explicit output.width and output.height.")
+            raise ValueError(f"{name} jobs require explicit output.width and output.height.")
         if bool(generation.get("prompt_enhancement_by_worker")):
-            raise ValueError("SenseNova U1.5 jobs must be prompt-expanded by Midom, not by the WanGP worker.")
+            raise ValueError(f"{name} jobs must be prompt-expanded by Midom, not by the WanGP worker.")
         if generation.get("native_high_res_render") is False:
-            raise ValueError("SenseNova U1.5 jobs require native_high_res_render=true for readable text and infographic quality.")
+            raise ValueError(f"{name} jobs require native_high_res_render=true for readable text and infographic quality.")
         reference_mode = str(generation.get("reference_mode") or "none").strip().lower()
         if reference_mode not in SENSENOVA_REFERENCE_MODES:
-            raise ValueError(f"Unsupported SenseNova U1.5 reference_mode: {reference_mode}")
+            raise ValueError(f"Unsupported {name} reference_mode: {reference_mode}")
         inputs = job.get("inputs") or []
         if not isinstance(inputs, list):
             raise ValueError("Job inputs must be a list.")
@@ -5638,16 +5833,16 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             if isinstance(item, dict) and str(item.get("kind") or "").strip() == "control_image"
         )
         if control_count:
-            raise ValueError("SenseNova U1.5 does not support Midom control_image inputs.")
+            raise ValueError(f"{name} does not support Midom control_image inputs.")
         if reference_mode == "none" and reference_count:
-            raise ValueError("SenseNova U1.5 reference_mode=none cannot include reference images.")
+            raise ValueError(f"{name} reference_mode=none cannot include reference images.")
         if reference_mode != "none" and reference_count < 1:
-            raise ValueError(f"SenseNova U1.5 reference_mode={reference_mode} requires at least one reference image.")
-        if reference_count > int((MODEL_CAPABILITY_OVERRIDES.get(SENSENOVA_MODEL_ID) or {}).get("max_reference_images") or 3):
-            raise ValueError("SenseNova U1.5 jobs support at most 3 reference images.")
+            raise ValueError(f"{name} reference_mode={reference_mode} requires at least one reference image.")
+        if reference_count > int((MODEL_CAPABILITY_OVERRIDES.get(model_id) or {}).get("max_reference_images") or 3):
+            raise ValueError(f"{name} jobs support at most 3 reference images.")
         internal_resolution = SENSENOVA_INTERNAL_RENDER_RESOLUTIONS.get(requested_resolution)
         if not internal_resolution:
-            raise ValueError(f"Unsupported SenseNova U1.5 delivery resolution: {requested_resolution}")
+            raise ValueError(f"Unsupported {name} delivery resolution: {requested_resolution}")
         settings["_midom_requested_resolution"] = requested_resolution
         settings["_midom_internal_render_resolution"] = internal_resolution
         settings["_midom_final_output_resolution"] = requested_resolution
@@ -5663,13 +5858,15 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         if not isinstance(custom_settings, dict):
             custom_settings = {}
         custom_settings["sensenova_kv_cache"] = "Disabled"
+        if model_id == SENSENOVA_U16_MODEL_ID:
+            custom_settings["self_correction"] = settings.get("_midom_sensenova_self_correction", {}).get("effective_native_mode", "Disabled")
         settings["custom_settings"] = custom_settings
         options = generation.get("options") or {}
         if isinstance(options, dict):
             multi_prompts_gen_type = str(options.get("multi_prompts_gen_type") or "").strip().upper()
             if multi_prompts_gen_type:
                 if multi_prompts_gen_type not in {"FG", "PG", "G"}:
-                    raise ValueError(f"Unsupported SenseNova U1.5 multi_prompts_gen_type: {multi_prompts_gen_type}")
+                    raise ValueError(f"Unsupported {name} multi_prompts_gen_type: {multi_prompts_gen_type}")
                 settings["multi_prompts_gen_type"] = multi_prompts_gen_type
         self._log(
             "Prepared SenseNova high-resolution image adapter; "
@@ -5728,7 +5925,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
 
     @contextmanager
     def _sensenova_high_resolution_budget(self, api_session, settings: dict[str, Any]):
-        if str(settings.get("model_type") or "") != SENSENOVA_MODEL_ID:
+        model_id = str(settings.get("model_type") or "")
+        if model_id not in SENSENOVA_MODEL_IDS:
             yield
             return
         requested = settings.get("_midom_requested_resolution")
@@ -5736,8 +5934,265 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         if not internal or settings.get("resolution") != internal:
             raise ValueError("SenseNova high-resolution submission must use the declared Midom render adapter.")
         budget = max(math.prod(self._parse_resolution_size(value)) for value in SENSENOVA_INTERNAL_RENDER_RESOLUTIONS.values())
-        with self._temporary_image_resolution_budget(api_session, SENSENOVA_MODEL_ID, "SenseNova", budget, requested, internal):
+        with self._temporary_image_resolution_budget(api_session, model_id, "SenseNova", budget, requested, internal):
             yield
+
+    def _sensenova_self_correction_check_active(self) -> None:
+        stop = getattr(self, "_stop_event", None)
+        if getattr(self, "_cancel_requested_by_midom", False) or (stop is not None and stop.is_set()):
+            raise ValueError("SenseNova self-correction cancelled; saved drafts cannot complete.")
+        connection = getattr(self, "_active_job_context", None)
+        if connection is not None:
+            self._raise_job_progress_error(connection, self._active_job_id)
+
+    @contextmanager
+    def _sensenova_self_correction_execution(self, api_session, settings):
+        """Observe the native factory and correction return for one API client."""
+        correction = settings.get("_midom_sensenova_self_correction")
+        if not correction:
+            yield
+            return
+        module = api_session._ensure_runtime().module
+        original_generate, original_call = module.generate_media, module.call_with_default_device
+        signature, local = inspect.signature(original_generate), threading.local()
+        evidence = settings["_midom_sensenova_self_execution"]
+        size = self._parse_resolution_size(settings["resolution"])
+
+        @wraps(original_call)
+        def observe_call(model_def, label, fn, *args, **kwargs):
+            if not getattr(local, "active", False) or label != SENSENOVA_U16_MODEL_ID:
+                return original_call(model_def, label, fn, *args, **kwargs)
+            self._sensenova_self_correction_check_active()
+            evidence["native_calls"] += 1
+            if evidence["native_calls"] != 1:
+                raise ValueError("SenseNova self-correction requires one native generation call.")
+            pipeline = getattr(fn, "__self__", None)
+            transformer = getattr(pipeline, "transformer", None)
+            inner = getattr(transformer, "self_correction_generate", None)
+            if not callable(inner):
+                raise ValueError("SenseNova native correction entry point is unavailable.")
+            native = inspect.signature(fn).bind_partial(*args, **kwargs)
+            native.apply_defaults()
+            values = native.arguments
+            required = {"batch_size": 1, "sampling_steps": settings["num_inference_steps"],
+                        "guide_scale": settings["guidance_scale"], "shift": settings["flow_shift"],
+                        "width": size[0], "height": size[1]}
+            differences = {
+                key: {"expected": expected, "actual": repr(values.get(key))[:120],
+                      "actual_type": type(values.get(key)).__name__}
+                for key, expected in required.items()
+                if values.get(key) != expected or (key in ("batch_size", "sampling_steps")
+                                                  and type(values.get(key)) is not int)
+            }
+            actual_custom = values.get("custom_settings")
+            expected_custom = dict(settings["custom_settings"])
+            # WanGP retains declared controls only; this legacy cache key is not a U1.6 control.
+            if (isinstance(actual_custom, dict) and "sensenova_kv_cache" not in actual_custom
+                    and expected_custom.get("sensenova_kv_cache") == "Disabled"):
+                expected_custom.pop("sensenova_kv_cache")
+            if actual_custom != expected_custom:
+                differences["custom_settings"] = {
+                    "expected_keys": sorted(expected_custom),
+                    "actual_keys": sorted(str(key)[:64] for key in actual_custom)[:16]
+                    if isinstance(actual_custom, dict) else None,
+                    "expected_mode": expected_custom.get("self_correction"),
+                    "actual_mode": repr(actual_custom.get("self_correction"))[:64]
+                    if isinstance(actual_custom, dict) else None,
+                }
+            if differences:
+                self._log("SenseNova native recipe mismatch; " + json.dumps(differences, sort_keys=True), force=True)
+                raise ValueError("SenseNova native recipe changed before correction execution: "
+                                 + ", ".join(differences) + ".")
+            prior_override = vars(transformer).get("self_correction_generate")
+            had_override = "self_correction_generate" in vars(transformer)
+            inner_signature = inspect.signature(inner)
+
+            @wraps(inner)
+            def observe_correction(*inner_args, **inner_kwargs):
+                if not getattr(local, "active", False):
+                    return inner(*inner_args, **inner_kwargs)
+                self._sensenova_self_correction_check_active()
+                bound = inner_signature.bind_partial(*inner_args, **inner_kwargs)
+                bound.apply_defaults()
+                actual = bound.arguments
+                expected = {"max_images": 4, "always_review": correction["requested_mode"] == "always_review",
+                            "num_steps": settings["num_inference_steps"], "cfg_scale": settings["guidance_scale"],
+                            "timestep_shift": settings["flow_shift"], "image_size": size}
+                if (any(actual.get(key) != value for key, value in expected.items())
+                        or type(actual.get("max_images")) is not int
+                        or type(actual.get("num_steps")) is not int
+                        or type(actual.get("always_review")) is not bool):
+                    raise ValueError("SenseNova native correction mode, recipe or four-render bound changed.")
+                if evidence["correction_returns"]:
+                    raise ValueError("SenseNova native correction must not repeat or retry.")
+                output = inner(*inner_args, **inner_kwargs)
+                self._sensenova_self_correction_check_active()
+                if not isinstance(output, tuple) or len(output) != 2:
+                    raise ValueError("SenseNova native correction returned an unsupported result.")
+                drawn = output[0]
+                if isinstance(drawn, (list, tuple)):
+                    if not 1 <= len(drawn) <= 4:
+                        raise ValueError("SenseNova native correction exceeded its render bounds.")
+                    correction["observed_render_count"] = len(drawn)
+                    correction["observed_revision_count"] = len(drawn) - 1
+                evidence["correction_returns"] += 1
+                return output
+
+            transformer.self_correction_generate = observe_correction
+            started = time.monotonic()
+            try:
+                output = original_call(model_def, label, fn, *args, **kwargs)
+                self._sensenova_self_correction_check_active()
+                image = output.get("x") if isinstance(output, dict) else None
+                if (evidence["correction_returns"] != 1 or image is None
+                        or tuple(getattr(image, "shape", ())) != (3, 1, size[1], size[0])
+                        or getattr(pipeline, "_interrupt", False)):
+                    raise ValueError("SenseNova native correction did not return its final RGB image.")
+                correction["native_call_completed"] = True
+                correction["elapsed_ms"] = max(0, int(round((time.monotonic() - started) * 1000)))
+                return output
+            finally:
+                if had_override:
+                    transformer.self_correction_generate = prior_override
+                else:
+                    del transformer.self_correction_generate
+
+        @wraps(original_generate)
+        def observe_generate(*args, **kwargs):
+            bound = signature.bind_partial(*args, **kwargs)
+            previous = getattr(local, "active", False)
+            local.active = bound.arguments.get("client_id") == settings["client_id"]
+            try:
+                return original_generate(*args, **kwargs)
+            finally:
+                local.active = previous
+
+        module.generate_media, module.call_with_default_device = observe_generate, observe_call
+        try:
+            yield
+        finally:
+            module.generate_media, module.call_with_default_device = original_generate, original_call
+
+    @staticmethod
+    def _sensenova_self_correction_review(raw) -> dict[str, Any]:
+        missing = {"review_status": "missing", "review_preview": None, "review_original_bytes": None,
+                   "review_sha256": None, "review_truncated": None}
+        if not isinstance(raw, bytes):
+            return missing
+        if len(raw) > SENSENOVA_SELF_CORRECTION_READ_BYTES:
+            return {**missing, "review_status": "too_large_to_read", "review_original_bytes": len(raw)}
+        measured = {"review_original_bytes": len(raw), "review_sha256": hashlib.sha256(raw).hexdigest()}
+        try:
+            raw.decode("utf-8", errors="strict")
+        except UnicodeDecodeError:
+            return {**missing, **measured, "review_status": "invalid_utf8"}
+        preview = raw[:SENSENOVA_SELF_CORRECTION_PREVIEW_BYTES].decode("utf-8", errors="ignore")
+        return {**measured, "review_status": "available", "review_preview": preview,
+                "review_truncated": len(preview.encode("utf-8")) < len(raw)}
+
+    def _validate_sensenova_self_correction_result(self, settings, result, files, api_session):
+        self._sensenova_self_correction_check_active()
+        correction = settings["_midom_sensenova_self_correction"]
+        evidence = settings["_midom_sensenova_self_execution"]
+        if (getattr(result, "success", None) is not True or getattr(result, "cancelled", None) is not False
+                or getattr(result, "errors", None) or evidence["native_calls"] != 1
+                or evidence["correction_returns"] != 1 or not correction["native_call_completed"] or len(files) != 1):
+            raise ValueError("SenseNova correction execution evidence is missing; a saved draft cannot complete.")
+        base = self._wangp_output_base(api_session)
+        path = self._canonical_wangp_output_path(files[0], base)
+        records = list(getattr(result, "artifacts", ()) or ())
+        if not records or not path.is_file():
+            raise ValueError("SenseNova correction requires a fresh job-associated API image artifact.")
+        generated = [self._canonical_wangp_output_path(item, base) for item in getattr(result, "generated_files", [])]
+        if not any(self._same_wangp_output_file(path, item) for item in generated):
+            raise ValueError("SenseNova correction output is not associated with the generated-file result.")
+        critiques = []
+        for record in records:
+            if (getattr(record, "media_type", None) != "image" or getattr(record, "client_id", None) != settings["client_id"]
+                    or not getattr(record, "path", None)
+                    or not self._same_wangp_output_file(path, self._canonical_wangp_output_path(record.path, base))):
+                raise ValueError("SenseNova correction API artifact association mismatch.")
+            side_files = getattr(record, "side_files", {})
+            key = Path(record.path).stem + "_critique.txt"
+            if isinstance(side_files, dict) and isinstance(side_files.get(key), bytes):
+                critiques.append(side_files[key])
+        for source in settings.get("_midom_sensenova_source_paths", []):
+            if self._same_wangp_output_file(path, self._canonical_wangp_output_path(source, base)):
+                raise ValueError("SenseNova correction returned a source echo, not a fresh image.")
+        raw = None
+        if len(critiques) == 1:
+            raw = critiques[0]
+        elif critiques and len(critiques[0]) <= SENSENOVA_SELF_CORRECTION_READ_BYTES:
+            if all(len(value) <= SENSENOVA_SELF_CORRECTION_READ_BYTES and value == critiques[0] for value in critiques):
+                raw = critiques[0]
+        correction.update(self._sensenova_self_correction_review(raw))
+        self._log(
+            "SenseNova self-correction execution verified; "
+            f"mode={correction['requested_mode']} renders={correction['observed_render_count']} "
+            f"revisions={correction['observed_revision_count']} elapsed_ms={correction['elapsed_ms']} "
+            f"review_status={correction['review_status']} review_original_bytes={correction['review_original_bytes']} "
+            "text_accuracy=not_verified."
+        )
+
+    @staticmethod
+    def _sensenova_self_correction_metadata(settings) -> dict[str, Any]:
+        value = settings["_midom_sensenova_self_correction"]
+        outputs = settings.get("_midom_sensenova_output_validation", [])
+        if len(outputs) != 1 or not re.fullmatch(r"[0-9a-f]{64}", str(outputs[0].get("final_sha256") or "")):
+            raise ValueError("SenseNova correction requires one verified uploaded artifact hash.")
+        return {
+            "contract_version": value["contract_version"], "requested_mode": value["requested_mode"],
+            "effective_native_mode": value["effective_native_mode"], "recipe_version": SENSENOVA_U16_RECIPE_VERSION,
+            "accelerator_profile_id": settings["_midom_accelerator_profile_id"],
+            "native_call_completed": value["native_call_completed"], "observed_render_count": value["observed_render_count"],
+            "observed_revision_count": value["observed_revision_count"], "elapsed_ms": value["elapsed_ms"],
+            "artifact_index": 0, "artifact_sha256": outputs[0]["final_sha256"], "text_accuracy": "not_verified",
+            **{key: value[key] for key in ("review_status", "review_preview", "review_original_bytes", "review_sha256", "review_truncated")},
+        }
+
+    @staticmethod
+    def _fit_sensenova_self_correction_metadata(metadata, processing_metadata=None) -> None:
+        def validate(value, level=1):
+            if level > 8 or (isinstance(value, str) and len(value) > 8192):
+                raise ValueError("SenseNova whole completion metadata exceeds depth/string limits.")
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if not isinstance(key, str) or len(key) > 8192:
+                        raise ValueError("SenseNova completion metadata has an invalid key.")
+                    validate(item, level + 1)
+            elif isinstance(value, list):
+                for item in value:
+                    validate(item, level + 1)
+
+        def size():
+            return sum(len(json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8"))
+                       for value in (metadata, processing_metadata) if value)
+
+        validate(metadata)
+        validate(processing_metadata)
+        if size() <= 32768:
+            return
+        review = metadata.get("self_correction") or {}
+        if review.get("review_status") != "available":
+            raise ValueError("SenseNova whole completion metadata exceeds 32 KiB.")
+        original_preview = review["review_preview"]
+
+        def preview(length):
+            review["review_preview"] = original_preview[:length]
+            review["review_truncated"] = len(review["review_preview"].encode("utf-8")) < review["review_original_bytes"]
+
+        preview(0)
+        if size() > 32768:
+            raise ValueError("SenseNova mandatory completion metadata exceeds 32 KiB.")
+        low, high = 0, len(original_preview)
+        while low < high:
+            middle = (low + high + 1) // 2
+            preview(middle)
+            if size() <= 32768:
+                low = middle
+            else:
+                high = middle - 1
+        preview(low)
 
     @contextmanager
     def _qwen21_production_resolution_budget(self, api_session, settings: dict[str, Any]):
@@ -9676,7 +10131,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 }
                 for artifact_index, _file_path in enumerate(generated_files)
             ]
-        if str(settings.get("model_type") or "") == SENSENOVA_MODEL_ID:
+        if str(settings.get("model_type") or "") in SENSENOVA_MODEL_IDS:
             metadata["reference_mode"] = str(settings.get("_midom_sensenova_reference_mode") or "none")
             metadata["reference_image_count"] = self._coerce_int(
                 settings.get("_midom_sensenova_reference_image_count"),
@@ -9692,6 +10147,25 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             metadata["requested_resolution"] = str(settings.get("_midom_requested_resolution") or "")
             metadata["internal_render_resolution"] = str(settings.get("_midom_internal_render_resolution") or settings.get("resolution") or "")
             metadata["final_output_resolution"] = str(settings.get("_midom_final_output_resolution") or settings.get("_midom_requested_resolution") or "")
+            if settings.get("model_type") == SENSENOVA_U16_MODEL_ID:
+                metadata["model_id"] = SENSENOVA_U16_MODEL_ID
+                metadata["recipe_version"] = SENSENOVA_U16_RECIPE_VERSION
+                metadata["accelerator_profile_id"] = settings.get("_midom_accelerator_profile_id", "standard")
+                metadata["num_inference_steps"] = settings["num_inference_steps"]
+                metadata["guidance_scale"] = settings["guidance_scale"]
+                metadata["flow_shift"] = settings["flow_shift"]
+                metadata["accelerator_lora_filenames"] = [Path(path).name for path in settings.get("activated_loras", [])]
+                metadata["prompt_processing_mode"] = "FG"
+                metadata["self_correction"] = "Disabled"
+                if settings.get("_midom_sensenova_self_correction"):
+                    metadata["self_correction"] = self._sensenova_self_correction_metadata(settings)
+                metadata["prompt_sha256"] = hashlib.sha256(settings["prompt"].encode("utf-8")).hexdigest()
+                metadata["ordered_reference_inputs"] = settings.get("_midom_sensenova_reference_inputs", [])
+                metadata["runtime"] = settings.get("_midom_sensenova_runtime", {})
+                metadata["output_validation"] = settings.get("_midom_sensenova_output_validation", [])
+                metadata["native_output_dimensions"] = settings.get("_midom_sensenova_native_output_dimensions", [])
+                if settings.get("_midom_sensenova_self_correction"):
+                    self._fit_sensenova_self_correction_metadata(metadata)
         if str(settings.get("model_type") or "") == QWEN21_MODEL_ID:
             reference_inputs = settings.get("_midom_qwen21_reference_inputs")
             if not isinstance(reference_inputs, list):
@@ -11140,6 +11614,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             self._reset_idle_backoff_for_active_use(f"claimed Midom job {candidate_job_id}")
             if _bounded_overlay_operation(candidate):
                 claimed["_midom_overlay_candidate"] = copy.deepcopy(candidate)
+            if candidate.get("model_id") == SENSENOVA_U16_MODEL_ID:
+                claimed["_midom_sensenova_candidate"] = copy.deepcopy(candidate)
             self._run_job(connection, claimed)
             return True
         return False
@@ -11224,6 +11700,11 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         if not isinstance(summary, dict):
             summary = {}
         if media_type == "image":
+            if model_id == SENSENOVA_U16_MODEL_ID:
+                return self._sensenova_u16_candidate_incompatibility_reason(summary)
+            if model_id != SENSENOVA_U16_MODEL_ID and "self_correction" in summary:
+                if summary["self_correction"] not in ("Disabled", "disabled"):
+                    return f"Model {model_id} does not support the SenseNova self-correction contract"
             tool_id = str(candidate.get("tool_id") or summary.get("tool_id") or "").strip()
             if tool_id:
                 if tool_id != QWEN_MULTI_ANGLE_TOOL_ID:
@@ -11898,6 +12379,41 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     if input_audio_count != 1:
                         return f"unsupported input_audio_count: {input_audio_count}"
         return None
+
+    def _sensenova_u16_candidate_incompatibility_reason(self, summary: dict[str, Any]) -> Optional[str]:
+        try:
+            self._validate_sensenova_u16_generation(summary)
+            if "accelerator_profile_id" not in summary:
+                raise ValueError("SenseNova U1.6 candidate requires accelerator_profile_id.")
+            self._select_accelerator_profile(SENSENOVA_U16_MODEL_ID, summary)
+            references = summary.get("reference_image_count", 0)
+            count = summary.get("output_count", 1)
+            if type(references) is not int or not 0 <= references <= 3:
+                raise ValueError("SenseNova U1.6 reference_image_count must be 0 through 3.")
+            if type(count) is not int or not 1 <= count <= MAX_OUTPUTS:
+                raise ValueError("SenseNova U1.6 output_count is unsupported.")
+            if self._sensenova_self_correction_selection(summary) and count != 1:
+                raise ValueError("SenseNova self-correction requires output_count=1.")
+            for key in ("control_image_count", "mask_image_count"):
+                if type(summary.get(key, 0)) is not int or summary.get(key, 0) != 0:
+                    raise ValueError(f"SenseNova U1.6 does not support {key}.")
+            mode = summary.get("reference_mode", "none")
+            if not isinstance(mode, str) or mode not in SENSENOVA_REFERENCE_MODES:
+                raise ValueError("Unsupported SenseNova U1.6 reference_mode.")
+            if (mode == "none") != (references == 0):
+                raise ValueError("SenseNova U1.6 reference_mode and reference_image_count disagree.")
+            width, height = summary.get("output_width"), summary.get("output_height")
+            if type(width) is not int or type(height) is not int or f"{width}x{height}" not in SENSENOVA_DELIVERY_RESOLUTIONS:
+                raise ValueError("Unsupported SenseNova U1.6 output dimensions.")
+            if summary.get("output_format", "png") not in ("png", "jpg", "jpeg", "webp"):
+                raise ValueError("Unsupported SenseNova U1.6 output_format.")
+            if summary.get("output_color_mode", "rgb") != "rgb":
+                raise ValueError("SenseNova U1.6 supports only RGB image output.")
+            if summary.get("has_negative_prompt"):
+                raise ValueError("SenseNova U1.6 does not support a separate negative prompt.")
+            return None
+        except ValueError as exc:
+            return str(exc)
 
     def _h3_video_candidate_incompatibility_reason(self, summary: dict[str, Any]) -> Optional[str]:
         if not isinstance(summary, dict):
@@ -12683,7 +13199,11 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     self._post_job_update(connection, job_id, "complete", complete_payload)
                     self._log(f"Media processing complete accepted by Midom; job_id={job_id} processor_id={processor_id}.")
                     return
-                callbacks = self._callbacks_for_job(connection, job_id)
+                callbacks = (
+                    self._callbacks_for_job(connection, job_id, settings)
+                    if settings.get("_midom_sensenova_self_correction")
+                    else self._callbacks_for_job(connection, job_id)
+                )
                 self._log(
                     "Submitting job to background WanGP generation session; "
                     f"job_id={job_id} media_type={media_type} output_count={output_count}."
@@ -12695,7 +13215,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     settings,
                 )
                 try:
-                    with self._sensenova_high_resolution_budget(api_session, settings), self._qwen21_production_resolution_budget(api_session, settings), self._fish_audio_execution(api_session, settings), self._ace_xl_song_execution(api_session, settings):
+                    with self._sensenova_high_resolution_budget(api_session, settings), self._qwen21_production_resolution_budget(api_session, settings), self._fish_audio_execution(api_session, settings), self._ace_xl_song_execution(api_session, settings), self._sensenova_self_correction_execution(api_session, settings):
                         job_handle = self._submit_wangp_job(api_session, settings, output_count, callbacks)
                         self._active_job = job_handle
                         try:
@@ -12766,6 +13286,24 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     )
                 else:
                     generated_files = self._result_image_files(result)
+                    if settings.get("model_type") == SENSENOVA_U16_MODEL_ID:
+                        unique_files = []
+                        for file_path in generated_files:
+                            path = self._canonical_wangp_output_path(file_path, self._wangp_output_base(api_session))
+                            if not any(self._same_wangp_output_file(path, Path(existing)) for existing in unique_files):
+                                unique_files.append(str(path))
+                        generated_files = unique_files
+                        if len(generated_files) != output_count:
+                            raise ValueError(
+                                f"SenseNova U1.6 returned {len(generated_files)} distinct image outputs; expected {output_count}."
+                            )
+                        dimensions = []
+                        for index, file_path in enumerate(generated_files):
+                            with Image.open(file_path) as image:
+                                dimensions.append({"artifact_index": index, "width": image.width, "height": image.height})
+                        settings["_midom_sensenova_native_output_dimensions"] = dimensions
+                        if settings.get("_midom_sensenova_self_correction"):
+                            self._validate_sensenova_self_correction_result(settings, result, generated_files, api_session)
                 if media_type == "audio":
                     self._log(
                         "Audio generation output check; "
@@ -12791,6 +13329,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     return
                 artifacts = []
                 variation_output_validation = []
+                if settings.get("model_type") == SENSENOVA_U16_MODEL_ID:
+                    settings["_midom_sensenova_output_validation"] = variation_output_validation
                 if str(settings.get("_midom_image_task") or "") == "curated_variation":
                     settings["_midom_qwen21_visual_variation_output_validation"] = variation_output_validation
                 elif str(settings.get("_midom_image_task") or "") == "atmosphere_overlay":
@@ -12799,6 +13339,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     settings["_midom_qwen21_native_rgba_output_validation"] = variation_output_validation
                 for artifact_index, file_path in enumerate(generated_files[:output_count]):
                     self._raise_job_progress_error(connection, job_id)
+                    if settings.get("_midom_sensenova_self_correction"):
+                        self._sensenova_self_correction_check_active()
                     if media_type == "audio":
                         artifacts.append(self._upload_audio_artifact(connection, job_id, file_path, artifact_index, settings, temp_dir))
                     elif media_type == "video":
@@ -12837,6 +13379,10 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                             )
                         )
                 generation_metadata = self._build_generation_metadata(settings, result, generated_files[:output_count])
+                if settings.get("_midom_sensenova_self_correction"):
+                    if len(artifacts) != 1 or any(type(artifacts[0].get(key)) is not int or artifacts[0][key] <= 0
+                                                  for key in ("artifact_id", "file_id")) or artifacts[0].get("artifact_index") != 0:
+                        raise ValueError("SenseNova correction upload returned an invalid artifact receipt.")
                 if settings.get("model_type") == ACE_XL_NATIVE_PRESET:
                     self._validate_ace_xl_song_metadata(generation_metadata)
                 if settings.get("model_type") in FISH_AUDIO_MODEL_IDS:
@@ -12858,6 +13404,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     )
                 if settings.get("model_type") == ACE_XL_NATIVE_PRESET:
                     self._ace_xl_song_check_active()
+                if settings.get("_midom_sensenova_self_correction"):
+                    self._sensenova_self_correction_check_active()
                 self._post_job_update(
                     connection,
                     job_id,
@@ -18417,6 +18965,22 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         )
 
     def _submit_wangp_job(self, api_session, settings: dict[str, Any], output_count: int, callbacks):
+        if settings.get("model_type") == SENSENOVA_U16_MODEL_ID:
+            self._assert_sensenova_u16_submission(settings)
+            runtime = api_session._ensure_runtime().module
+            config = getattr(runtime, "server_config", {})
+            settings["_midom_sensenova_runtime"] = {
+                "wangp_version": str(getattr(runtime, "WanGP_version", "unknown")),
+                "attention_mode": str(getattr(runtime, "attention_mode", "unknown")),
+                "transformer_quantization": str(getattr(runtime, "transformer_quantization", "unknown")),
+                "inputs_chunker": str(config.get("inputs_chunker", "auto")),
+            }
+            self._log(
+                "SenseNova U1.6 submit settings; "
+                f"profile_id={settings['_midom_accelerator_profile_id']} steps={settings['num_inference_steps']} "
+                f"guidance_scale={settings['guidance_scale']} flow_shift={settings['flow_shift']} "
+                f"prompt_processing_mode=FG self_correction={settings['custom_settings']['self_correction']} output_count={output_count}."
+            )
         self._assert_h3_submission_integrity(settings)
         if settings.get("model_type") == H3_VIDEO_MODEL_ID:
             if output_count != 1:
@@ -18552,6 +19116,40 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             tasks.append(task)
         self._log(f"Using WanGP submit_manifest for {len(tasks)} outputs.")
         return api_session.submit_manifest(tasks, callbacks=callbacks)
+
+    def _assert_sensenova_u16_submission(self, settings: dict[str, Any]) -> None:
+        correction = settings.get("_midom_sensenova_self_correction")
+        expected_mode = correction["effective_native_mode"] if correction else "Disabled"
+        if correction and (correction.get("contract_version") != SENSENOVA_SELF_CORRECTION_CONTRACT
+                           or correction.get("requested_mode") not in SENSENOVA_SELF_CORRECTION_MODES
+                           or expected_mode != SENSENOVA_SELF_CORRECTION_MODES[correction["requested_mode"]]
+                           or settings.get("_midom_output_count", 1) != 1):
+            raise ValueError("SenseNova self-correction selection changed before submission.")
+        if (
+            settings.get("multi_prompts_gen_type") != "FG"
+            or settings.get("custom_settings", {}).get("self_correction") != expected_mode
+            or settings.get("batch_size") != 1 or settings.get("repeat_generation") != 1
+            or settings.get("prompt_enhancer") != ""
+        ):
+            raise ValueError("SenseNova U1.6 submission must retain FG, batch/repeat 1, no enhancer and the selected self_correction mode.")
+        profile_id = settings.get("_midom_accelerator_profile_id")
+        if profile_id == "standard":
+            if (settings.get("activated_loras") or settings.get("guidance_scale") != 4.0
+                    or settings.get("flow_shift") != 3.0):
+                raise ValueError("SenseNova U1.6 Standard recipe changed before submission.")
+            steps = settings.get("num_inference_steps")
+            if type(steps) is not int or not 1 <= steps <= SENSENOVA_MAX_STEPS:
+                raise ValueError("SenseNova U1.6 Standard steps changed before submission.")
+        else:
+            profile = ACCELERATOR_PROFILE_BY_ID.get(profile_id)
+            if not profile or SENSENOVA_U16_MODEL_ID not in profile["model_ids"]:
+                raise ValueError("SenseNova U1.6 accelerator changed before submission.")
+            filenames = [Path(path).name for path in settings.get("activated_loras", [])]
+            if (filenames != profile["lora_filenames"] or settings.get("loras_multipliers") != "1"
+                    or settings.get("num_inference_steps") != profile["steps"]
+                    or settings.get("guidance_scale") != profile["guidance_scale"]
+                    or settings.get("flow_shift") != profile["flow_shift"]):
+                raise ValueError("SenseNova U1.6 accelerator recipe changed before submission.")
 
     def _assert_ltx_prompt_generated_audio_submission_integrity(self, settings: dict[str, Any]) -> None:
         if not bool(settings.get("_midom_requires_generated_audio")):
@@ -19499,6 +20097,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 "control_mode": control_mode,
                 "role": str(item.get("role") or "").strip(),
                 **({"sequence": int(item["sequence"])} if model_id == QWEN21_MODEL_ID and kind == "reference_image" else {}),
+                **({"sequence": item.get("sequence", len(downloaded))} if model_id == SENSENOVA_U16_MODEL_ID else {}),
                 **({"placement": dict(item.get("placement") or {})} if is_qwen21_scene_integration and item.get("placement") else {}),
                 **({
                     "reference_purpose": str(item.get("reference_purpose") or "").strip().lower(),
@@ -22726,32 +23325,45 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 f"ordered_inputs={[(item['input_id'], item['sequence']) for item in ordered_inputs]} "
                 f"video_prompt_type={settings.get('video_prompt_type')!r}."
             )
-        elif model_id == SENSENOVA_MODEL_ID:
+        elif model_id in SENSENOVA_MODEL_IDS:
+            name = "SenseNova U1.6" if model_id == SENSENOVA_U16_MODEL_ID else "SenseNova U1.5"
+            if model_id == SENSENOVA_U16_MODEL_ID:
+                ordered_inputs = sorted(downloaded_inputs, key=lambda item: item["sequence"])
+                paths = [item["path"] for item in ordered_inputs]
+                if settings.get("_midom_sensenova_self_correction"):
+                    settings["_midom_sensenova_source_paths"] = list(paths)
+                settings["_midom_sensenova_reference_inputs"] = [
+                    {"input_id": int(item["input_id"]), "sequence": item["sequence"],
+                     "role": str(item.get("role") or ""), "sha256": str(item["sha256"])}
+                    for item in ordered_inputs
+                ]
             reference_mode = str(settings.get("_midom_sensenova_reference_mode") or "none").strip().lower()
             if control_inputs:
-                raise ValueError("SenseNova U1.5 does not support Midom control_image inputs.")
+                raise ValueError(f"{name} does not support Midom control_image inputs.")
             if reference_mode == "none":
                 if paths:
-                    raise ValueError("SenseNova U1.5 reference_mode=none cannot include reference images.")
+                    raise ValueError(f"{name} reference_mode=none cannot include reference images.")
                 settings["image_refs"] = []
                 settings["video_prompt_type"] = ""
             elif reference_mode == "first_reference_defines_dimensions":
                 if not paths:
-                    raise ValueError("SenseNova U1.5 first_reference_defines_dimensions requires at least one reference image.")
+                    raise ValueError(f"{name} first_reference_defines_dimensions requires at least one reference image.")
                 internal_size = self._parse_resolution_size(settings.get("_midom_internal_render_resolution"))
                 if internal_size is None:
-                    raise ValueError("SenseNova U1.5 internal render resolution is missing or invalid.")
+                    raise ValueError(f"{name} internal render resolution is missing or invalid.")
                 prepared_paths = list(paths)
                 prepared_paths[0] = self._prepare_sensenova_primary_reference_image(paths[0], internal_size)
                 settings["image_refs"] = prepared_paths
+                if settings.get("_midom_sensenova_self_correction"):
+                    settings["_midom_sensenova_source_paths"].extend(prepared_paths)
                 settings["video_prompt_type"] = "KI"
             elif reference_mode == "use_reference_images":
                 if not paths:
-                    raise ValueError("SenseNova U1.5 use_reference_images requires at least one reference image.")
+                    raise ValueError(f"{name} use_reference_images requires at least one reference image.")
                 settings["image_refs"] = paths
                 settings["video_prompt_type"] = "I"
             else:
-                raise ValueError(f"Unsupported SenseNova U1.5 reference_mode: {reference_mode}")
+                raise ValueError(f"Unsupported {name} reference_mode: {reference_mode}")
             self._log(
                 "Applied SenseNova reference settings; "
                 f"model_id={model_id} reference_mode={reference_mode!r} "
@@ -24837,8 +25449,35 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 image = image.crop((0, top, source_width, top + crop_height))
         return image.resize(expected_size, Image.Resampling.LANCZOS)
 
-    def _callbacks_for_job(self, connection: ConnectionContext, job_id: str):
+    def _callbacks_for_job(self, connection: ConnectionContext, job_id: str, settings=None):
         plugin = self
+        correction_record = (settings or {}).get("_midom_sensenova_self_correction")
+        correction = bool(correction_record)
+        correction_stage = None
+
+        def correction_payload(payload):
+            nonlocal correction_stage
+            if not correction:
+                return payload
+            payload["progress"] = 0
+            if isinstance(correction_record, dict) and correction_record.get("native_call_completed"):
+                correction_stage = None
+                return payload
+            text = str(payload.get("status") or "")
+            for title, phase in (
+                ("Drawing Draft", "drawing_draft"), ("Reviewing Draft", "reviewing_draft"),
+                ("Writing Critique", "writing_critique"), ("Drawing Revision", "drawing_revision"),
+                ("Reviewing Revision", "reviewing_revision"),
+            ):
+                if title in text:
+                    correction_stage = phase
+                    break
+            # WanGP announces the stage once, then emits generic denoising/layer updates.
+            if correction_stage is not None:
+                payload["phase"] = correction_stage
+                if not correction_stage.startswith("drawing_"):
+                    payload.update(current_step=None, total_steps=None)
+            return payload
 
         class JobCallbacks:
             def __init__(self):
@@ -24868,6 +25507,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     "current_step": current_step,
                     "total_steps": total_steps,
                 }
+                payload = correction_payload(payload)
+                self._last_progress = payload["progress"]
                 log_due = now - self._last_progress_at >= JOB_PROGRESS_INTERVAL_SECONDS
                 if step_changed and log_due:
                     self._last_logged_step = step_key
@@ -24895,7 +25536,12 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     return
                 plugin._log(f"WanGP status callback; job_id={job_id} status={text!r} progress={self._last_progress}.")
                 try:
-                    plugin._post_job_update(connection, job_id, "progress", {"status": text, "progress": self._last_progress})
+                    payload = {"status": text, "progress": self._last_progress}
+                    if correction:
+                        payload.update(current_step=None, total_steps=None)
+                    payload = correction_payload(payload)
+                    self._last_progress = payload["progress"]
+                    plugin._post_job_update(connection, job_id, "progress", payload)
                 except Exception:
                     pass
 
