@@ -152,22 +152,24 @@ def test_native_rgba_text_to_image_uses_job_scoped_native_alpha(resolution):
     assert settings["prompt"].endswith("The image has an alpha channel and the background is transparent.")
 
 
-def test_native_rgba_primary_edit_requires_source_role_and_preserves_hash_provenance():
+def test_native_rgba_primary_edit_requires_source_role_and_preserves_hash_provenance(tmp_path):
     module = load_plugin_module()
     plugin = plugin_instance(module)
     job = rgba_job("edit", "primary_image_edit", 1)
     settings = plugin._validate_image_job(job, 2702)
+    source = tmp_path / "source.png"
+    Image.new("RGB", (1024, 1024), "blue").save(source)
     plugin._apply_inputs_to_settings(settings, [{
         "kind": "reference_image",
         "role": "source_image",
         "sequence": 0,
         "input_id": 700,
-        "path": "/tmp/source.png",
+        "path": str(source),
         "sha256": "a" * 64,
     }], job)
 
     assert settings["video_prompt_type"] == "KI"
-    assert settings["image_refs"] == ["/tmp/source.png"]
+    assert settings["image_refs"] == [str(source)]
     assert settings["_midom_qwen21_reference_inputs"][0]["sha256"] == "a" * 64
 
     invalid = rgba_job("edit", "primary_image_edit", 1)

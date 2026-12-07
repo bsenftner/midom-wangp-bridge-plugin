@@ -22945,6 +22945,10 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                     })
                 settings["image_mode"] = 1
                 settings["image_refs"] = [item["path"] for item in ordered_references]
+                settings["image_refs"][0] = self._prepare_qwen21_primary_reference_image(
+                    settings["image_refs"][0],
+                    self._parse_resolution_size(settings.get("_midom_internal_render_resolution")),
+                )
                 settings["video_prompt_type"] = "KI"
                 settings["_midom_qwen21_reference_inputs"] = reference_provenance
                 self._log(
@@ -23301,7 +23305,11 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             elif reference_mode == "primary_image_edit":
                 if not ordered_paths:
                     raise ValueError("Qwen Image 2.1 primary_image_edit requires at least one reference image.")
-                settings["image_refs"] = ordered_paths
+                settings["image_refs"] = list(ordered_paths)
+                settings["image_refs"][0] = self._prepare_qwen21_primary_reference_image(
+                    ordered_paths[0],
+                    self._parse_resolution_size(settings.get("_midom_internal_render_resolution")),
+                )
                 settings["video_prompt_type"] = "KI"
             elif reference_mode == "ordered_reference_images":
                 if not ordered_paths:
@@ -23432,6 +23440,38 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 f"lora_multiplier={settings.get('_midom_curated_tool_lora_multiplier')} "
                 f"expanded_prompt={settings.get('_midom_curated_tool_expanded_prompt')!r}."
             )
+
+    def _prepare_qwen21_primary_reference_image(self, path: str, internal_size: tuple[int, int]) -> str:
+        if internal_size not in {
+            self._parse_resolution_size(value) for value in QWEN21_INTERNAL_RENDER_RESOLUTIONS.values()
+        }:
+            raise ValueError("Qwen Image 2.1 primary reference requires its declared aligned canvas.")
+        source_path = Path(path)
+        with Image.open(source_path) as image:
+            oriented = ImageOps.exif_transpose(image)
+            source_size = oriented.size
+            if image.size == internal_size and source_size == internal_size and image.getexif().get(274, 1) == 1:
+                return str(source_path)
+            # KI derives output geometry from reference 1 and can stretch it to that canvas.
+            # Fit the whole reference first; neither native sizing nor crop mode can change it.
+            fitted = ImageOps.contain(oriented.convert("RGBA"), internal_size, Image.Resampling.LANCZOS)
+            offset = ((internal_size[0] - fitted.width) // 2, (internal_size[1] - fitted.height) // 2)
+            prepared = Image.new("RGB", internal_size, "white")
+            prepared.paste(fitted, offset, fitted.getchannel("A"))
+            with tempfile.NamedTemporaryFile(
+                prefix="midom-qwen21-reference-", suffix=".png", dir=source_path.parent, delete=False,
+            ) as target:
+                target_path = Path(target.name)
+            prepared.save(target_path, format="PNG")
+        self._log(
+            "Prepared Qwen Image 2.1 primary reference canvas; "
+            f"source_size={source_size[0]}x{source_size[1]} "
+            f"fitted_size={fitted.width}x{fitted.height} offset={offset} "
+            f"internal_size={internal_size[0]}x{internal_size[1]} mode='contain_pad' "
+            f"video_prompt_type='KI' source_sha256={self._sha256_file(source_path)} "
+            f"prepared_sha256={self._sha256_file(target_path)}."
+        )
+        return str(target_path)
 
     def _prepare_sensenova_primary_reference_image(self, path: str, internal_size: tuple[int, int]) -> str:
         source_path = Path(path)

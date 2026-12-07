@@ -276,23 +276,25 @@ def test_visual_variation_rejects_contract_drift(mutator, message):
         plugin_instance(module)._validate_image_job(job, 2203)
 
 
-def test_visual_variation_applies_exact_source_and_records_hash():
+def test_visual_variation_applies_exact_source_and_records_hash(tmp_path):
     module = load_plugin_module()
     plugin = plugin_instance(module)
     job = variation_job()
     settings = plugin._validate_image_job(job, 2204)
+    source = tmp_path / "source.png"
+    Image.new("RGB", plugin._parse_resolution_size(settings["resolution"]), "blue").save(source)
     downloaded = [{
         "kind": "reference_image",
         "role": "source_image",
         "sequence": 0,
         "input_id": 501,
-        "path": "/tmp/source.png",
+        "path": str(source),
         "sha256": "a" * 64,
     }]
 
     plugin._apply_inputs_to_settings(settings, downloaded, job)
 
-    assert settings["image_refs"] == ["/tmp/source.png"]
+    assert settings["image_refs"] == [str(source)]
     assert settings["video_prompt_type"] == "KI"
     assert settings["_midom_qwen21_reference_inputs"] == [{
         "input_id": 501,
@@ -304,7 +306,7 @@ def test_visual_variation_applies_exact_source_and_records_hash():
     }]
 
 
-def test_visual_variation_preserves_two_supporting_references_and_removes_only_their_backgrounds():
+def test_visual_variation_preserves_two_supporting_references_and_removes_only_their_backgrounds(tmp_path):
     module = load_plugin_module()
     plugin = plugin_instance(module)
     job = variation_job(
@@ -312,6 +314,8 @@ def test_visual_variation_preserves_two_supporting_references_and_removes_only_t
         background_policy="remove_supporting_backgrounds",
     )
     settings = plugin._validate_image_job(job, 22041)
+    source = tmp_path / "source.png"
+    Image.new("RGB", plugin._parse_resolution_size(settings["resolution"]), "blue").save(source)
     downloaded = [
         {
             "kind": "reference_image", "role": "supporting_reference_image",
@@ -321,7 +325,7 @@ def test_visual_variation_preserves_two_supporting_references_and_removes_only_t
         {
             "kind": "reference_image", "role": "source_image",
             "reference_purpose": "", "sequence": 0, "input_id": 501,
-            "path": "/tmp/source.png", "sha256": "a" * 64,
+            "path": str(source), "sha256": "a" * 64,
         },
         {
             "kind": "reference_image", "role": "supporting_reference_image",
@@ -333,7 +337,7 @@ def test_visual_variation_preserves_two_supporting_references_and_removes_only_t
     plugin._apply_inputs_to_settings(settings, downloaded, job)
 
     assert settings["image_refs"] == [
-        "/tmp/source.png",
+        str(source),
         "/tmp/wardrobe.png",
         "/tmp/accessory.png",
     ]
@@ -358,7 +362,7 @@ def test_visual_variation_preserves_two_supporting_references_and_removes_only_t
 
     plugin._submit_wangp_job(FakeSession(), settings, 1, callbacks=types.SimpleNamespace())
     assert submitted["image_refs"] == [
-        "/tmp/source.png",
+        str(source),
         "/tmp/wardrobe.png",
         "/tmp/accessory.png",
     ]
@@ -453,11 +457,13 @@ def test_visual_variation_rejects_excess_or_malformed_supporting_references():
         plugin._validate_image_job(job, 22047)
 
 
-def test_visual_variation_metadata_contains_frozen_recipe_and_intent():
+def test_visual_variation_metadata_contains_frozen_recipe_and_intent(tmp_path):
     module = load_plugin_module()
     plugin = plugin_instance(module)
     job = variation_job("location_plate", supporting_purposes=("lighting",))
     settings = plugin._validate_image_job(job, 2205)
+    source = tmp_path / "location.png"
+    Image.new("RGB", plugin._parse_resolution_size(settings["resolution"]), "blue").save(source)
     plugin._apply_inputs_to_settings(settings, [
         {
             "kind": "reference_image",
@@ -465,7 +471,7 @@ def test_visual_variation_metadata_contains_frozen_recipe_and_intent():
             "reference_purpose": "",
             "sequence": 0,
             "input_id": 501,
-            "path": "/tmp/location.png",
+            "path": str(source),
             "sha256": "b" * 64,
         },
         {

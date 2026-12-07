@@ -144,6 +144,7 @@ class NativeSession:
         generate, self.native_globals = factory_method()
         self.pipeline = type("NativeFactoryForTest", (), {"generate": generate})()
         self.pipeline.transformer = NativeTransformer(self)
+        self.pipeline.text_encoder = types.SimpleNamespace()
         self.pipeline.tokenizer, self.pipeline._interrupt = object(), False
         self.collect_custom_settings, self.correction_setting = native_custom_settings()
         self.definition = {"vae_block_size": 32, "custom_settings": [self.correction_setting]}
@@ -267,6 +268,20 @@ def test_discovery_matches_the_frozen_revision_without_changing_fixtures(bridge)
     module, plugin, _ = bridge
     assert model_capability(plugin) == DISCOVERY["model_capability"]
     assert model_capability(plugin, module.SENSENOVA_MODEL_ID) == DISCOVERY["unchanged_u15_capability"]
+
+
+def test_native_split_encoder_pinning_follows_the_current_correction_mode(bridge, tmp_path):
+    generate, _ = factory_method()
+    if "text_encoder" not in generate.__code__.co_names:
+        pytest.skip("Native SenseNova predates the separate text encoder")
+    session = NativeSession(bridge[1], tmp_path)
+    session.callbacks = types.SimpleNamespace(on_status=lambda *args: None)
+    session.pipeline.transformer.t2i_generate = lambda *args, **kwargs: Tensor(
+        (1, 3, kwargs["image_size"][1], kwargs["image_size"][0]))
+    for mode, pinned in (("Enabled", True), ("Disabled", False), ("Always", True)):
+        session.pipeline.generate(input_prompt="One infographic.", width=1280, height=720,
+                                  custom_settings={"self_correction": mode})
+        assert session.pipeline.text_encoder._mm_pinned_pool is pinned
 
 
 @pytest.mark.parametrize("case", JOBS["enabled"], ids=lambda case: case["case_id"])

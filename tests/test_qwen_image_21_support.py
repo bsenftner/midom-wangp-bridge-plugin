@@ -809,18 +809,20 @@ def test_qwen21_applies_downloaded_references_in_sequence_order():
     assert [item["input_id"] for item in settings["_midom_qwen21_reference_inputs"]] == [1000, 1001, 1002]
 
 
-def test_qwen21_primary_image_edit_uses_ki():
+def test_qwen21_primary_image_edit_uses_ki(tmp_path):
     module = load_plugin_module()
     plugin = plugin_instance(module)
     job = qwen21_job("primary_image_edit", 1)
     settings = plugin._validate_image_job(job, 2114)
+    source = tmp_path / "primary.png"
+    Image.new("RGB", plugin._parse_resolution_size(settings["resolution"]), "blue").save(source)
     downloaded = [
-        {"kind": "reference_image", "input_id": 1000, "sequence": 0, "path": "/tmp/primary.png", "sha256": "a" * 64},
+        {"kind": "reference_image", "input_id": 1000, "sequence": 0, "path": str(source), "sha256": "a" * 64},
     ]
 
     plugin._apply_inputs_to_settings(settings, downloaded, job)
 
-    assert settings["image_refs"] == ["/tmp/primary.png"]
+    assert settings["image_refs"] == [str(source)]
     assert settings["video_prompt_type"] == "KI"
 
 

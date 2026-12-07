@@ -4,6 +4,7 @@ import types
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 
 PLUGIN_PATH = Path(__file__).resolve().parents[1] / "plugin.py"
@@ -176,7 +177,7 @@ def test_prop_asset_rejects_contract_drift(mutator, message):
         plugin_instance(module)._validate_image_job(job, 2502)
 
 
-def test_prop_asset_preserves_ordered_references_and_records_sha256_provenance():
+def test_prop_asset_preserves_ordered_references_and_records_sha256_provenance(tmp_path):
     module = load_plugin_module()
     plugin = plugin_instance(module)
     settings = plugin._validate_image_job(prop_job(), 2503)
@@ -192,6 +193,8 @@ def test_prop_asset_preserves_ordered_references_and_records_sha256_provenance()
         },
     ])
     settings = plugin._validate_image_job(job, 2503)
+    source = tmp_path / "prop.png"
+    Image.new("RGB", plugin._parse_resolution_size(settings["resolution"]), "blue").save(source)
     plugin._apply_inputs_to_settings(settings, [
         {
             "kind": "reference_image", "role": "supporting_reference_image", "sequence": 2,
@@ -200,7 +203,7 @@ def test_prop_asset_preserves_ordered_references_and_records_sha256_provenance()
         },
         {
             "kind": "reference_image", "role": "source_image", "sequence": 0,
-            "input_id": 601, "path": "/tmp/prop.png", "sha256": "a" * 64,
+            "input_id": 601, "path": str(source), "sha256": "a" * 64,
         },
         {
             "kind": "reference_image", "role": "supporting_reference_image", "sequence": 1,
@@ -209,7 +212,7 @@ def test_prop_asset_preserves_ordered_references_and_records_sha256_provenance()
         },
     ], job)
 
-    assert settings["image_refs"] == ["/tmp/prop.png", "/tmp/material.png", "/tmp/accessory.png"]
+    assert settings["image_refs"] == [str(source), "/tmp/material.png", "/tmp/accessory.png"]
     assert settings["video_prompt_type"] == "KI"
     assert settings["_midom_qwen21_reference_inputs"] == [
         {

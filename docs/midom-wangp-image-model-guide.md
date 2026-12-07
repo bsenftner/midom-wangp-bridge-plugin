@@ -2,8 +2,8 @@
 
 A practical model-selection and download guide for Midom users.
 
-**Last checked: November 30, 2026**, against the local Midom Bridge 0.8.17 and
-WanGP 20.30. Model names below are WanGP names, followed by their Bridge identifiers.
+**Last checked: December 7, 2026**, against Midom Bridge 0.8.18 and
+WanGP 21.00. Model names below are WanGP names, followed by their Bridge identifiers.
 Your Midom installation may use shorter display names or hide older options.
 
 This guide covers the 17 image models currently listed by the Bridge. It does
@@ -37,7 +37,7 @@ precision, accelerator, resolution and your workstation.
 
 ## What To Download In WanGP
 
-You do **not** need all 16 models. A useful small collection is:
+You do **not** need all 17 models. A useful small collection is:
 
 1. **Qwen Image 2.1 TextImage2Image 7B** for Midom's core image workflows.
 2. **SenseNova U1.5 8B MoT** if you frequently create infographics or posters.
@@ -112,6 +112,13 @@ style. Unrelated references can pull the result in conflicting directions.
 
 Do not apply that ten-reference limit to every specialized tool: transparent
 output, Visual Variations and masked operations have their own smaller limits.
+
+For primary-reference edits and curated variations, the requested output canvas
+is independent of the reference's orientation. Bridge 0.8.18 fits and pads the
+whole primary reference on the aligned internal canvas before native processing;
+it does not stretch or crop the source to force the shape. Blake reported a
+successful workstation test of the landscape-reference-to-portrait fix.
+Composition and transparent edges still require human review.
 
 #### Standard Versus Faster Qwen Profiles
 

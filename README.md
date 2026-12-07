@@ -14,6 +14,36 @@ Although it may be technically possible to inspect its behavior or construct req
 
 Midom, this Bridge plugin, its job and capability contracts, and WanGP itself evolve quickly. The Bridge is developed against current Midom workflows and the current WanGP release; implementation details, schemas, curated recipes, local settings mappings, and supported operations may change without preserving compatibility for external callers. Do not build production software that depends on direct Bridge invocation. Use Midom as the supported product interface and keep Midom, WanGP, and the plugin current as a coordinated installation.
 
+## Release 0.8.18
+
+- Fixes Qwen Image 2.1 primary-reference edits and curated variations where a
+  landscape reference could override an explicitly requested portrait canvas
+  (and vice versa). The whole primary reference is fitted proportionally and
+  padded on the declared aligned canvas before native preprocessing; it is not
+  stretched, cropped, or used to silently select a different reference mode.
+- Preserves original input bytes/hash provenance, supporting-reference order,
+  Standard recipes, native alpha and strict delivery validation. No global
+  canvas preference, contract, retry or duplicate-submission behavior changes.
+- Blake deployed 0.8.18 on the GPU workstation and reported that the affected
+  landscape-reference-to-portrait workflow worked well, including image quality.
+  This is operator-reported confirmation of that workflow, not separate GPU
+  qualification of every route, orientation or model.
+- Compatibility checks against WanGP **21.00** (upstream `58031cd9`, MMGP 5.0.0)
+  pass **2,135 tests, six skipped**. Coverage includes 33 new native-sizing
+  cases. Four native ACE tokenizer CPU vectors also pass. Inference and HTTP
+  are mocked; native reference preprocessing and Pillow artifact validation
+  are real. The skips cover four Windows-specific and two opt-in browser cases.
+- WanGP 21.00 needed a SenseNova test-harness adjustment, not another Bridge
+  runtime change. Its split SenseNova U1.6 transformer/text-encoder files and
+  H3 INT8 VAE changes remain managed by WanGP. Actual GPU loading and rendering
+  after that upstream update are not established for every supported model.
+
+For an existing installation, copy `plugin.py` and `plugin_info.json` together;
+retain `overlay_processing.py` and pairing configuration, restart WanGP and
+confirm **0.8.18**. No WanGP core patch, new runtime file or Midom contract
+change is required for the Qwen fix. See the
+[native-sizing regressions](tests/test_qwen21_reference_canvas.py).
+
 ## Release 0.8.17
 
 - Fixes the SenseNova U1.6 self-correction preflight rejection reported for

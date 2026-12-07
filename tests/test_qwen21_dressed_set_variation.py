@@ -4,6 +4,7 @@ import types
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 
 PLUGIN_PATH = Path(__file__).resolve().parents[1] / "plugin.py"
@@ -168,7 +169,7 @@ def test_dressed_set_rejects_contract_drift(mutator, message):
         plugin_instance(module)._validate_image_job(job, 2602)
 
 
-def test_dressed_set_preserves_ordered_reference_hashes_and_rgb_provenance():
+def test_dressed_set_preserves_ordered_reference_hashes_and_rgb_provenance(tmp_path):
     module = load_plugin_module()
     plugin = plugin_instance(module)
     job = dressed_set_job()
@@ -183,6 +184,8 @@ def test_dressed_set_preserves_ordered_reference_hashes_and_rgb_provenance():
         },
     ])
     settings = plugin._validate_image_job(job, 2603)
+    source = tmp_path / "staged-scene.png"
+    Image.new("RGB", plugin._parse_resolution_size(settings["resolution"]), "blue").save(source)
     plugin._apply_inputs_to_settings(settings, [
         {
             "kind": "reference_image", "role": "supporting_reference_image", "sequence": 2,
@@ -191,7 +194,7 @@ def test_dressed_set_preserves_ordered_reference_hashes_and_rgb_provenance():
         },
         {
             "kind": "reference_image", "role": "source_image", "sequence": 0,
-            "input_id": 701, "path": "/tmp/staged-scene.png", "sha256": "b" * 64,
+            "input_id": 701, "path": str(source), "sha256": "b" * 64,
         },
         {
             "kind": "reference_image", "role": "supporting_reference_image", "sequence": 1,
@@ -200,7 +203,7 @@ def test_dressed_set_preserves_ordered_reference_hashes_and_rgb_provenance():
         },
     ], job)
 
-    assert settings["image_refs"] == ["/tmp/staged-scene.png", "/tmp/lantern.png", "/tmp/lighting.png"]
+    assert settings["image_refs"] == [str(source), "/tmp/lantern.png", "/tmp/lighting.png"]
     assert settings["video_prompt_type"] == "KI"
     assert [reference["sha256"] for reference in settings["_midom_qwen21_reference_inputs"]] == [
         "b" * 64, "c" * 64, "d" * 64,
