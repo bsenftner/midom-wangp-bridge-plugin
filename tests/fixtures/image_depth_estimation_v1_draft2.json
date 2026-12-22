@@ -1,0 +1,966 @@
+{
+  "fixture_set_id": "midom_image_depth_estimation_v1_draft_2",
+  "request": {
+    "operation": "estimate_image_depth",
+    "input": {
+      "source_dbfileid": 123,
+      "profile_id": "depth_anything_v3_metric_large"
+    }
+  },
+  "capabilities": {
+    "schema_version": 1,
+    "media_processing": [
+      {
+        "family": "media_processing",
+        "media_type": "image",
+        "processing_task": "image_depth_estimation",
+        "processor_id": "wangp_depth_estimator",
+        "supported_operations": [
+          "estimate_image_depth"
+        ],
+        "contracts": {
+          "estimate_image_depth": {
+            "contract_version": "image_depth_estimation_v1",
+            "input_roles": [
+              "source_image"
+            ],
+            "required_output_roles": [
+              "depth_data"
+            ],
+            "input_mime_types": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ],
+            "output_mime_types_by_role": {
+              "depth_data": [
+                "application/octet-stream"
+              ]
+            }
+          }
+        },
+        "limits": {
+          "image_depth_estimation": {
+            "max_inputs": 1,
+            "max_outputs": 1,
+            "max_input_bytes": 16777216,
+            "min_side": 256,
+            "max_side": 4096,
+            "max_pixels": 4194304,
+            "max_aspect_ratio": 3,
+            "max_native_pixels": 1048576,
+            "max_artifact_bytes": 16777216,
+            "format": "depth_f32le_v1",
+            "quantity": "uncalibrated_depth",
+            "polarity": "near_smaller",
+            "layout": "row_major_top_left",
+            "resize": "inverse_bilinear_f64_v1",
+            "profiles": [
+              {
+                "profile_id": "depth_anything_v3_metric_large",
+                "recipe_version": "depth_v3_metric_large_bf16_1008_v1",
+                "native_model": "da3metric-large",
+                "precision": "bf16",
+                "process_res": 1008,
+                "checkpoint_bytes": 668391836,
+                "checkpoint_sha256": "6ca240cd2ca82d77d8ccc64446199944244f111204acd178ab798e398d53439f"
+              }
+            ]
+          }
+        },
+        "display_name": "Depth Anything V3 Metric Large BF16",
+        "supported": true,
+        "detected": true
+      }
+    ]
+  },
+  "candidate": {
+    "job_id": 901,
+    "family": "media_processing",
+    "media_type": "image",
+    "processing_task": "image_depth_estimation",
+    "processor_id": "wangp_depth_estimator",
+    "backend": "wangp",
+    "model_id": "wangp_depth_estimator",
+    "model_label": "Depth Anything V3 Metric Large BF16",
+    "worker_id": 80,
+    "machine_name": "Fixture",
+    "org_id": 10,
+    "project_id": 20,
+    "requested_by_user_id": 30,
+    "created_at": "2026-12-22T12:00:00Z",
+    "priority": 100,
+    "summary": {
+      "family": "media_processing",
+      "media_type": "image",
+      "processing_task": "image_depth_estimation",
+      "processor_id": "wangp_depth_estimator",
+      "operation_type": "estimate_image_depth",
+      "contract_version": "image_depth_estimation_v1",
+      "profile_id": "depth_anything_v3_metric_large",
+      "recipe_version": "depth_v3_metric_large_bf16_1008_v1",
+      "source_image_count": 1,
+      "input_mime_type": "image/png",
+      "input_bytes": 1146,
+      "output_count": 1,
+      "output_format": "depth_f32le_v1",
+      "output_width": 384,
+      "output_height": 256,
+      "output_bytes": 393216,
+      "output_role": "depth_data",
+      "output_mime_type": "application/octet-stream"
+    },
+    "jobtype_name": "storyboard_ffmpeg_processing"
+  },
+  "claim_request": {
+    "capabilities_revision": 1
+  },
+  "claim": {
+    "job_id": 901,
+    "family": "media_processing",
+    "media_type": "image",
+    "processing_task": "image_depth_estimation",
+    "processor_id": "wangp_depth_estimator",
+    "backend": "wangp",
+    "model_id": "wangp_depth_estimator",
+    "model_label": "Depth Anything V3 Metric Large BF16",
+    "lease_expires_at": "2026-12-22T12:03:00Z",
+    "target": {
+      "org_id": 10,
+      "project_id": 20,
+      "requested_by_user_id": 30
+    },
+    "generation": {},
+    "processing": {
+      "operation_type": "estimate_image_depth",
+      "contract_version": "image_depth_estimation_v1",
+      "profile_id": "depth_anything_v3_metric_large",
+      "recipe_version": "depth_v3_metric_large_bf16_1008_v1",
+      "source_dbfileid": 123,
+      "source_version": 2,
+      "input_sha256": "a22c2abcbffe372b669b1d6d5075bf77fe6d3e6045f388cdc8ca6e38076d98c4",
+      "encoded_width": 256,
+      "encoded_height": 384,
+      "exif_orientation": 6,
+      "width": 384,
+      "height": 256
+    },
+    "inputs": [
+      {
+        "input_id": 123,
+        "dbfileid": 123,
+        "version": 2,
+        "kind": "source_image",
+        "role": "source_image",
+        "filename": "fixture.png",
+        "mime_type": "image/png",
+        "bytes": 1146,
+        "sha256": "a22c2abcbffe372b669b1d6d5075bf77fe6d3e6045f388cdc8ca6e38076d98c4",
+        "download_url": "/b1/media-workers/80/jobs/901/inputs/123"
+      }
+    ],
+    "limits": {
+      "max_inputs": 1,
+      "max_outputs": 1,
+      "max_input_bytes": 16777216,
+      "min_side": 256,
+      "max_side": 4096,
+      "max_pixels": 4194304,
+      "max_aspect_ratio": 3,
+      "max_native_pixels": 1048576,
+      "max_artifact_bytes": 16777216
+    },
+    "output": {
+      "count": 1,
+      "format": "depth_f32le_v1",
+      "width": 384,
+      "height": 256,
+      "artifacts": [
+        {
+          "artifact_index": 0,
+          "role": "depth_data",
+          "mime_type": "application/octet-stream",
+          "format": "depth_f32le_v1",
+          "width": 384,
+          "height": 256,
+          "bytes": 393216
+        }
+      ]
+    }
+  },
+  "progress": {
+    "phase": "inference",
+    "status": "running",
+    "progress": 35
+  },
+  "upload": {
+    "form": {
+      "artifact_index": "0",
+      "role": "depth_data",
+      "mime_type": "application/octet-stream",
+      "filename": "depth.f32le",
+      "sha256": "aa427485d826ee8288e8d4edb6a7c5c0ad2dee9794f2d175dfb7d8bcc5bcbd1d"
+    },
+    "file_field": "file"
+  },
+  "receipt": {
+    "ok": true,
+    "result": "accepted",
+    "job_id": 901,
+    "artifact_id": 456,
+    "artifact_index": 0,
+    "role": "depth_data",
+    "sha256": "aa427485d826ee8288e8d4edb6a7c5c0ad2dee9794f2d175dfb7d8bcc5bcbd1d",
+    "mime_type": "application/octet-stream",
+    "format": "depth_f32le_v1",
+    "width": 384,
+    "height": 256,
+    "bytes": 393216
+  },
+  "completion": {
+    "backend": "wangp",
+    "model_id": "wangp_depth_estimator",
+    "artifacts": [
+      {
+        "job_id": 901,
+        "artifact_id": 456,
+        "artifact_index": 0,
+        "role": "depth_data",
+        "sha256": "aa427485d826ee8288e8d4edb6a7c5c0ad2dee9794f2d175dfb7d8bcc5bcbd1d"
+      }
+    ],
+    "processing_metadata": {
+      "processing_task": "image_depth_estimation",
+      "processor_id": "wangp_depth_estimator",
+      "operation_type": "estimate_image_depth",
+      "contract_version": "image_depth_estimation_v1",
+      "profile_id": "depth_anything_v3_metric_large",
+      "recipe_version": "depth_v3_metric_large_bf16_1008_v1",
+      "native_model": "da3metric-large",
+      "precision": "bf16",
+      "process_res": 1008,
+      "checkpoint_bytes": 668391836,
+      "checkpoint_sha256": "6ca240cd2ca82d77d8ccc64446199944244f111204acd178ab798e398d53439f",
+      "source_dbfileid": 123,
+      "source_version": 2,
+      "input_sha256": "a22c2abcbffe372b669b1d6d5075bf77fe6d3e6045f388cdc8ca6e38076d98c4",
+      "encoded_width": 256,
+      "encoded_height": 384,
+      "exif_orientation": 6,
+      "width": 384,
+      "height": 256,
+      "format": "depth_f32le_v1",
+      "quantity": "uncalibrated_depth",
+      "polarity": "near_smaller",
+      "layout": "row_major_top_left",
+      "resize": "inverse_bilinear_f64_v1",
+      "native_width": 1008,
+      "native_height": 672,
+      "depth_min": 1,
+      "depth_max": 32,
+      "inference_ms": 125,
+      "worker_id": 80,
+      "warnings": []
+    }
+  },
+  "synthetic": {
+    "source_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAGACAIAAADNoCvpAAAAGmVYSWZNTQAqAAAACAABARIAAwAAAAEABgAAAAAAANZnS2kAAAQbSURBVHic7dXBEQNBDMOwdSq/zp0y/CBQgT4czT4uzXe9oO13PQAuCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAafPeXm9I253rCWkegDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiDtD+cSB33x9azbAAAAAElFTkSuQmCC",
+    "upright_corners_rgb": [
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0
+      ],
+      [
+        255,
+        255,
+        0
+      ],
+      [
+        0,
+        128,
+        0
+      ]
+    ],
+    "plane_vector_index": 0,
+    "repeat": 16384,
+    "preview_mapping": "depth_inverse_minmax_gray_v1",
+    "preview_gray8_sha256": "50c3f81869db39a02c54c5e6db213a1129370acd469574f597b99dc8694a257a"
+  },
+  "mapping_only": [
+    {
+      "samples": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "hex": "0000803f0000004000008040000000410000804100000042",
+      "sha256": "bd3c010b6d93d76ea09cb2528c4504bda63593dbaf71fb2663e0eae94bd250c6",
+      "gray": [
+        255,
+        123,
+        58,
+        25,
+        8,
+        0
+      ]
+    },
+    {
+      "samples": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hex": "000000400000004000000040000000400000004000000040",
+      "sha256": "f3e5da6ea1f0f7e1d62f0cc41df540d185f74ad92135f4cb7c270a1cb4a50243",
+      "gray": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "samples": [
+        1,
+        3,
+        21
+      ],
+      "hex": "0000803f000040400000a841",
+      "sha256": "ab2bbe432b41bbf44038493012af2195ac626b079580c92b5bd27fe0806675d5",
+      "gray": [
+        255,
+        76,
+        0
+      ]
+    },
+    {
+      "samples": [
+        1e-7,
+        2e-7,
+        5e-7
+      ],
+      "hex": "95bfd63395bf5634bd370635",
+      "sha256": "0ad1539d3208381569557f287678f66590542ee1852528ece6b379d7ea5519ea",
+      "gray": [
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "samples": [
+        1,
+        4,
+        46
+      ],
+      "hex": "0000803f0000804000003842",
+      "sha256": "2f4fa749e3130d8c5b7ba467f0ac6735dfb55422cb38b07b7f6ce1b4cebca6b9",
+      "gray": [
+        255,
+        60,
+        0
+      ]
+    }
+  ],
+  "orientation_only": {
+    "encoded_rows": [
+      "ABC",
+      "DEF"
+    ],
+    "upright_rows": {
+      "1": [
+        "ABC",
+        "DEF"
+      ],
+      "2": [
+        "CBA",
+        "FED"
+      ],
+      "3": [
+        "FED",
+        "CBA"
+      ],
+      "4": [
+        "DEF",
+        "ABC"
+      ],
+      "5": [
+        "AD",
+        "BE",
+        "CF"
+      ],
+      "6": [
+        "DA",
+        "EB",
+        "FC"
+      ],
+      "7": [
+        "FC",
+        "EB",
+        "DA"
+      ],
+      "8": [
+        "CF",
+        "BE",
+        "AD"
+      ]
+    }
+  },
+  "invalid_sample_hex": [
+    "00000000",
+    "00000080",
+    "000080bf",
+    "0000c07f",
+    "0000807f",
+    "000080ff"
+  ],
+  "rejections": [
+    [
+      "capabilities",
+      "missing_weights",
+      "withhold"
+    ],
+    [
+      "candidate",
+      "old_worker",
+      "exclude"
+    ],
+    [
+      "claim",
+      "changed_source",
+      "conflict"
+    ],
+    [
+      "upload",
+      "wrong_role",
+      "reject"
+    ],
+    [
+      "upload",
+      "short_or_trailing",
+      "reject"
+    ],
+    [
+      "upload",
+      "expired_lease",
+      "reject"
+    ],
+    [
+      "upload",
+      "same_index_different_digest",
+      "conflict"
+    ],
+    [
+      "complete",
+      "missing_plane",
+      "conflict"
+    ],
+    [
+      "complete",
+      "different_recipe",
+      "conflict"
+    ],
+    [
+      "complete",
+      "cancelled",
+      "reject"
+    ],
+    [
+      "complete",
+      "same_successful_completion",
+      "replay_success"
+    ],
+    [
+      "upload",
+      "matching_active_replay",
+      "already_accepted"
+    ],
+    [
+      "recovery",
+      "lost_upload_ack",
+      "reconcile_without_inference"
+    ],
+    [
+      "recovery",
+      "lost_complete_ack",
+      "reconcile_without_inference"
+    ],
+    [
+      "claim",
+      "changed_version",
+      "terminal"
+    ],
+    [
+      "running",
+      "changed_source_hash",
+      "terminal"
+    ],
+    [
+      "running",
+      "cancelled",
+      "terminal"
+    ]
+  ],
+  "receipt_replay": {
+    "ok": true,
+    "result": "already_accepted",
+    "job_id": 901,
+    "artifact_id": 456,
+    "artifact_index": 0,
+    "role": "depth_data",
+    "sha256": "aa427485d826ee8288e8d4edb6a7c5c0ad2dee9794f2d175dfb7d8bcc5bcbd1d",
+    "mime_type": "application/octet-stream",
+    "format": "depth_f32le_v1",
+    "width": 384,
+    "height": 256,
+    "bytes": 393216
+  },
+  "completion_ack": {
+    "ok": true,
+    "status": "succeeded",
+    "result": {
+      "job_id": 901,
+      "artifacts": [
+        {
+          "job_id": 901,
+          "artifact_id": 456,
+          "artifact_index": 0,
+          "role": "depth_data",
+          "sha256": "aa427485d826ee8288e8d4edb6a7c5c0ad2dee9794f2d175dfb7d8bcc5bcbd1d"
+        }
+      ]
+    }
+  },
+  "completion_replay_ack": {
+    "ok": true,
+    "status": "succeeded",
+    "result": {
+      "job_id": 901,
+      "artifacts": [
+        {
+          "job_id": 901,
+          "artifact_id": 456,
+          "artifact_index": 0,
+          "role": "depth_data",
+          "sha256": "aa427485d826ee8288e8d4edb6a7c5c0ad2dee9794f2d175dfb7d8bcc5bcbd1d"
+        }
+      ]
+    },
+    "idempotent_replay": true
+  },
+  "receipt_rejections": [
+    {
+      "op": "replace",
+      "path": "/job_id",
+      "value": 902
+    },
+    {
+      "op": "replace",
+      "path": "/artifact_index",
+      "value": false
+    },
+    {
+      "op": "add",
+      "path": "/file_id",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/role",
+      "value": "image"
+    },
+    {
+      "op": "replace",
+      "path": "/bytes",
+      "value": 393215
+    },
+    {
+      "op": "replace",
+      "path": "/artifact_id",
+      "value": 0
+    },
+    {
+      "op": "replace",
+      "path": "/format",
+      "value": "png"
+    },
+    {
+      "op": "replace",
+      "path": "/mime_type",
+      "value": "image/png"
+    },
+    {
+      "op": "replace",
+      "path": "/width",
+      "value": 256
+    },
+    {
+      "op": "replace",
+      "path": "/height",
+      "value": 384
+    },
+    {
+      "op": "replace",
+      "path": "/sha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "op": "replace",
+      "path": "/ok",
+      "value": 1
+    },
+    {
+      "op": "replace",
+      "path": "/result",
+      "value": "succeeded"
+    },
+    {
+      "op": "remove",
+      "path": "/sha256"
+    }
+  ],
+  "completion_conflicts": [
+    {
+      "op": "replace",
+      "path": "/artifacts/0/artifact_id",
+      "value": 457,
+      "status": 409
+    },
+    {
+      "op": "replace",
+      "path": "/artifacts/0/job_id",
+      "value": 902,
+      "status": 409
+    },
+    {
+      "op": "replace",
+      "path": "/artifacts/0/sha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "status": 409
+    },
+    {
+      "op": "replace",
+      "path": "/processing_metadata/source_version",
+      "value": 3,
+      "status": 409
+    },
+    {
+      "op": "replace",
+      "path": "/processing_metadata/input_sha256",
+      "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "status": 409
+    },
+    {
+      "op": "replace",
+      "path": "/processing_metadata/recipe_version",
+      "value": "different",
+      "status": 409
+    },
+    {
+      "op": "replace",
+      "path": "/processing_metadata/inference_ms",
+      "value": 126,
+      "status": 409
+    }
+  ],
+  "completion_rejections": [
+    {
+      "op": "add",
+      "path": "/artifacts/0/file_id",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/artifacts/0/artifact_index",
+      "value": false
+    },
+    {
+      "op": "replace",
+      "path": "/processing_metadata/warnings",
+      "value": [
+        "low_contrast"
+      ]
+    }
+  ],
+  "resize_only": {
+    "source_rows": [
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "target_width": 4,
+    "target_height": 3,
+    "expected_f32le_hex": "0000803f2549923fcdcccc3f00000040cdcccc3fa10eea3f0ad72340cdcc4c400000804025499240cdcccc4000000041"
+  },
+  "geometry_cases": [
+    {
+      "width": 2048,
+      "height": 2048,
+      "expected_grid": [
+        1008,
+        1008
+      ]
+    },
+    {
+      "width": 3072,
+      "height": 1024,
+      "expected_grid": [
+        1008,
+        336
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 3072,
+      "expected_grid": [
+        336,
+        1008
+      ]
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "expected_grid": [
+        1008,
+        1008
+      ]
+    },
+    {
+      "width": 768,
+      "height": 256,
+      "expected_grid": [
+        1008,
+        336
+      ]
+    },
+    {
+      "width": 3546,
+      "height": 1182,
+      "expected_grid": [
+        1008,
+        336
+      ]
+    },
+    {
+      "width": 1008,
+      "height": 511,
+      "expected_grid": [
+        1008,
+        518
+      ]
+    },
+    {
+      "width": 255,
+      "height": 256,
+      "expected_grid": null
+    },
+    {
+      "width": 769,
+      "height": 256,
+      "expected_grid": null
+    },
+    {
+      "width": 2048,
+      "height": 2049,
+      "expected_grid": null
+    },
+    {
+      "width": 3547,
+      "height": 1182,
+      "expected_grid": null
+    },
+    {
+      "width": 3547,
+      "height": 1183,
+      "expected_grid": null
+    },
+    {
+      "width": 4097,
+      "height": 1024,
+      "expected_grid": null
+    }
+  ],
+  "boundary_cases": [
+    {
+      "field": "input_bytes",
+      "value": 16777216,
+      "allowed": true
+    },
+    {
+      "field": "input_bytes",
+      "value": 16777217,
+      "allowed": false
+    },
+    {
+      "field": "plane_bytes",
+      "value": 16777216,
+      "allowed": true
+    },
+    {
+      "field": "plane_bytes",
+      "value": 16777217,
+      "allowed": false
+    },
+    {
+      "field": "native_pixels",
+      "value": 1048576,
+      "allowed": true
+    },
+    {
+      "field": "native_pixels",
+      "value": 1048577,
+      "allowed": false
+    },
+    {
+      "field": "preview_bytes",
+      "value": 8388608,
+      "allowed": true
+    },
+    {
+      "field": "preview_bytes",
+      "value": 8388609,
+      "allowed": false
+    },
+    {
+      "field": "icc_bytes",
+      "value": 1048576,
+      "allowed": true
+    },
+    {
+      "field": "icc_bytes",
+      "value": 1048577,
+      "allowed": false
+    }
+  ],
+  "lower_worker_caps": [
+    {
+      "max_native_pixels": 677375
+    },
+    {
+      "max_artifact_bytes": 393215
+    },
+    {
+      "max_input_bytes": 1145
+    },
+    {
+      "max_pixels": 98303
+    },
+    {
+      "max_side": 383
+    }
+  ],
+  "color_cases": [
+    {
+      "case": "linear_sRGB_mirrored",
+      "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAABZWlDQ1BJQ0MgUHJvZmlsZQAAeJx1kb1Lw1AUxU8/pIIFHYo4OGSoTi0UdejgYh26FCm1gopL8pq2QpKGJEWKq6BjwUEUwa//QVfBxcVJUATxD3ASRBcp8bxGbBF7Q979cXjnvnfvA8JZQ5huNAOYlueU8jlldW1dib0ijnF0QxWuvVAsFjAwPh8Qkvk+LWsN3vdvjFR0VwChYfKcsB2PPE8ubHm25D1yQtTVCvmYnHJ4QfKt1LWAnyXXAn6T7JRLi0A4Sh6r9bHWx6LumOQEOWkaTfFzH9lJXLdWlpkn+E+ihDxyUKChiU0Y8JBmtgZ4Ml3PEhp0CK42WnC4v4Y6nSmqTbjQmavUdX4GWnLmf2fpVmdngurxHDD04vvvU0BsH+i0ff/rzPc750CEvV9bPX/jFMh+UG/3tOQJMLoDXN70NO0AuNpli0+26qi/r8Gzg7kwInK5eATK23yOO+DwCJiustbGN/VuYrYLx2hgAAAAGmVYSWZNTQAqAAAACAABARIAAwAAAAEAAgAAAAAAACIob3oAAALcSURBVHic7dVBEYMAEATBkEICApCRJ1KQhBgEREIKRZFxj+lWsJ+pXfbj+2LO+bumJ6S9pwfAJAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIG1Zt8/0hrTzfqYnpHkA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgLQ/1wwHFWeaaZ8AAAAASUVORK5CYII=",
+      "sha256": "193a8c536401fb3276db9d432cf997ef5e0220b09b7872b8ce758725ef96cbbd",
+      "exif_orientation": 2,
+      "upright_corners_rgb": [
+        [
+          188,
+          71,
+          152
+        ],
+        [
+          99,
+          137,
+          225
+        ],
+        [
+          168,
+          229,
+          56
+        ],
+        [
+          34,
+          79,
+          129
+        ]
+      ],
+      "upright_rgb_sha256": "a085ce22b96ed1daa6d3e1b32162c72601820aa4afaead60bcff12befc55ada6"
+    },
+    {
+      "case": "untagged_transverse",
+      "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAAAGmVYSWZNTQAqAAAACAABARIAAwAAAAEABwAAAAAAAHAQQN0AAALcSURBVHic7dVBEYMAEATBkEICApCRJ1KQhBgEREIKRZFxj+lWsJ+pXfbj+2LO+bumJ6S9pwfAJAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIG1Zt8/0hrTzfqYnpHkA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgLQ/1wwHFWeaaZ8AAAAASUVORK5CYII=",
+      "sha256": "358159f0d9f92fed2e636b3a46b8c9829b5e8ddd9a18ee8a5e078df13e7ef1a8",
+      "exif_orientation": 7,
+      "upright_corners_rgb": [
+        [
+          100,
+          200,
+          10
+        ],
+        [
+          128,
+          16,
+          80
+        ],
+        [
+          4,
+          20,
+          56
+        ],
+        [
+          32,
+          64,
+          192
+        ]
+      ],
+      "upright_rgb_sha256": "c15072b9e73b95e49ab145abcfc0e54c5e88bfd3fb0a579bfea367789be733a0"
+    },
+    {
+      "case": "invalid_icc",
+      "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAAAHGlDQ1BJQ0MgUHJvZmlsZQAAeJzLzCtLzMlMAQALxgLoI4t3SQAAABplWElmTU0AKgAAAAgAAQESAAMAAAABAAEAAAAAAAATwHXnAAAC3ElEQVR4nO3VQRGDABAEwZBCAgKQkSdSkIQYBERCCkWRcY/pVrCfqV324/tizvm7piekvacHwCQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBtWbfP9Ia0836mJ6R5ANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYC0P9cMBxVnmmmfAAAAAElFTkSuQmCC",
+      "sha256": "b4b3c0010cc6a5c53392b5d5a1d2a1369c7ab069359a686463a69b069f7b7d28",
+      "exif_orientation": 1,
+      "reject": "invalid_icc"
+    },
+    {
+      "case": "oversize_icc",
+      "png_base64": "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",
+      "sha256": "2d2e6dee7a63025990f418eab78d75655789013b592bdba980a4b2b04a2ef83e",
+      "exif_orientation": 1,
+      "reject": "icc_too_large"
+    },
+    {
+      "case": "tagged_grayscale",
+      "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAAAAAB5Gfe6AAAA32lDQ1BJQ0MgUHJvZmlsZQAAeJxjYGCMyUnOLWYxYGDIzSspcg9yjIyIjFJgf8XAwyDGAAaJycUFjgEBPgw4wbdrDIwg+rIuyCzc6rAClpTU4mQgvQWIzZILikqA9Bsg9ikvKQCyGS2AbJHskCBnIBvkBoHcnNJkqF6QrTypeaHBQFoKiGUY0hmKGBIZKhkUGJIYShkyGXIYShh0gXQe0H/Y9RmA9fkx5AP1JAPJAqDuIqCOdIYMoF4doGgpQzFDKpBOA4qnAmEOQyUojCBGfQ4Em8YodqYgsSgR7iugGACHQTHnQ11n+gAAABplWElmTU0AKgAAAAgAAQESAAMAAAABAAEAAAAAAAATwHXnAAACFklEQVR4nO3SQQ0AIQDEQCAIQRriTwgy5nGtgW2anWdYLt5feJ9TAC2gKYAW0BRAC2gKoAU0BdACmgJoAU0BtICmAFpAUwAtoCmAFtAUQAtoCqAFNAXQApoCaAFNAbSApgBaQFMALaApgBbQFEALaAqgBTQF0AKaAmgBTQG0gKYAWkBTAC2gKYAW0BRAC2gKoAU0BdACmgJoAU0BtICmAFpAUwAtoCmAFtAUQAtoCqAFNAXQApoCaAFNAbSApgBaQFMALaApgBbQFEALaAqgBTQF0AKaAmgBTQG0gKYAWkBTAC2gKYAW0BRAC2gKoAU0BdACmgJoAU0BtICmAFpAUwAtoCmAFtAUQAtoCqAFNAXQApoCaAFNAbSAZn9YQO///gEF0AKaAmgBTQG0gKYAWkBTAC2gKYAW0BRAC2gKoAU0BdACmgJoAU0BtICmAFpAUwAtoCmAFtAUQAtoCqAFNAXQApoCaAFNAbSApgBaQFMALaApgBbQFEALaAqgBTQF0AKaAmgBTQG0gKYAWkBTAC2gKYAW0BRAC2gKoAU0BdACmgJoAU0BtICmAFpAUwAtoCmAFtAUQAtoCqAFNAXQApoCaAFNAbSApgBaQFMALaApgBbQFEALaAqgBTQF0AKaAmgBTQG0gKYAWkBTAC2gKYAW0BRAC2gKoAU0BdACmgJoAU0BtICmAFpAUwAtoCmAFtAUQAtoHuXBBEq/Gu6gAAAAAElFTkSuQmCC",
+      "sha256": "23ec42280bac457f95d8f4de8c48c5ba206278244e619c4001949c9979b23336",
+      "exif_orientation": 1,
+      "reject": "tagged_grayscale"
+    },
+    {
+      "case": "alpha_254",
+      "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAAGmVYSWZNTQAqAAAACAABARIAAwAAAAEAAQAAAAAAABPAdecAAANZSURBVHic7dsxDQJBAEVBjlBQUSEAGZRIQQglAhCDACQQpFDRHSYubMibEbD51ctusdPh9JhXZJ2ft9ETGGg9egAwjgBAmABAmABAmABAmABAmABAmABAmABAmABAmABA2GIB2L4v/hTAn1ksAJ/ddVrqLOA3PAEgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgTAAgbNrsj/PoEYxzvr9GT2AgNwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAI+wL8Bg0T2MhyIAAAAABJRU5ErkJggg==",
+      "sha256": "f2bfd82f02ce87ff91c0d4bc06b4bf4e4c43754cf1f6b0387eb63830107c500a",
+      "exif_orientation": 1,
+      "reject": "nonopaque"
+    },
+    {
+      "case": "rgb_key_transparency",
+      "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAAABnRSTlMAIABAAMBEmWflAAAAGmVYSWZNTQAqAAAACAABARIAAwAAAAEAAQAAAAAAABPAdecAAALcSURBVHic7dVBEYMAEATBkEICApCRJ1KQhBgEREIKRZFxj+lWsJ+pXfbj+2LO+bumJ6S9pwfAJAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIG1Zt8/0hrTzfqYnpHkA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgLQ/1wwHFWeaaZ8AAAAASUVORK5CYII=",
+      "sha256": "dfce22d3b6ffe44f2f3881939a2d3156b6e8102d72585f024345e945aba92950",
+      "exif_orientation": 1,
+      "reject": "nonopaque"
+    }
+  ]
+}

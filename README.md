@@ -14,6 +14,34 @@ Although it may be technically possible to inspect its behavior or construct req
 
 Midom, this Bridge plugin, its job and capability contracts, and WanGP itself evolve quickly. The Bridge is developed against current Midom workflows and the current WanGP release; implementation details, schemas, curated recipes, local settings mappings, and supported operations may change without preserving compatibility for external callers. Do not build production software that depends on direct Bridge invocation. Use Midom as the supported product interface and keep Midom, WanGP, and the plugin current as a coordinated installation.
 
+## Release 0.8.20
+
+Adds **Estimate Depth** for a single existing Project image through Media
+Assembly. This replaces the development-only 0.8.19 build. Eligible workers
+report the same capability for every pairing. Midom still controls access
+and must enable the operation on the server.
+
+- Requires WanGP's shared UI generation state, CUDA BF16 and the pinned
+  Depth Anything V3 Metric Large BF16 file at
+  `depth/depth_anything_v3_metric_large_bf16.safetensors` within the
+  checkpoint search path. No automatic download, model substitution or
+  changes to the selected WanGP depth preprocessor.
+- Accepts opaque still PNG, JPEG or WebP images up to 16 MiB, 4,194,304
+  pixels, 256-4096 pixels per side and 3:1 aspect ratio, subject to any
+  lower negotiated limits. EXIF orientation is applied once.
+- Uploads one private float32 depth plane. Midom derives the grayscale PNG.
+  Smaller values indicate nearer surfaces. Predictions are not calibrated
+  distances in meters.
+- The workstation operator verified numerical data preservation, varied
+  photographs, cancellation, GPU sharing and subsequent ordinary generation
+  on the development build. This is not a Live deployment result.
+
+For an existing 0.8.18 or 0.8.19 installation, copy `plugin.py`,
+`plugin_info.json` and `depth_processing.py` together. Retain
+`overlay_processing.py` and your worker configuration. Restart WanGP,
+confirm **0.8.20**, then refresh capabilities for existing pairings.
+See the [implementation and verification notes](docs/depth-image-estimation-gated-implementation.md).
+
 ## Release 0.8.18
 
 - Fixes Qwen Image 2.1 primary-reference edits and curated variations where a

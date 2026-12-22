@@ -61,8 +61,31 @@ LOCAL_WANGP_BUSY_MESSAGE = "Local WanGP is busy with another UI or Deepy generat
 
 
 def _overlay_module():
-    path = Path(__file__).resolve().with_name("overlay_processing.py")
-    name = "midom_bounded_overlays_" + hashlib.sha256(str(path).encode()).hexdigest()[:16]
+    return _processing_helper("overlay_processing.py", "midom_bounded_overlays_")
+
+
+def _depth_module():
+    return _processing_helper("depth_processing.py", "midom_depth_")
+
+
+def _depth_route(payload):
+    if not isinstance(payload, dict):
+        return False
+    for part in (payload, payload.get("summary"), payload.get("processing")):
+        if isinstance(part, dict) and (
+            part.get("model_id") == "wangp_depth_estimator"
+            or part.get("processor_id") == "wangp_depth_estimator"
+            or part.get("processing_task") == "image_depth_estimation"
+            or part.get("operation_type") == "estimate_image_depth"
+            or part.get("contract_version") == "image_depth_estimation_v1"
+        ):
+            return True
+    return False
+
+
+def _processing_helper(filename, prefix):
+    path = Path(__file__).resolve().with_name(filename)
+    name = prefix + hashlib.sha256(str(path).encode()).hexdigest()[:16]
     if name not in sys.modules:
         spec = importlib.util.spec_from_file_location(name, path)
         module = importlib.util.module_from_spec(spec)
@@ -1691,7 +1714,10 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             },
             headers={"Accept": "application/json", "User-Agent": USER_AGENT},
             timeout=PAIRING_TIMEOUT_SECONDS,
+            allow_redirects=False,
         )
+        if 300 <= response.status_code < 400:
+            raise gr.Error("Pairing requires a direct Midom response.")
         if response.status_code >= 400:
             self._log(f"Pairing rejected by Midom; http_status={response.status_code} message={self._midom_error_message(response)!r}.", force=True)
             self._raise_pairing_error(response)
@@ -2504,7 +2530,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             for tool in (model.get("curated_tools") or [])
             if isinstance(tool, dict)
         ]
-        return {
+        report = {
             "schema_version": 1,
             "media_types": ["audio", "image", "video"],
             "models": models,
@@ -2512,6 +2538,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             "media_processing": media_processing,
             "unsupported_detected_models": [],
         }
+        return self._with_depth_capability(report)
 
     def _event_video_processing_capability(self) -> Optional[dict[str, Any]]:
         probe = self._ffmpeg_processing_probe()
@@ -2840,6 +2867,43 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             result["positioned_overlay_resource_safeguards"] = positioned["resource_safeguards"]
             result["aac_encoder_available"] = True
         return result
+
+    def _depth_reservation_provider(self):
+        state = getattr(getattr(self, "state", None), "value", None)
+
+        def stop():
+            self._stop_event.set()
+            self._log("Depth GPU ownership or CUDA cleanup failed. Worker stopped; "
+                      "inspect WanGP before restarting.", force=True)
+
+        return _depth_module().shared_reservation(state, stop)
+
+    def _with_depth_capability(self, base):
+        depth = self._depth_capability()
+        if not depth:
+            return base
+        report = dict(base, media_processing=[*base["media_processing"], depth])
+        if not _depth_module().report_fits(report):
+            self._log("Depth withheld: combined capability report exceeds Midom limits.", force=True)
+            return base
+        self._log("Prepared Depth Anything V3 Metric Large for paired Midom processing.")
+        return report
+
+    def _depth_capability(self):
+        try:
+            if not callable(self._depth_reservation_provider()):
+                return None
+            helper = _depth_module()
+            helper.preflight()
+            return helper.capability()
+        except Exception as exc:
+            self._log(f"Depth capability withheld: {exc}")
+            return None
+
+    def _depth_scope(self, config):
+        return dict(org_id=int(self._connection_scope_value(config, "org_id")),
+                    project_id=int(self._connection_scope_value(config, "project_id")),
+                    requested_by_user_id=int(self._connection_scope_value(config, "paired_user_id")))
 
     def _bounded_overlay_capability(self, operation):
         try:
@@ -3858,8 +3922,9 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 headers={**self._headers(connection), "Content-Type": "application/json"},
                 json=capabilities,
                 timeout=REQUEST_TIMEOUT_SECONDS,
+                allow_redirects=False,
             )
-            if response.status_code >= 400:
+            if response.status_code >= 300:
                 message = self._midom_error_message(response)
                 self._log(
                     "Capabilities update rejected by Midom; "
@@ -3919,6 +3984,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             raise ValueError("Job payload must be a JSON object.")
         job_id = self._coerce_job_id(job)
         self._validate_job_scope(job, config)
+        if _depth_route(job):
+            raise ValueError("Depth requires a matched poll candidate")
         if job.get("_midom_sensenova_candidate"):
             self._validate_sensenova_candidate_claim(job["_midom_sensenova_candidate"], job)
         if _bounded_overlay_operation(job):
@@ -11533,6 +11600,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         response.raise_for_status()
         payload = response.json()
         jobs = payload.get("jobs") if isinstance(payload, dict) else []
+        if isinstance(jobs, list) and any(_depth_route(item) for item in jobs):
+            jobs = _depth_module().parse(response.content)["jobs"]
         if not isinstance(jobs, list):
             self._log("Candidate poll returned a non-list jobs payload; ignoring response.")
             return False
@@ -11607,11 +11676,18 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 )
             candidate_job_id = int(candidate["job_id"])
             self._log(f"Attempting explicit claim; connection_id={connection.connection_id} worker_id={connection.worker_id} job_id={candidate_job_id}.")
-            claimed = self._claim_job(connection, candidate_job_id)
+            depth = _depth_route(candidate)
+            claimed = self._claim_job(connection, candidate_job_id, **({"depth": True} if depth else {}))
             if claimed is None:
                 self._log(f"Claim conflict or unavailable candidate; job_id={candidate_job_id}.")
                 continue
             self._reset_idle_backoff_for_active_use(f"claimed Midom job {candidate_job_id}")
+            if depth or _depth_route(claimed):
+                if not depth or type(claimed.get("job_id")) is not int or claimed["job_id"] != candidate_job_id:
+                    self._log("Mismatched depth claim; refusing execution.", force=True)
+                    return True
+                self._run_job(connection, claimed, depth_candidate=copy.deepcopy(candidate))
+                return True
             if _bounded_overlay_operation(candidate):
                 claimed["_midom_overlay_candidate"] = copy.deepcopy(candidate)
             if candidate.get("model_id") == SENSENOVA_U16_MODEL_ID:
@@ -11670,6 +11746,14 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             return f"requested_by_user_id mismatch: {requested_by_user_id}"
         media_type = str(candidate.get("media_type") or "").lower()
         model_id = str(candidate.get("model_id") or "").strip()
+        if _depth_route(candidate):
+            try:
+                capability = self._depth_capability()
+                _depth_module().validate_candidate(candidate, self._worker_id(config),
+                                                   self._depth_scope(config), capability)
+            except Exception as exc:
+                return f"Incompatible depth candidate: {exc}"
+            return None
         if _bounded_overlay_operation(candidate):
             try:
                 helper = _overlay_module()
@@ -12880,12 +12964,13 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             return f"{operation_type} requires a video input"
         return None
 
-    def _claim_job(self, connection: ConnectionContext, job_id: int) -> Optional[dict[str, Any]]:
+    def _claim_job(self, connection: ConnectionContext, job_id: int, *, depth=False) -> Optional[dict[str, Any]]:
         response = requests.post(
             f"{connection.api_base_url}/b1/media-workers/{connection.worker_id}/jobs/{job_id}/claim",
             headers={**self._headers(connection), "Content-Type": "application/json"},
             json={"capabilities_revision": connection.capabilities_revision},
             timeout=REQUEST_TIMEOUT_SECONDS,
+            **({"allow_redirects": False} if depth else {}),
         )
         if response.status_code == 409:
             return None
@@ -12896,13 +12981,15 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
         ):
             return None
         response.raise_for_status()
-        payload = response.json()
+        if depth and response.status_code != 200:
+            raise ValueError("Invalid depth claim response")
+        payload = _depth_module().parse(response.content) if depth else response.json()
         if not isinstance(payload, dict):
             raise ValueError("Claim response was not a JSON object.")
         self._log(f"Claim succeeded; connection_id={connection.connection_id} worker_id={connection.worker_id} job_id={job_id}.")
         return payload
 
-    def _run_job(self, connection: ConnectionContext, job: dict[str, Any]) -> None:
+    def _run_job(self, connection: ConnectionContext, job: dict[str, Any], *, depth_candidate=None) -> None:
         self._ensure_job_flow_enabled()
         job_id = self._coerce_job_id(job)
         self._active_job_id = job_id
@@ -12923,6 +13010,8 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             f"inputs={len(job.get('inputs') or [])}."
         )
         try:
+            if depth_candidate is not None:
+                return self._run_depth_job(connection, job, depth_candidate)
             settings = self._validate_job(job, connection)
             if settings.get("_midom_overlay_recipe"):
                 return self._run_bounded_overlay_job(connection, job, settings)
@@ -13422,7 +13511,7 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
                 reason = "validation_or_runtime_error"
                 if job.get("model_id") == ACE_XL_MODEL_ID and "cancel_requested" in str(exc):
                     reason = "cancel_requested"
-                if _bounded_overlay_operation(job) and str(exc) == "cancel_requested":
+                if (depth_candidate is not None or _bounded_overlay_operation(job)) and str(exc) == "cancel_requested":
                     reason = "cancel_requested"
                 if job.get("model_id") in FISH_AUDIO_MODEL_IDS:
                     for code in ("speech_duration_limit_reached", "speech_stopped_prematurely", "speech_completion_diagnostics_unavailable", "cancel_requested"):
@@ -13445,6 +13534,95 @@ class AwsWorkerBridgePlugin(WAN2GPPlugin):
             self._active_job_status = {}
             self._reset_idle_backoff_for_active_use(f"finished Midom job {job_id}", wake=True)
             self._log(f"Cleared active job state; job_id={job_id}.")
+
+    def _run_depth_job(self, connection, job, candidate):
+        helper = _depth_module()
+        jid = job["job_id"]
+        capability = self._depth_capability()
+        expiry = helper.validate_claim(job, candidate, connection.worker_id,
+                                       self._depth_scope(connection), capability)
+        reserve = self._depth_reservation_provider()
+        helper.require(callable(reserve), "No shared GPU reservation available")
+        item = job["inputs"][0]
+        handle = LocalProcessJob()
+        self._active_job = handle
+        stop = threading.Event()
+        failures = []
+
+        def check():
+            self._raise_job_progress_error(connection, jid)
+            if failures:
+                raise failures[0]
+            if self._cancel_requested_by_midom or handle.cancelled or self._stop_event.is_set():
+                raise RuntimeError("cancel_requested")
+            helper.require(time.time() < expiry.timestamp(), "Depth lease expired")
+
+        def progress():
+            self._post_job_update(connection, jid, "progress",
+                                  {"phase": "inference", "status": "running", "progress": 35})
+
+        def keepalive():
+            # A native call cannot be interrupted safely. Retain ownership
+            # through cleanup, and discard its result on cancellation.
+            try:
+                while not stop.wait(JOB_KEEPALIVE_SECONDS):
+                    self._heartbeat_once(connection)
+                    check()
+                    progress()
+            except Exception as exc:
+                failures.append(exc)
+
+        monitor = threading.Thread(target=keepalive, daemon=True)
+        attempted = False
+        try:
+            check()
+            progress()
+            monitor.start()
+            data = bytearray()
+            with requests.get(connection.api_base_url + item["download_url"], headers=self._headers(connection),
+                              timeout=REQUEST_TIMEOUT_SECONDS, stream=True, allow_redirects=False) as response:
+                helper.require(response.status_code == 200, "Depth source download rejected")
+                for chunk in response.iter_content(65536):
+                    check()
+                    helper.require(len(data) + len(chunk) <= item["bytes"], "Oversized depth source")
+                    data.extend(chunk)
+            with helper.decode(bytes(data), job) as image:
+                del data
+                check()
+                plane, metadata = helper.estimate(image, job, connection.worker_id, reserve, check)
+            stop.set()
+            monitor.join()
+            reporter = self._close_job_progress(connection, jid)
+            if reporter is not None:
+                reporter.raise_if_failed()
+            check()
+            helper.require(len(plane) == job["output"]["artifacts"][0]["bytes"])
+            form = helper.upload_form(plane)
+            route = f"{connection.api_base_url}/b1/media-workers/{connection.worker_id}/jobs/{jid}"
+            attempted = True
+            with requests.post(route + "/artifacts", headers=self._headers(connection), data=form,
+                               files={"file": (form["filename"], plane, form["mime_type"])},
+                               timeout=UPLOAD_TIMEOUT_SECONDS, allow_redirects=False, stream=True) as response:
+                receipt = helper.reply(response)
+            payload = helper.completion(job, receipt, form["sha256"], metadata)
+            check()
+            with requests.post(route + "/complete", headers=self._headers(connection), json=payload,
+                               timeout=REQUEST_TIMEOUT_SECONDS, allow_redirects=False, stream=True) as response:
+                helper.check_ack(payload, helper.reply(response))
+            self._log(f"Depth completion accepted; job_id={jid}.")
+        except Exception as exc:
+            if attempted:
+                self._log(f"Depth delivery unconfirmed; job_id={jid}; {type(exc).__name__}. "
+                          "Midom must reconcile; no retry or failure report.", force=True)
+            elif time.time() >= expiry.timestamp():
+                self._log(f"Depth lease expired; job_id={jid}; no further writes.", force=True)
+            else:
+                raise
+        finally:
+            stop.set()
+            if monitor.is_alive():
+                monitor.join()
+            handle.mark_done()
 
     def _overlay_tick(self, connection, job_id, phase, status):
         if self._cancel_requested_by_midom or (getattr(self, "_stop_event", None) and self._stop_event.is_set()):
